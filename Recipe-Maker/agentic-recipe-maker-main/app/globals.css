@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #fcd34d;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f59e0b;
+}
+
+/* For Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #fcd34d transparent;
+}
+
+:root {
+  --background: #fffbeb;
+  --foreground: #171717;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-muted: #fef3c7;
+  --border-warm: #fde68a;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom scrollbar styling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Firefox */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.3) rgba(0, 0, 0, 0.1);
+}
+
+/* Spoon/notifications menu - scrollbar integrated with rounded borders */
+.spoon-menu-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #fcd34d #fef3c7;
+}
+.spoon-menu-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.spoon-menu-scrollbar::-webkit-scrollbar-track {
+  background: rgba(254, 243, 199, 0.4);
+  margin: 6px 2px;
+  border-radius: 10px;
+}
+.spoon-menu-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+.spoon-menu-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+}
+
+/* Chat list (recent conversations) internal scrollbar */
+.chat-list-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #f59e0b rgba(254, 243, 199, 0.6);
+}
+.chat-list-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-list-scrollbar::-webkit-scrollbar-track {
+  background: rgba(254, 243, 199, 0.6);
+  border-radius: 10px;
+}
+.chat-list-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  border-radius: 10px;
+}
+.chat-list-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+}
+
+/* Typing indicator */
+@keyframes bounceSequential {
+  0%, 80% {
+    transform: translateY(0); /* Start and stay at the original position */
+  }
+  40% {
+    transform: translateY(-10px); /* Bounce upward (reduced height for quicker effect) */
+  }
+}
+
+/* Gentle pulse for chat bubble - draws attention every few seconds */
+@keyframes chat-bubble-pulse {
+  0%, 85%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+  92% {
+    transform: scale(1.1);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+}
+
+.animate-chat-bubble-pulse {
+  animation: chat-bubble-pulse 4s ease-in-out infinite;
+}
+
+.typing-indicator .dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  background-color: #d97706;
+  border-radius: 50%;
+  display: inline-block;
+  animation: bounceSequential 1.5s infinite; /* Reduced duration: 1.5s */
+}
+
+.typing-indicator .dot:nth-child(1) {
+  animation-delay: 0s; /* First dot starts immediately */
+}
+
+.typing-indicator .dot:nth-child(2) {
+  animation-delay: 0.25s; /* Second dot starts after 0.5s */
+}
+
+.typing-indicator .dot:nth-child(3) {
+  animation-delay: 0.5s; /* Third dot starts after 1s */
+}
+
+/* Save recipe button */
+.save-button {
+  background-color: #333;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 1rem;
+  text-align: center;
+}
+.save-button:hover {
+  background-color: #444;
+}
+
+/* Recipe List hover effect */
+.relative.group {
+  position: relative; /* Ensure the parent container is the positioning context */
+}
+
+.relative.group[data-has-image="true"]:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Black with 50% opacity */
+  border-radius: inherit; /* Ensures the rounded corners remain consistent */
+  z-index: 0; /* Places the overlay below all other elements */
+}
+
+.relative.group > .block {
+  position: relative;
+  z-index: 2; /* Keeps text and buttons above the overlay */
+}
+
+.relative.group > .block * {
+  position: relative; /* Ensures all child elements (like buttons) stay above the overlay */
+  z-index: 2; /* Keeps buttons above the overlay */
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}
+
+/* Firefox */
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f1f1f1;
+}

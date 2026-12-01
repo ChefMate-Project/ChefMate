@@ -1,0 +1,34 @@
+export type RecipeLink = { name: string; recipeId: string; url: string };
+
+export interface Message {
+  role: "user" | "assistant";
+  content: string | NutritionalInfo;
+  imageUrl?: string;
+  recipeLinks?: RecipeLink[];
+}
+
+export interface RecipeClassification {
+  title: string;
+  cuisine: string;
+  difficulty: string;
+  cooking_time: string;
+  diet: string[];
+  ingredients: string[];
+  directions: string[];
+}
+
+export interface NutritionalInfo {
+  servings: number;
+  total: {
+    calories: number;
+    proteins: number;
+    carbs: number;
+    fats: number;
+  };
+  per_serving: {
+    calories: number;
+    proteins: number;
+    carbs: number;
+    fats: number;
+  };
+}
