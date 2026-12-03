@@ -2,11 +2,11 @@
  * Shared blog constants - DRY for author, related articles, etc.
  */
 
-export const BABA_SELO_AUTHOR = {
-  name: "Baba Selo",
+export const CHEFMATE_AUTHOR = {
+  name: "ChefMate",
   role: "AI Recipe Assistant",
   description:
-    "Baba Selo is your digital grandmother from a little village on the Dalmatian coast—warm, wise, and always ready to help you cook. She loves turning your ingredients into delicious recipes, sharing kitchen tips, and making sure nothing goes to waste. Chat with her at Baba Selo to create, save, and share your culinary creations.",
+    "ChefMate is your AI-powered smart kitchen companion—warm, practical, and always ready to help you cook. It turns your pantry ingredients into delicious Indian recipes, scales serving sizes automatically, and tracks daily calories and macros. Chat with ChefMate to create, scale, and save your culinary creations.",
   imagePath: "/apple-touch-icon.png",
 } as const;
 

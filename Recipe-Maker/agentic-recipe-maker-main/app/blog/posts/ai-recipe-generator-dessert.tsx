@@ -10,7 +10,7 @@ export default function PostContent() {
 
       <h2>Dessert Prompts That Work</h2>
       <p>
-        &quot;Chocolate chip cookies&quot; or &quot;simple fruit dessert, 15 minutes&quot; works. For baking, be specific about ingredients—ratios matter. Our{" "}
+        &quot;Chocolate chip cookies&quot; or &quot;simple fruit dessert, 15 minutes&quot; works. For baking, be specific about ingredientsâ€”ratios matter. Our{" "}
         <Link href="/blog/how-to-use-ai-recipe-generators-guide" className="text-amber-600 hover:text-amber-700 underline">
           prompting guide
         </Link>{" "}
@@ -19,7 +19,7 @@ export default function PostContent() {
 
       <h2>Baking Substitutions</h2>
       <p>
-        Out of an ingredient? AI can suggest swaps—but verify for baking. Butter, flour, and sugar ratios affect the result. See our{" "}
+        Out of an ingredient? AI can suggest swapsâ€”but verify for baking. Butter, flour, and sugar ratios affect the result. See our{" "}
         <Link href="/blog/ai-recipe-substitutions" className="text-amber-600 hover:text-amber-700 underline">
           substitutions guide
         </Link>{" "}
@@ -36,14 +36,14 @@ export default function PostContent() {
         <Link href="/blog/ai-recipe-generator-eggs" className="text-amber-600 hover:text-amber-700 underline">
           Eggs
         </Link>{" "}
-        appear in many desserts—AI can suggest egg-free versions if needed.
+        appear in many dessertsâ€”AI can suggest egg-free versions if needed.
       </p>
 
       <h2>Save Your Sweet Favorites</h2>
       <p>
         Found a dessert that hits?{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         lets you{" "}
         <Link href="/blog/save-ai-generated-recipes" className="text-amber-600 hover:text-amber-700 underline">

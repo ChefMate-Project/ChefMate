@@ -86,7 +86,7 @@ export const TimerPopup: React.FC<TimerPopupProps> = ({
             </div>
             <div>
               <h2 className="text-xl font-bold">Set a Timer</h2>
-              <p className="text-sm text-gray-600">Let Baba keep track of time for you</p>
+              <p className="text-sm text-gray-600">Let ChefMate keep track of time for you</p>
             </div>
           </div>
           <button

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "./blog/blog-config";
 
-const SITE_URL = "https://www.babaselo.com";
+const SITE_URL = "https://chefmate.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();

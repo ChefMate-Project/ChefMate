@@ -5,7 +5,7 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        AI recipe generators can be surprisingly good—or surprisingly off. Here&apos;s what to expect, what to double-check, and how to get more reliable results.
+        AI recipe generators can be surprisingly goodâ€”or surprisingly off. Here&apos;s what to expect, what to double-check, and how to get more reliable results.
       </p>
 
       <h2>What AI Gets Right</h2>
@@ -14,12 +14,12 @@ export default function PostContent() {
         <Link href="/blog/how-to-use-ai-recipe-generators-guide" className="text-amber-600 hover:text-amber-700 underline">
           better prompts
         </Link>
-        , specificity helps—the more you give, the more accurate the output.
+        , specificity helpsâ€”the more you give, the more accurate the output.
       </p>
 
       <h2>What to Double-Check</h2>
       <p>
-        Cooking times, temperatures, and scaling can be wrong. Always verify protein temps (165°F for chicken, etc.). Our{" "}
+        Cooking times, temperatures, and scaling can be wrong. Always verify protein temps (165Â°F for chicken, etc.). Our{" "}
         <Link href="/blog/ai-generated-recipes-safe" className="text-amber-600 hover:text-amber-700 underline">
           safety guide
         </Link>{" "}
@@ -32,7 +32,7 @@ export default function PostContent() {
 
       <h2>Substitutions and Accuracy</h2>
       <p>
-        AI can suggest substitutions—but verify baking ratios and critical ingredients. See our{" "}
+        AI can suggest substitutionsâ€”but verify baking ratios and critical ingredients. See our{" "}
         <Link href="/blog/ai-recipe-substitutions" className="text-amber-600 hover:text-amber-700 underline">
           substitutions guide
         </Link>{" "}
@@ -47,9 +47,9 @@ export default function PostContent() {
       <p>
         Tools like{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        let you refine in chat—&quot;that was too salty, suggest less salt&quot;—and save the improved version. Building a collection of tested recipes improves your results.
+        let you refine in chatâ€”&quot;that was too salty, suggest less salt&quot;â€”and save the improved version. Building a collection of tested recipes improves your results.
       </p>
     </ArticleWrapper>
   );

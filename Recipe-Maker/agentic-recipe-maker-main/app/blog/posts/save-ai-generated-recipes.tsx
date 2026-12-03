@@ -10,9 +10,9 @@ export default function PostContent() {
 
       <h2>Why Save AI Recipes?</h2>
       <p>
-        Chat history scrolls away. A saved recipe lives in your profile—you can find it next week, share the link, or tweak it. Tools like{" "}
+        Chat history scrolls away. A saved recipe lives in your profileâ€”you can find it next week, share the link, or tweak it. Tools like{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         let you save recipes with one click and access them anytime.
       </p>
@@ -31,7 +31,7 @@ export default function PostContent() {
 
       <h2>Sharing and Remixing</h2>
       <p>
-        Saved recipes can be shared via link. You can also ask the AI to remix a saved recipe—&quot;make it vegan&quot; or &quot;half the portions&quot;—and save the new version. Compare{" "}
+        Saved recipes can be shared via link. You can also ask the AI to remix a saved recipeâ€”&quot;make it vegan&quot; or &quot;half the portions&quot;â€”and save the new version. Compare{" "}
         <Link href="/blog/ai-recipe-generator-comparison" className="text-amber-600 hover:text-amber-700 underline">
           which tools support saving
         </Link>.

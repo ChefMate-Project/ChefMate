@@ -21,7 +21,7 @@ export default function PostContent() {
       <p>
         DishGen and ChefGPT offer built-in meal planners.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         lets you chat to build a plan and{" "}
         <Link href="/blog/save-ai-generated-recipes" className="text-amber-600 hover:text-amber-700 underline">

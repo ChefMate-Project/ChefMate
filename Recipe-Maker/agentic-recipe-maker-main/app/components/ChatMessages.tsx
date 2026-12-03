@@ -175,7 +175,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
                 body: JSON.stringify({
                     recipeContent: msg,
                     // No need to send userId in body anymore, backend uses token
-                    cuisineType: classification?.cuisine || "Croatian",
+                    cuisineType: classification?.cuisine || "Indian",
                     cookingDifficulty: classification?.difficulty || "Medium",
                     cookingTime: classification?.cooking_time || "2 hours",
                     diet: classification?.diet || ["gluten-free", "paleo"],
@@ -349,7 +349,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
         { text: "What's your secret to perfect homemade meals?", icon: <FontAwesomeIcon icon={faUtensils} className="w-3 h-3 text-amber-700/80 shrink-0" /> },
         { text: "Tell me a funny story from the kitchen", icon: <FontAwesomeIcon icon={faFaceSmile} className="w-3 h-3 text-amber-700/80 shrink-0" /> },
         { text: "Give me a recipe for a romantic dinner", icon: <FontAwesomeIcon icon={faHeart} className="w-3 h-3 text-amber-700/80 shrink-0" /> },
-        { text: "Tell me about SELO olive oil", icon: <FontAwesomeIcon icon={faLeaf} className="w-3 h-3 text-amber-700/80 shrink-0" /> },
+        { text: "Suggest a high-protein Indian vegetarian meal", icon: <FontAwesomeIcon icon={faLeaf} className="w-3 h-3 text-amber-700/80 shrink-0" /> },
         { text: "Can you set a timer for 15 minutes?", icon: <FontAwesomeIcon icon={faClock} className="w-3 h-3 text-amber-700/80 shrink-0" /> },
         { text: "What's in season right now?", icon: <FontAwesomeIcon icon={faSun} className="w-3 h-3 text-amber-700/80 shrink-0" /> },
         { text: "Help me plan my meals for the week", icon: <FontAwesomeIcon icon={faCalendarDays} className="w-3 h-3 text-amber-700/80 shrink-0" /> },
@@ -449,7 +449,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
                                     <p key={mealPlanFunFactIndex} className="text-gray-600 text-sm leading-relaxed italic">
                                         &ldquo;{currentFact}&rdquo;
                                     </p>
-                                    <p className="text-amber-600 text-xs font-medium">— Baba Selo</p>
+                                    <p className="text-amber-600 text-xs font-medium">— ChefMate</p>
                                 </>
                             )}
                         </div>

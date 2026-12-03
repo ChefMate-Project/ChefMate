@@ -23,7 +23,7 @@ export default function PostContent() {
         <Link href="/blog/ai-recipe-generator-vegan" className="text-amber-600 hover:text-amber-700 underline">
           vegan
         </Link>
-        , try &quot;vegan Mediterranean bowl.&quot; For speed, add &quot;under 30 minutes&quot;—see our{" "}
+        , try &quot;vegan Mediterranean bowl.&quot; For speed, add &quot;under 30 minutes&quot;â€”see our{" "}
         <Link href="/blog/ai-recipe-generator-quick-meals" className="text-amber-600 hover:text-amber-700 underline">
           quick meals guide
         </Link>.
@@ -42,9 +42,9 @@ export default function PostContent() {
       <p>
         Mediterranean recipes often become staples.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        lets you chat—&quot;Mediterranean chicken with olives and lemon&quot;—and save recipes. Compare{" "}
+        lets you chatâ€”&quot;Mediterranean chicken with olives and lemon&quot;â€”and save recipes. Compare{" "}
         <Link href="/blog/ai-recipe-generator-comparison" className="text-amber-600 hover:text-amber-700 underline">
           AI recipe tools
         </Link>{" "}

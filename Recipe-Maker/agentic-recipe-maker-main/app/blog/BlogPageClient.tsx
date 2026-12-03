@@ -60,15 +60,15 @@ export default function BlogPageClient() {
       <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="sticky top-0 bg-amber-50/95 backdrop-blur-sm z-10 py-4 -mx-4 px-4 mb-8 shadow-sm border-b border-amber-100 flex items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-amber-900">Baba Selo AI Recipe Generator Blog</h1>
+            <h1 className="text-3xl font-bold text-amber-900">ChefMate AI Recipe Generator Blog</h1>
             <p className="text-amber-800/70 text-sm mt-0.5">
               Recipes, tips, and AI cooking insights.
             </p>
           </div>
-          <Link href="/" className="flex-shrink-0 w-24 h-24 relative block" aria-label="Go to Baba Selo home">
+          <Link href="/" className="flex-shrink-0 w-24 h-24 relative block" aria-label="Go to ChefMate home">
             <Image
-              src="/baba-removebg.png"
-              alt="Baba Selo"
+              src="/chefmate-logo.png"
+              alt="ChefMate"
               fill
               className="object-contain"
               sizes="96px"

@@ -28,7 +28,7 @@ export default function PostContent() {
       <p>
         For the simplest free option: Let&apos;s Foodie or FoodsGPT. For meal plans and chat: DishGen. For calorie tracking: ChefGPT. For pantry-first matching: Supercook. For a warm, conversational experience where you can save recipes and get AI food images,{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         is built for cooks who love to chat and build a collection.
       </p>

@@ -7,7 +7,7 @@ export const RecipeFooter = () => {
     <div className="text-center mb-6 mt-12 pb-12">
       <div className="flex justify-center mb-3">
         <Image
-          src="/baba-removebg.png"
+          src="/chefmate-logo.png"
           alt="ChefMate"
           width={96}
           height={96}

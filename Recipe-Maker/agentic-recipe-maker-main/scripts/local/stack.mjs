@@ -13,8 +13,8 @@ dotenv.config({ path: path.join(root, '.env'), quiet: true });
 export const env = {
   ...process.env,
   SPACETIMEDB_URL: process.env.LOCAL_SPACETIMEDB_URL || `http://127.0.0.1:${process.env.LOCAL_SPACETIME_PORT || 3100}`,
-  SPACETIMEDB_DATABASE: process.env.LOCAL_SPACETIMEDB_DATABASE || 'baba-selo-local',
-  POSTGRES_URL: process.env.LOCAL_POSTGRES_URL || `postgresql://baba:baba-local-only@127.0.0.1:${process.env.LOCAL_POSTGRES_PORT || 5433}/baba_selo`,
+  SPACETIMEDB_DATABASE: process.env.LOCAL_SPACETIMEDB_DATABASE || 'chefmate-local',
+  POSTGRES_URL: process.env.LOCAL_POSTGRES_URL || `postgresql://chefmate:chefmate-local-only@127.0.0.1:${process.env.LOCAL_POSTGRES_PORT || 5433}/chefmate`,
   PORT: process.env.LOCAL_APP_PORT || '3001',
 };
 env.DATABASE_URL = env.POSTGRES_URL;

@@ -31,9 +31,9 @@ export async function RecipeSchema({ recipeId }: RecipeSchemaProps) {
   if (!data) return null;
 
   const name = data.recipeTitle || "Recipe";
-  const image = data.imageURL || "https://www.babaselo.com/baba-removebg.png";
+  const image = data.imageURL || "https://chefmate.app/chefmate-logo.png";
   const description = data.recipeSummary || `A delicious ${data.cuisineType || ""} recipe for ${name}`;
-  const url = `https://www.babaselo.com/recipe/${recipeId}`;
+  const url = `https://chefmate.app/recipe/${recipeId}`;
 
   const ingredients: string[] = Array.isArray(data.ingredients)
     ? data.ingredients.filter((i): i is string => typeof i === "string")

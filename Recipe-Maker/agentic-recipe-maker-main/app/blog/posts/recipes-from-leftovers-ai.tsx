@@ -5,7 +5,7 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Leftover ingredients are perfect for AI recipe generators. List what you have, and the AI creates a recipe that uses it all—reducing waste and sparking creativity.
+        Leftover ingredients are perfect for AI recipe generators. List what you have, and the AI creates a recipe that uses it allâ€”reducing waste and sparking creativity.
       </p>
 
       <h2>Why Leftovers Work So Well with AI</h2>
@@ -19,15 +19,15 @@ export default function PostContent() {
 
       <h2>How to Prompt for Leftovers</h2>
       <p>
-        Be specific: &quot;I have 2 cups cooked rice, 1 chicken breast, soy sauce, and green onions—Asian-inspired, 20 minutes.&quot; Include quantities and any must-use items. Mention dietary needs or time limits so the AI adapts.
+        Be specific: &quot;I have 2 cups cooked rice, 1 chicken breast, soy sauce, and green onionsâ€”Asian-inspired, 20 minutes.&quot; Include quantities and any must-use items. Mention dietary needs or time limits so the AI adapts.
       </p>
 
       <h2>Tools That Shine for Leftovers</h2>
       <p>
         <Link href="/blog/ai-recipe-generator-comparison" className="text-amber-600 hover:text-amber-700 underline">
-          Supercook and Baba Selo
+          Supercook and ChefMate
         </Link>{" "}
-        are especially strong for pantry-leftover use cases. Supercook has a huge database; Baba Selo lets you chat naturally and{" "}
+        are especially strong for pantry-leftover use cases. Supercook has a huge database; ChefMate lets you chat naturally and{" "}
         <Link href="/blog/save-ai-generated-recipes" className="text-amber-600 hover:text-amber-700 underline">
           save recipes
         </Link>{" "}
@@ -36,7 +36,7 @@ export default function PostContent() {
 
       <h2>Reduce Waste, Save Money</h2>
       <p>
-        Using AI for leftovers cuts food waste and grocery runs. Try it before your next shop—you might find you need less than you thought. For more tips, see our{" "}
+        Using AI for leftovers cuts food waste and grocery runs. Try it before your next shopâ€”you might find you need less than you thought. For more tips, see our{" "}
         <Link href="/blog/mistakes-using-ai-recipes" className="text-amber-600 hover:text-amber-700 underline">
           mistakes to avoid
         </Link>{" "}

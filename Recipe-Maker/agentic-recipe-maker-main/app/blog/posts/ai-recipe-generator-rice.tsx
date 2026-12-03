@@ -5,12 +5,12 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Rice is a blank canvas for AI recipe generators. Fried rice, pilaf, risotto, grain bowls—get ideas for any style and any rice you have on hand.
+        Rice is a blank canvas for AI recipe generators. Fried rice, pilaf, risotto, grain bowlsâ€”get ideas for any style and any rice you have on hand.
       </p>
 
       <h2>Specify Rice Type and Style</h2>
       <p>
-        &quot;Jasmine rice, Asian stir-fry&quot; or &quot;arborio rice, risotto&quot; helps. Leftover cooked rice? Perfect for fried rice—mention it. Our{" "}
+        &quot;Jasmine rice, Asian stir-fry&quot; or &quot;arborio rice, risotto&quot; helps. Leftover cooked rice? Perfect for fried riceâ€”mention it. Our{" "}
         <Link href="/blog/recipes-from-leftovers-ai" className="text-amber-600 hover:text-amber-700 underline">
           leftovers guide
         </Link>{" "}
@@ -42,9 +42,9 @@ export default function PostContent() {
       <p>
         Most AI recipe generators understand rice.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        lets you chat naturally—&quot;rice, chicken, whatever veggies—something quick&quot;—and{" "}
+        lets you chat naturallyâ€”&quot;rice, chicken, whatever veggiesâ€”something quick&quot;â€”and{" "}
         <Link href="/blog/save-ai-generated-recipes" className="text-amber-600 hover:text-amber-700 underline">
           save recipes
         </Link>{" "}

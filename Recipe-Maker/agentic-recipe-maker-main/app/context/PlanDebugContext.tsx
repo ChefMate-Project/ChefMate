@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 
-const STORAGE_KEY = "baba-selo-plan-debug-override";
+const STORAGE_KEY = "chefmate-plan-debug-override";
 
 export type PlanOverride = "actual" | "logged_out" | "free" | "pro";
 

@@ -33,7 +33,7 @@ On Windows, the launcher finds the installed standalone server under `%LOCALAPPD
 | `LOCAL_SPACETIME_PORT` | `3100` | Native SpacetimeDB port |
 | `LOCAL_POSTGRES_URL` | Unset | Use your PostgreSQL server instead of PGlite |
 | `LOCAL_SPACETIMEDB_URL` | `http://127.0.0.1:3100` | SpacetimeDB address |
-| `LOCAL_SPACETIMEDB_DATABASE` | `baba-selo-local` | Module database name |
+| `LOCAL_SPACETIMEDB_DATABASE` | `chefmate-local` | Module database name |
 | `SPACETIME_SERVER_BIN` | Auto-detected | Native server executable |
 
 The launcher reads `.env.local`, then `.env`. It passes the selected local database URLs to Next.js as `POSTGRES_URL`, `DATABASE_URL`, and `SPACETIMEDB_URL`. A stale cloud database environment cannot silently override those local defaults. Production payment, email, and cron credentials are removed from the launched app's environment.
@@ -59,7 +59,7 @@ Only one launcher may open this checkout's PGlite directory. An active PID lock 
 Install PostgreSQL and [pgvector](https://github.com/pgvector/pgvector), create a database, then set:
 
 ```dotenv
-LOCAL_POSTGRES_URL=postgresql://YOUR_LOCAL_USER:YOUR_LOCAL_PASSWORD@127.0.0.1:5432/baba_selo
+LOCAL_POSTGRES_URL=postgresql://YOUR_LOCAL_USER:YOUR_LOCAL_PASSWORD@127.0.0.1:5432/chefmate
 ```
 
 `npm run dev` uses this server instead of starting PGlite. The server must have pgvector installed, and the role must be able to run `CREATE EXTENSION IF NOT EXISTS vector`. LangChain creates its semantic tables on first use.

@@ -185,9 +185,9 @@ export default function Marketplace() {
         <div className="min-h-[100vh]">
             <div className="max-w-7xl mx-auto px-4 py-8">
                 <div className="flex flex-col items-center mb-12">
-                    <img src="/baba-removebg.png" alt="Baba" className="w-32 h-32 mb-4" />
-                    <h1 className="text-center text-2xl font-semibold mb-4">Spend your spoons on discount codes!</h1>
-                    <p className="text-amber-900/80 text-center">Collect spoons by saving recipes and chatting with Baba, then redeem them for vouchers on premium <a href="https://seloolive.com/products/authentic-croatian-olive-oil?variant=40790542549035" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-700 transition-colors underline">SELO Olive Oil</a>.
+                    <img src="/chefmate-logo.png" alt="ChefMate" className="w-32 h-32 mb-4 object-contain" />
+                    <h1 className="text-center text-2xl font-semibold mb-4">ChefMate Rewards</h1>
+                    <p className="text-amber-900/80 text-center">Collect points by saving recipes and cooking with ChefMate.
                     </p>
                 </div>
 

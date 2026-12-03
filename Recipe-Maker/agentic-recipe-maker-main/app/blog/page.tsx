@@ -4,7 +4,7 @@ import { BLOG_POSTS } from "./blog-config";
 import BlogPageClient from "./BlogPageClient";
 
 const POSTS_PER_PAGE = 6;
-const SITE_URL = "https://www.babaselo.com";
+const SITE_URL = "https://chefmate.app";
 
 type Props = { searchParams: Promise<{ page?: string }> };
 
@@ -29,8 +29,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     metadataBase: new URL(SITE_URL),
     title:
       currentPage === 1
-        ? "Baba Selo AI Recipe Generator Blog"
-        : `Baba Selo AI Recipe Generator Blog - Page ${currentPage}`,
+        ? "ChefMate AI Recipe Generator Blog"
+        : `ChefMate AI Recipe Generator Blog - Page ${currentPage}`,
     alternates: {
       canonical,
       ...(prev && { prev }),

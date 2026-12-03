@@ -13,10 +13,10 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: "ChefMate | Your AI Indian Recipe Companion—Authentic Recipes, Grandma Vibes",
+  title: "ChefMate | Smart AI Kitchen Assistant & Nutrition Tracker",
   description:
-    "The perfect AI Indian recipe companion. Actually accurate recipes, sounds and acts like your grandma, gives real advice—not generic bot nonsense. Create, save, and cook with confidence.",
-  keywords: ["Indian recipes", "AI recipe companion", "grandma recipes", "ChefMate", "authentic Indian cooking", "AI cooking assistant"],
+    "Your AI Indian recipe companion. Ingredient-based recipe generation, automatic serving-size scaling, interactive cooking mode, and daily macro tracking.",
+  keywords: ["ChefMate", "Indian recipes", "AI recipe companion", "serving scaling", "macro tracker", "AI cooking assistant"],
   icons: {
     icon: [
       {
@@ -31,27 +31,27 @@ export const metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "ChefMate | Your AI Indian Recipe Companion—Authentic Recipes, Grandma Vibes",
+    title: "ChefMate | Your AI Indian Recipe Companion—Authentic Recipes & Macro Tracking",
     description:
-      "The perfect AI Indian recipe companion. Actually accurate recipes, sounds and acts like your grandma, gives real advice—not generic bot nonsense.",
-    url: "https://www.babaselo.com",
+      "The perfect AI Indian recipe companion. Ingredient-based recipes, serving-size scaling, and daily nutrition tracking.",
+    url: "https://chefmate.app",
     type: "website",
     siteName: "ChefMate",
     images: [
       {
-        url: "https://www.babaselo.com/og-image.jpg",
+        url: "https://chefmate.app/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "ChefMate - Your AI Indian recipe companion with accurate recipes and grandma vibes",
+        alt: "ChefMate - Smart AI Kitchen Assistant",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ChefMate | Your AI Indian Recipe Companion—Authentic Recipes, Grandma Vibes",
+    title: "ChefMate | Your AI Indian Recipe Companion—Authentic Recipes & Macro Tracking",
     description:
-      "The perfect AI Indian recipe companion. Actually accurate recipes, sounds and acts like your grandma, gives real advice—not generic bot nonsense.",
-    images: ["https://www.babaselo.com/twitter-image.jpg"],
+      "The perfect AI Indian recipe companion. Ingredient-based recipes, serving-size scaling, and daily nutrition tracking.",
+    images: ["https://chefmate.app/twitter-image.jpg"],
   },
 };
 

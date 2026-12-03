@@ -130,7 +130,7 @@ const SpoonStats = () => {
     return (
       <SidebarLayout>
       <div className="flex flex-col items-center justify-center min-h-screen">
-        <img src="/baba-removebg.png" alt="Baba" className="w-32 h-32 mb-6" />
+        <img src="/chefmate-logo.png" alt="ChefMate" className="w-32 h-32 mb-6 object-contain" />
         <div className="typing-indicator flex space-x-2">
           <div className="dot rounded-full w-6 h-6"></div>
           <div className="dot rounded-full w-6 h-6"></div>
@@ -144,11 +144,11 @@ const SpoonStats = () => {
   return (
     <SidebarLayout>
     <div className="max-w-4xl mx-auto px-4 py-8">
-      {/* Add Baba Selo logo and title */}
+      {/* Add ChefMate logo and title */}
       <div className="flex flex-col items-center mb-12">
-        <img src="/baba-removebg.png" alt="Baba" className="w-32 h-32 mb-4" />
+        <img src="/chefmate-logo.png" alt="ChefMate" className="w-32 h-32 mb-4 object-contain" />
         <h1 className="text-center text-2xl font-semibold mb-4">
-          Let's see how many points you've earned, dear!
+          Let&apos;s see how many points you&apos;ve earned!
         </h1>
         <div className="flex items-center gap-2">
         <p className="text-amber-900/70">Track your cooking achievements</p>
@@ -180,7 +180,7 @@ const SpoonStats = () => {
         ) : (
           <div className="text-center py-8">
             <div className="text-2xl font-bold mb-4">No Points Yet!</div>
-            <p className="text-amber-900/70 mb-6">Time to start your cooking journey with Baba!</p>
+            <p className="text-amber-900/70 mb-6">Time to start your cooking journey with ChefMate!</p>
             <Link
               href="/"
               className="inline-flex items-center px-6 py-3 bg-amber-600 text-white rounded-full hover:bg-amber-700 transition-colors"
@@ -243,7 +243,7 @@ const SpoonStats = () => {
                       { action: "Discovering perfect dish pairings", points: "15", emoji: "🍷" },
                       { action: "Generating AI recipe images", points: "10", emoji: "🎨" },
                       { action: "Uploading your own recipe photos", points: "25-100", note: "(for authentic food photos)", emoji: "📸" },
-                      { action: "Chatting with Baba about your recipe", points: "5", note: "(per meaningful interaction)", emoji: "💬" },
+                      { action: "Chatting with ChefMate about your recipe", points: "5", note: "(per meaningful interaction)", emoji: "💬" },
                       { action: "Having others like your shared recipes", points: "10", note: "(per like)", emoji: "❤️" }
                     ].map((item, index) => (
                       <div
@@ -276,8 +276,8 @@ const SpoonStats = () => {
                   <p className="font-semibold text-yellow-800">🌟 Pro tips:</p>
                   <ul className="list-disc list-inside space-y-1 ml-2 text-yellow-800">
                     <li>Completing all recipe sections in one session earns bonus points!</li>
-                    <li>Regular interactions with Baba unlock special achievements</li>
-                    <li>Try asking Baba about traditional cooking techniques</li>
+                    <li>Regular interactions with ChefMate unlock special achievements</li>
+                    <li>Try asking ChefMate about traditional cooking techniques</li>
                     <li>Share your recipes to earn points from the community</li>
                   </ul>
                 </div>
@@ -295,7 +295,7 @@ const SpoonStats = () => {
                 <div className="bg-green-50 rounded-lg p-4">
                   <p className="font-semibold text-green-800">🎁 Coming Soon:</p>
                   <ul className="list-disc list-inside space-y-1 ml-2 text-green-800">
-                    <li>Exclusive discounts on SELO olive oil and partnering brands</li>
+                    <li>Exclusive perks with partnering kitchen brands</li>
                     <li>Special rewards and free product giveaways</li>
                     <li>Seasonal cooking contests with exciting prizes</li>
                     <li>Early access to new ChefMate features</li>

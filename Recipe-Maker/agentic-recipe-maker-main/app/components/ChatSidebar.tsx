@@ -5,7 +5,6 @@ import { faHamburger, faPersonRifle, faPencilRuler, faClose, faThumbtack, faTras
 import { useAuth } from "../context/AuthContext";
 import { RecipeList } from "./RecipeList";
 import { ChatList } from "./ChatList";
-import { SeloOilPromo } from "./SeloOilPromo";
 import Link from "next/link";
 import Image from "next/image";
 import { doc, onSnapshot } from '../lib/backend/database';
@@ -152,8 +151,8 @@ export const ChatSidebar = ({
                         <div className="relative w-8 h-8">
                             {!imageError ? (
                                 <Image
-                                    src="/baba-removebg.png"
-                                    alt="Baba Logo"
+                                    src="/chefmate-logo.png"
+                                    alt="ChefMate Logo"
                                     fill
                                     className={`object-contain transition-opacity duration-300 ${
                                         isImageLoading ? 'opacity-0' : 'opacity-100'

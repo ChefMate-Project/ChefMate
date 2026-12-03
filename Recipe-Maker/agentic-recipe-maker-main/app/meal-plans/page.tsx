@@ -37,15 +37,15 @@ const MEAL_PLAN_FAQ = [
   },
   {
     q: "How are the plans created?",
-    a: "Baba creates plans based on what you tell her—diet, cuisines, time limits. Each plan is fresh—daily plans are new each day, weekly plans are new each week. They show up in your inbox when you choose.",
+    a: "ChefMate creates plans based on what you tell it—diet, cuisines, time limits. Each plan is fresh—daily plans are new each day, weekly plans are new each week. They show up in your inbox when you choose.",
   },
   {
     q: "Do I need a shopping list?",
     a: "For weekly plans, a consolidated list helps you buy everything in one trip. If you prefer to wing it or shop as you go, you can turn it off.",
   },
   {
-    q: "Can I tell Baba what ingredients I have?",
-    a: "Yes. Use the optional 'Ingredients on hand' field to list what's in your fridge or pantry. Baba will prioritize recipes that use those ingredients and reduce waste.",
+    q: "Can I tell ChefMate what ingredients I have?",
+    a: "Yes. Use the optional 'Ingredients on hand' field to list what's in your fridge or pantry. ChefMate will prioritize recipes that use those ingredients and reduce waste.",
   },
 ];
 
@@ -198,7 +198,7 @@ function MealPlansContent() {
     type: string;
     content: string;
     subject: string;
-    babaTip?: string;
+    chefTip?: string;
     slots?: { timeSlot: string; recipeId: string; recipeName: string; description: string }[];
     days?: { day: number; dayName: string; slots: { timeSlot: string; recipeId: string; recipeName: string; description: string }[] }[];
     shoppingList?: string;
@@ -261,7 +261,7 @@ function MealPlansContent() {
           type: data.type || "daily",
           content: data.content || "",
           subject: data.subject || "",
-          babaTip: data.babaTip,
+          chefTip: data.chefTip,
           slots: data.slots,
           days: data.days,
           shoppingList: data.shoppingList,
@@ -288,7 +288,7 @@ function MealPlansContent() {
               type: data.type || "weekly",
               content: data.content || "",
               subject: data.subject || "",
-              babaTip: data.babaTip,
+              chefTip: data.chefTip,
               slots: data.slots,
               days: data.days,
               shoppingList: data.shoppingList,
@@ -628,9 +628,9 @@ function MealPlansContent() {
       <SidebarLayout>
         <div className="min-h-screen bg-gradient-to-b from-amber-50/50 to-white">
           <div className="max-w-4xl mx-auto px-4 py-16">
-            {/* Baba image at top */}
+            {/* ChefMate logo at top */}
             <div className="flex justify-center mb-10">
-              <Image src="/baba-removebg.png" alt="ChefMate" width={160} height={160} className="object-contain" />
+              <Image src="/chefmate-logo.png" alt="ChefMate" width={160} height={160} className="object-contain" />
             </div>
 
             <div className="text-center md:text-left max-w-2xl mx-auto">
@@ -702,7 +702,7 @@ function MealPlansContent() {
         {sendingNow && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-amber-50/95 backdrop-blur-sm">
             <div className="max-w-lg mx-auto px-6 py-12 text-center">
-              <Image src="/baba-removebg.png" alt="ChefMate" width={120} height={120} className="mx-auto mb-6 object-contain" />
+              <Image src="/chefmate-logo.png" alt="ChefMate" width={120} height={120} className="mx-auto mb-6 object-contain" />
               <div className="mb-4">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-100 rounded-full text-amber-800 font-medium animate-pulse">
                   <span className="w-2 h-2 rounded-full bg-amber-500" />
@@ -743,12 +743,12 @@ function MealPlansContent() {
 
         <div className="min-h-screen bg-gradient-to-b from-amber-50/50 to-white">
           <div className="max-w-5xl mx-auto px-4 py-12">
-            {/* Header with Baba */}
+            {/* Header with ChefMate */}
             <div className="flex flex-col sm:flex-row items-center gap-6 mb-12">
-              <Image src="/baba-removebg.png" alt="ChefMate" width={80} height={80} className="object-contain flex-shrink-0" />
+              <Image src="/chefmate-logo.png" alt="ChefMate" width={80} height={80} className="object-contain flex-shrink-0" />
               <div>
                 <h1 className="text-3xl font-bold text-gray-900">Your Meal Plans</h1>
-                <p className="text-gray-600 mt-1">Configure how Baba plans your meals.</p>
+                <p className="text-gray-600 mt-1">Configure how ChefMate plans your meals.</p>
               </div>
             </div>
 
@@ -955,9 +955,9 @@ function MealPlansContent() {
                                         </p>
                                       </div>
                                     ))}
-                                    {plan.babaTip && (
+                                    {plan.chefTip && (
                                       <p className="pt-2 text-amber-800/90 italic border-t border-amber-200 mt-2">
-                                        Baba Tip: {plan.babaTip}
+                                        ChefMate Tip: {plan.chefTip}
                                       </p>
                                     )}
                                   </>
@@ -988,9 +988,9 @@ function MealPlansContent() {
                                         </div>
                                       ) : null;
                                     })()}
-                                    {plan.babaTip && (
+                                    {plan.chefTip && (
                                       <p className="pt-2 text-amber-800/90 italic border-t border-amber-200 mt-2">
-                                        Baba Tip: {plan.babaTip}
+                                        ChefMate Tip: {plan.chefTip}
                                       </p>
                                     )}
                                   </>

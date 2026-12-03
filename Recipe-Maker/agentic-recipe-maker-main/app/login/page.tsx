@@ -9,18 +9,18 @@ const Login = () => {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-amber-50/80 to-white">
-      {/* Baba logo */}
+      {/* ChefMate logo */}
       <Image
-        src="/baba.png"
-        alt="Baba Logo"
+        src="/chefmate-logo.png"
+        alt="ChefMate Logo"
         width={150}
         height={150}
         className="mb-4"
       />
 
       {/* Title and Subtitle */}
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Ask me anything, dear</h1>
-      <p className="text-gray-600 mb-8 text-center max-w-sm">Your AI Indian recipe companion—accurate recipes, real grandma vibes, and advice that actually helps. No generic bot nonsense.</p>
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">Welcome to ChefMate</h1>
+      <p className="text-gray-600 mb-8 text-center max-w-sm">Your AI Indian recipe companion—accurate ingredient-based recipes, serving-size scaling, and daily nutrition tracking.</p>
 
       {/* Auth Container */}
       <div className="flex flex-col items-center w-full max-w-[320px] px-6">

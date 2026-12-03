@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getPostBySlug } from "../blog-config";
 
 export const runtime = "edge";
-export const alt = "Baba Selo Blog Post";
+export const alt = "ChefMate Blog Post";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,8 +14,8 @@ export default async function Image({
   const { slug } = await params;
   const post = getPostBySlug(slug);
 
-  const title = post?.title ?? "Baba Selo AI Recipe Generator Blog";
-  const siteName = "Baba Selo";
+  const title = post?.title ?? "ChefMate AI Recipe Generator Blog";
+  const siteName = "ChefMate";
 
   return new ImageResponse(
     (
@@ -82,7 +82,7 @@ export default async function Image({
             👨‍🍳
           </div>
           <span style={{ fontSize: 18, color: "#78350f", fontWeight: 600 }}>
-            babaselo.com/blog
+            chefmate.app/blog
           </span>
         </div>
       </div>

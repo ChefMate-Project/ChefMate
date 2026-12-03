@@ -97,7 +97,7 @@ export const ImageUploadPopup: React.FC<ImageUploadPopupProps> = ({
             <div>
               <h2 className="text-xl font-bold">Share an Image</h2>
               <div className="flex items-center gap-1">
-                <p className="text-sm text-gray-600">Let Baba analyze what you share</p>
+                <p className="text-sm text-gray-600">Let ChefMate analyze what you share</p>
                 <div className="group relative">
                   <FontAwesomeIcon 
                     icon={faCircleInfo} 
@@ -117,7 +117,7 @@ export const ImageUploadPopup: React.FC<ImageUploadPopupProps> = ({
                         </li>
                         <li className="flex items-center">
                           <span className="mr-1.5">•</span>
-                          <span>Baba's nostalgic stories about your scenes</span>
+                          <span>ChefMate&apos;s culinary insights about your scenes</span>
                         </li>
                         <li className="flex items-center">
                           <span className="mr-1.5">•</span>
@@ -236,7 +236,7 @@ export const ImageUploadPopup: React.FC<ImageUploadPopupProps> = ({
                 : "bg-amber-600 text-white hover:bg-amber-700"}`}
           >
             <FontAwesomeIcon icon={faCamera} />
-            {selectedFile ? "Share with Baba" : "Select an Image"}
+            {selectedFile ? "Share with ChefMate" : "Select an Image"}
           </button>
         </div>
       </div>

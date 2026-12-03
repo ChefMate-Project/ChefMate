@@ -76,7 +76,7 @@ export default function Privacy() {
                     <section className="mb-8">
                         <h2 className="text-xl font-semibold text-gray-800 mb-4">7. Contact Us</h2>
                         <p className="text-gray-600">
-                            For privacy-related questions or to exercise your rights, contact us at privacy@babaselo.com
+                            For privacy-related questions or to exercise your rights, contact us at privacy@chefmate.app
                         </p>
                     </section>
                 </div>

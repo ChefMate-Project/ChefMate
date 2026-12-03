@@ -215,11 +215,11 @@ export const RecipeChatBubble: React.FC<RecipeChatBubbleProps> = ({ recipeConten
             <button
                 onClick={() => setIsOpen(true)}
                 className="fixed bottom-6 right-6 bg-white rounded-full w-20 h-20 md:w-auto md:h-auto md:px-5 md:py-3 md:gap-2 flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 transition-all z-50 animate-chat-bubble-pulse border-2 border-amber-100"
-                aria-label="Chat with Baba Selo about this recipe"
+                aria-label="Chat with ChefMate about this recipe"
             >
                 <Image
                     src="/apple-touch-icon.png"
-                    alt="Baba Selo"
+                    alt="ChefMate"
                     width={56}
                     height={56}
                     className="object-contain md:w-10 md:h-10 shrink-0"
@@ -243,8 +243,8 @@ export const RecipeChatBubble: React.FC<RecipeChatBubbleProps> = ({ recipeConten
             {/* Header */}
             <div className="flex items-center justify-between p-3 border-b shrink-0">
                 <div className="flex items-center">
-                    <img src="/apple-touch-icon.png" alt="Baba" className="w-7 h-7 mr-2" />
-                    <h3 className="font-semibold">Chat with Baba Selo</h3>
+                    <img src="/apple-touch-icon.png" alt="ChefMate" className="w-7 h-7 mr-2 rounded-md" />
+                    <h3 className="font-semibold">Chat with ChefMate</h3>
                 </div>
                 <button 
                     onClick={() => setIsOpen(false)}

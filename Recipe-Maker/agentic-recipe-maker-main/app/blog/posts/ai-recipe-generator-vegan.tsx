@@ -19,7 +19,7 @@ export default function PostContent() {
 
       <h2>Protein Swaps and Substitutions</h2>
       <p>
-        Tofu, tempeh, lentils, chickpeas—AI knows the swaps. Ask for &quot;vegan version of this&quot; or &quot;replace chicken with tofu.&quot; See our{" "}
+        Tofu, tempeh, lentils, chickpeasâ€”AI knows the swaps. Ask for &quot;vegan version of this&quot; or &quot;replace chicken with tofu.&quot; See our{" "}
         <Link href="/blog/ai-recipe-substitutions" className="text-amber-600 hover:text-amber-700 underline">
           substitutions guide
         </Link>{" "}
@@ -47,9 +47,9 @@ export default function PostContent() {
       <p>
         Vegan recipes often become staples.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        lets you save recipes and ask for variations—&quot;make it spicier&quot; or &quot;add more protein.&quot; See{" "}
+        lets you save recipes and ask for variationsâ€”&quot;make it spicier&quot; or &quot;add more protein.&quot; See{" "}
         <Link href="/blog/save-ai-generated-recipes" className="text-amber-600 hover:text-amber-700 underline">
           why saving AI recipes matters
         </Link>.

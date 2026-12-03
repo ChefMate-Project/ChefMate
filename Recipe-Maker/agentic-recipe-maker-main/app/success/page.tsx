@@ -15,7 +15,7 @@ export default function SuccessPage() {
           href="/"
           className="inline-block bg-amber-600 text-white px-6 py-3 rounded-xl hover:bg-amber-700 transition-colors"
         >
-          Start chatting with Baba
+          Start chatting with ChefMate
         </Link>
       </div>
     </div>

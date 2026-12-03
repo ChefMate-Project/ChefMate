@@ -16,7 +16,7 @@ export default function PostContent() {
       <h2>5 Safety Habits</h2>
       <ul>
         <li>Check internal temps for meat, poultry, and fish.</li>
-        <li>Verify cooking times—AI estimates can be off.</li>
+        <li>Verify cooking timesâ€”AI estimates can be off.</li>
         <li>Watch for allergens if you have restrictions.</li>
         <li>Taste as you go and adjust.</li>
         <li>When in doubt, don&apos;t serve it.</li>
@@ -34,7 +34,7 @@ export default function PostContent() {
         </Link>{" "}
         for better results. Tools like{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         work best when you give clear constraints.
       </p>

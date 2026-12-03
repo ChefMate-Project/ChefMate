@@ -319,7 +319,7 @@ export default function SettingsPage() {
     return (
       <SidebarLayout>
       <div className="flex flex-col items-center justify-center min-h-screen">
-        <img src="/baba-removebg.png" alt="Baba" className="w-32 h-32 mb-6" />
+        <img src="/chefmate-logo.png" alt="ChefMate" className="w-32 h-32 mb-6 object-contain" />
         <div className="typing-indicator flex space-x-2">
           <div className="dot rounded-full w-6 h-6"></div>
           <div className="dot rounded-full w-6 h-6"></div>
@@ -420,7 +420,7 @@ export default function SettingsPage() {
                 <div>
                   <p className="font-medium">Add a username to unlock social features!</p>
                   <p className="text-amber-700 mt-1">
-                    Your profile will be available at www.babaselo.com/{"{username}"} where you can share recipes with friends and compete for spoons on the global leaderboard.
+                    Your profile will be available at chefmate.app/{"{username}"} where you can share recipes with friends.
                   </p>
                 </div>
               </div>
@@ -437,7 +437,7 @@ export default function SettingsPage() {
             <div>
               <h3 className="text-2xl font-bold">Recipe Image Style</h3>
               <p className="text-sm text-amber-800/70">
-                Choose how Baba should generate images of your recipes.
+                Choose how ChefMate should generate images of your recipes.
               </p>
             </div>
           </div>

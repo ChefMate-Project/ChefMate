@@ -21,7 +21,7 @@ export default function PostContent() {
       <p>
         Body text. Use{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         for internal links.
       </p>

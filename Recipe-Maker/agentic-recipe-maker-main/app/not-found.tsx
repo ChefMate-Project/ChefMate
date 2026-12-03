@@ -13,7 +13,7 @@ export default function NotFound() {
       <div className="max-w-md w-full p-8">
         <div className="mb-6 flex justify-center">
           <Image 
-            src="/baba-removebg.png" 
+            src="/chefmate-logo.png" 
             alt="ChefMate" 
             width={180} 
             height={180}

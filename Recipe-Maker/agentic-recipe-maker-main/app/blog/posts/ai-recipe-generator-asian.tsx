@@ -10,7 +10,7 @@ export default function PostContent() {
 
       <h2>Specify the Style</h2>
       <p>
-        &quot;Asian stir-fry&quot; or &quot;Chinese-style&quot; vs &quot;Thai curry&quot; vs &quot;Japanese&quot;—each has different flavors. Tell the AI what you have: soy sauce, rice vinegar, ginger, etc. Our{" "}
+        &quot;Asian stir-fry&quot; or &quot;Chinese-style&quot; vs &quot;Thai curry&quot; vs &quot;Japanese&quot;â€”each has different flavors. Tell the AI what you have: soy sauce, rice vinegar, ginger, etc. Our{" "}
         <Link href="/blog/how-to-use-ai-recipe-generators-guide" className="text-amber-600 hover:text-amber-700 underline">
           prompting guide
         </Link>{" "}
@@ -44,13 +44,13 @@ export default function PostContent() {
 
       <h2>Gluten-Free Asian</h2>
       <p>
-        Soy sauce has gluten—use tamari for gluten-free. Tell the AI &quot;gluten-free Asian&quot; if needed. See our{" "}
+        Soy sauce has glutenâ€”use tamari for gluten-free. Tell the AI &quot;gluten-free Asian&quot; if needed. See our{" "}
         <Link href="/blog/ai-recipe-generator-gluten-free" className="text-amber-600 hover:text-amber-700 underline">
           gluten-free guide
         </Link>
         .{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         lets you save your favorite Asian recipes for next time.
       </p>

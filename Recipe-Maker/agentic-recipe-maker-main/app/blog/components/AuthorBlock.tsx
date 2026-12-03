@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BABA_SELO_AUTHOR } from "../blog-constants";
+import { CHEFMATE_AUTHOR } from "../blog-constants";
 
 export function AuthorBlock() {
   return (
@@ -11,8 +11,8 @@ export function AuthorBlock() {
       <div className="flex flex-col sm:flex-row gap-4 items-start">
         <div className="flex-shrink-0 w-20 h-20 relative rounded-full overflow-hidden bg-amber-100">
           <Image
-            src={BABA_SELO_AUTHOR.imagePath}
-            alt={BABA_SELO_AUTHOR.name}
+            src={CHEFMATE_AUTHOR.imagePath}
+            alt={CHEFMATE_AUTHOR.name}
             fill
             className="object-contain"
             sizes="80px"
@@ -24,12 +24,12 @@ export function AuthorBlock() {
           </p>
           <h3 className="text-lg font-semibold text-amber-900 mt-1">
             <Link href="/" className="hover:text-amber-700 transition-colors">
-              {BABA_SELO_AUTHOR.name}
+              {CHEFMATE_AUTHOR.name}
             </Link>
           </h3>
-          <p className="text-sm text-amber-600 mt-0.5">{BABA_SELO_AUTHOR.role}</p>
+          <p className="text-sm text-amber-600 mt-0.5">{CHEFMATE_AUTHOR.role}</p>
           <p className="text-amber-800/90 mt-3 text-sm leading-relaxed">
-            {BABA_SELO_AUTHOR.description}
+            {CHEFMATE_AUTHOR.description}
           </p>
         </div>
       </div>

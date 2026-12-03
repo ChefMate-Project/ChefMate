@@ -5,7 +5,7 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Family dinners need to please everyone—including picky eaters. AI recipe generators can suggest kid-friendly, batch-friendly, and weeknight-ready ideas. Here&apos;s how.
+        Family dinners need to please everyoneâ€”including picky eaters. AI recipe generators can suggest kid-friendly, batch-friendly, and weeknight-ready ideas. Here&apos;s how.
       </p>
 
       <h2>How to Prompt for Family Dinners</h2>
@@ -25,14 +25,14 @@ export default function PostContent() {
         <Link href="/blog/ai-recipe-generator-meal-planning" className="text-amber-600 hover:text-amber-700 underline">
           meal planning
         </Link>{" "}
-        with AI—get a week of ideas at once.
+        with AIâ€”get a week of ideas at once.
       </p>
 
       <h2>Batch Cooking and Leftovers</h2>
       <p>
-        Double the recipe and save half. AI can scale—&quot;double this for 8 servings&quot;—but verify the math. Tools like{" "}
+        Double the recipe and save half. AI can scaleâ€”&quot;double this for 8 servings&quot;â€”but verify the math. Tools like{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         let you{" "}
         <Link href="/blog/save-ai-generated-recipes" className="text-amber-600 hover:text-amber-700 underline">

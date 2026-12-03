@@ -941,7 +941,7 @@ const RecipeDetails = () => {
   const handleCopyRecipe = () => {
     if (!recipe) return;
 
-    const recipeUrl = `https://www.babaselo.com/recipe/${id}`;
+    const recipeUrl = typeof window !== 'undefined' ? `${window.location.origin}/recipe/${id}` : `https://chefmate.app/recipe/${id}`;
 
     navigator.clipboard.writeText(recipeUrl).then(() => {
       setCopySuccess(true);
@@ -1263,7 +1263,7 @@ ${recipe.directions.map((direction, index) => `${index + 1}. ${direction}`).join
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center min-h-screen">
-          <img src="/baba-removebg.png" alt="Baba" className="w-32 h-32 mb-6" />
+          <img src="/chefmate-logo.png" alt="ChefMate" className="w-32 h-32 mb-6 object-contain" />
           <LoadingSpinner className="scale-100" />
         </div>
       )}

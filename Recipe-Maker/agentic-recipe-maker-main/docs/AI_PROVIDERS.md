@@ -1,6 +1,6 @@
 # Cloud and local AI providers
 
-Baba Selo supports native Anthropic Messages, Google Gemini, Ollama, Mistral, Cohere, Amazon Bedrock Converse, and Azure OpenAI adapters, as well as OpenAI and hosts that implement its chat protocol. Chat, recipe generation, enrichment, substitutions, translation, meal plans, titles, and recipe follow-ups all use the selected provider. No OpenAI key is required when using another provider.
+ChefMate supports native Anthropic Messages, Google Gemini, Ollama, Mistral, Cohere, Amazon Bedrock Converse, and Azure OpenAI adapters, as well as OpenAI and hosts that implement its chat protocol. Chat, recipe generation, enrichment, substitutions, translation, meal plans, titles, and recipe follow-ups all use the selected provider. No OpenAI key is required when using another provider.
 
 Configure `.env.local`, then restart `npm run dev`. `/admin/ai` shows the provider, models, and embedding configuration without exposing credentials. “Configured” means configuration is present, not that credentials or model access have been verified.
 

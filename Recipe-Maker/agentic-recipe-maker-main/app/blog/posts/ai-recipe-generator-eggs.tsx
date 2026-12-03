@@ -5,7 +5,7 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Eggs aren&apos;t just for breakfast. AI recipe generators can suggest frittatas, shakshuka, fried rice, and more—any time of day.
+        Eggs aren&apos;t just for breakfast. AI recipe generators can suggest frittatas, shakshuka, fried rice, and moreâ€”any time of day.
       </p>
 
       <h2>Eggs for Dinner</h2>
@@ -19,7 +19,7 @@ export default function PostContent() {
 
       <h2>Eggs + Leftovers</h2>
       <p>
-        Eggs stretch leftovers—wilted spinach, leftover rice, random veggies.{" "}
+        Eggs stretch leftoversâ€”wilted spinach, leftover rice, random veggies.{" "}
         <Link href="/blog/recipes-from-leftovers-ai" className="text-amber-600 hover:text-amber-700 underline">
           Leftover ingredients
         </Link>{" "}
@@ -36,7 +36,7 @@ export default function PostContent() {
         <Link href="/blog/ai-recipe-generator-quick-meals" className="text-amber-600 hover:text-amber-700 underline">
           quick meals
         </Link>{" "}
-        prompts—&quot;egg dish, 15 minutes&quot;—for weeknight wins. For something sweet, see{" "}
+        promptsâ€”&quot;egg dish, 15 minutes&quot;â€”for weeknight wins. For something sweet, see{" "}
         <Link href="/blog/ai-recipe-generator-dessert" className="text-amber-600 hover:text-amber-700 underline">
           AI dessert recipes
         </Link>{" "}
@@ -47,7 +47,7 @@ export default function PostContent() {
       <p>
         Egg recipes are easy to repeat.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         lets you save recipes so that shakshuka or frittata is one click away next time.
       </p>

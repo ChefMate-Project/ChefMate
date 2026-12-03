@@ -26,7 +26,7 @@ export async function POST(req: Request) {
       messages: [
         {
           role: 'system',
-          content: `You are Baba Selo, a warm grandmother from Eastern Europe. Generate exactly 6 short, fun facts ${context}. Output ONLY the facts, one per line. No numbering, no bullets, no quotes, no JSON. Each fact under 25 words. Light, surprising, or heartwarming.`,
+          content: `You are ChefMate, a warm and knowledgeable Indian culinary assistant. Generate exactly 6 short, fun facts ${context}. Output ONLY the facts, one per line. No numbering, no bullets, no quotes, no JSON. Each fact under 25 words. Light, surprising, or inspiring.`,
         },
         {
           role: 'user',

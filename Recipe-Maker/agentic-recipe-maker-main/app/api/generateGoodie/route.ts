@@ -55,8 +55,8 @@ Cost: ${data.cost} spoons
 `;
                 }).join('\n') : '';
 
-        const prompt = `Generate a UNIQUE discount code/voucher for Olive Oil from SELO (seloolive.com) with the following specifications:
-Category: Olive Oil (discount code only)
+        const prompt = `Generate a UNIQUE culinary reward voucher for ChefMate Kitchen Essentials with the following specifications:
+Category: Culinary Reward (voucher code only)
 Rarity: ${rarity}
 
 IMPORTANT: Create something COMPLETELY NEW and UNIQUE. Do not reuse or slightly modify any existing items.
@@ -72,12 +72,12 @@ Guidelines for your UNIQUE creation:
 
 1. Name must be:
    - COMPLETELY UNIQUE (not similar to any existing names listed above)
-   - A voucher/discount code name for premium Croatian olive oil
-   - Match the rarity level (common = small discount, legendary = major discount)
-   - E.g. "Summer Harvest Voucher", "Golden Grove Discount", "Dalmatian Coast Special"
+   - A reward/voucher name for premium cooking spices or kitchen essentials
+   - Match the rarity level (common = small perk, legendary = major reward)
+   - E.g. "Saffron Harvest Voucher", "Spice Rack Bundle", "ChefMate Kitchen Special"
 
 2. Description must:
-   - Describe the discount/voucher for SELO Olive Oil
+   - Describe the culinary reward voucher for ChefMate
    - Include the discount value or benefit (e.g. "10% off", "Free shipping")
    - Be compelling and appetizing
    - Match the rarity's prestige level
@@ -105,7 +105,7 @@ Please provide the item details in the following JSON format:
             messages: [
                 {
                     role: "system",
-                    content: "You are a creative copywriter who creates unique discount codes and vouchers for premium Croatian olive oil (SELO brand). You never copy or slightly modify existing items - instead, you create entirely new concepts. You only respond with valid JSON."
+                    content: "You are a creative copywriter who creates unique reward vouchers for ChefMate culinary essentials. You never copy or slightly modify existing items - instead, you create entirely new concepts. You only respond with valid JSON."
                 },
                 {
                     role: "user",

@@ -5,7 +5,7 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        AI recipe generators can turn random ingredients into dinner ideas in seconds—but only if you know how to use them well. This guide covers everything home cooks need to get better results from AI recipe tools.
+        AI recipe generators can turn random ingredients into dinner ideas in secondsâ€”but only if you know how to use them well. This guide covers everything home cooks need to get better results from AI recipe tools.
       </p>
 
       <h2>What Is an AI Recipe Generator?</h2>
@@ -22,7 +22,7 @@ export default function PostContent() {
 
       <h3 className="text-lg font-semibold text-amber-900 mt-6 mb-2">2. Mention Constraints Up Front</h3>
       <p>
-        Say if you&apos;re vegan, gluten-free, or cooking for kids. Specify time limits (&quot;under 30 minutes&quot;) or equipment (&quot;one pot only&quot;). AI tools can adapt—but only if you tell them.
+        Say if you&apos;re vegan, gluten-free, or cooking for kids. Specify time limits (&quot;under 30 minutes&quot;) or equipment (&quot;one pot only&quot;). AI tools can adaptâ€”but only if you tell them.
       </p>
 
       <h3 className="text-lg font-semibold text-amber-900 mt-6 mb-2">3. Use Leftovers and Pantry Staples</h3>
@@ -39,7 +39,7 @@ export default function PostContent() {
       <p>
         When you get a recipe you love, save it. Tools like{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         let you store recipes to your profile so you can revisit and share them later.
       </p>
@@ -54,16 +54,16 @@ export default function PostContent() {
 
       <h2>What to Watch For</h2>
       <p>
-        AI recipes are generated, not tested in a lab. Use common sense: check cooking times for proteins, taste as you go, and adjust seasoning. If something seems off, it probably is—trust your instincts.
+        AI recipes are generated, not tested in a lab. Use common sense: check cooking times for proteins, taste as you go, and adjust seasoning. If something seems off, it probably isâ€”trust your instincts.
       </p>
 
       <h2>Try It Yourself</h2>
       <p>
-        The best way to learn is to try. Start with a simple prompt like &quot;chicken, rice, lemon—Mediterranean style&quot; and see what you get. Tools like{" "}
+        The best way to learn is to try. Start with a simple prompt like &quot;chicken, rice, lemonâ€”Mediterranean style&quot; and see what you get. Tools like{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        offer a conversational experience—you can tell it what you want and get a recipe in return. Give it a spin and see how it changes your weeknight cooking. For more ideas, check out{" "}
+        offer a conversational experienceâ€”you can tell it what you want and get a recipe in return. Give it a spin and see how it changes your weeknight cooking. For more ideas, check out{" "}
         <Link href="/blog/recipes-from-leftovers-ai" className="text-amber-600 hover:text-amber-700 underline">
           creating recipes from leftovers
         </Link>{" "}

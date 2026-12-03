@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="badge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Circular warm badge -->
+  <circle cx="256" cy="196" r="144" fill="url(#badge)"/>
+  <circle cx="256" cy="196" r="132" fill="none" stroke="#FFFBEB" stroke-opacity="0.45" stroke-width="5"/>
+  <!-- Chef hat -->
+  <path d="M188 228 C154 222, 134 192, 144 160 C152 132, 180 120, 202 126 C214 96, 244 82, 272 88 C298 94, 314 114, 318 134 C344 130, 368 148, 370 176 C374 206, 352 224, 324 228 L324 276 C324 288, 314 298, 302 298 L210 298 C198 298, 188 288, 188 276 Z" fill="#FFFBEB"/>
+  <rect x="188" y="256" width="136" height="18" rx="4" fill="#B45309" opacity="0.25"/>
+  <path d="M224 168 L224 236 M256 154 L256 236 M288 168 L288 236" stroke="#D97706" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+  <!-- Sparkle -->
+  <path d="M358 88 L365 106 L383 113 L365 120 L358 138 L351 120 L333 113 L351 106 Z" fill="#FFFBEB"/>
+  <!-- ChefMate Wordmark -->
+  <text x="256" y="424" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="800" font-size="82" letter-spacing="-1">
+    <tspan fill="#B45309">Chef</tspan><tspan fill="#451A03">Mate</tspan>
+  </text>
+  <text x="256" y="468" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="600" font-size="24" letter-spacing="4" fill="#92400E">
+    AI KITCHEN ASSISTANT
+  </text>
+</svg>

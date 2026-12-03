@@ -40,10 +40,10 @@ export default async function BlogPostPage({
           >
             ← Back to Blog
           </Link>
-          <Link href="/" className="flex-shrink-0 w-24 h-24 relative block" aria-label="Go to Baba Selo home">
+          <Link href="/" className="flex-shrink-0 w-24 h-24 relative block" aria-label="Go to ChefMate home">
             <Image
-              src="/baba-removebg.png"
-              alt="Baba Selo"
+              src="/chefmate-logo.png"
+              alt="ChefMate"
               fill
               className="object-contain"
               sizes="96px"

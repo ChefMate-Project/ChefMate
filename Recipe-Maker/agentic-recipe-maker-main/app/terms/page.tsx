@@ -57,7 +57,7 @@ export default function Terms() {
                     <section className="mb-8">
                         <h2 className="text-xl font-semibold text-gray-800 mb-4">7. Contact Information</h2>
                         <p className="text-gray-600">
-                            For any questions about these terms, please contact us at support@babaselo.com
+                            For any questions about these terms, please contact us at support@chefmate.app
                         </p>
                     </section>
                 </div>

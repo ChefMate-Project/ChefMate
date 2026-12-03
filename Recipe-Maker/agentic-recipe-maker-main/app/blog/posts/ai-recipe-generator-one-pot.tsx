@@ -5,12 +5,12 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        One-pot meals mean less cleanup and more flavor. AI recipe generators excel at skillet dinners, sheet pan bakes, and slow cooker ideas—here&apos;s how to get them.
+        One-pot meals mean less cleanup and more flavor. AI recipe generators excel at skillet dinners, sheet pan bakes, and slow cooker ideasâ€”here&apos;s how to get them.
       </p>
 
       <h2>How to Ask for One-Pot Recipes</h2>
       <p>
-        Be explicit: &quot;one-pot chicken and rice&quot; or &quot;sheet pan dinner with salmon and vegetables.&quot; Mention your equipment—&quot;I only have a skillet&quot;—so the AI adapts. Our{" "}
+        Be explicit: &quot;one-pot chicken and rice&quot; or &quot;sheet pan dinner with salmon and vegetables.&quot; Mention your equipmentâ€”&quot;I only have a skillet&quot;â€”so the AI adapts. Our{" "}
         <Link href="/blog/how-to-use-ai-recipe-generators-guide" className="text-amber-600 hover:text-amber-700 underline">
           prompting guide
         </Link>{" "}
@@ -40,9 +40,9 @@ export default function PostContent() {
         <Link href="/blog/recipes-from-leftovers-ai" className="text-amber-600 hover:text-amber-700 underline">
           leftover ingredients
         </Link>{" "}
-        in your prompt—&quot;one-pot with chicken thighs, rice, and whatever veggies I have.&quot; Tools like{" "}
+        in your promptâ€”&quot;one-pot with chicken thighs, rice, and whatever veggies I have.&quot; Tools like{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         let you save the recipe for next time.
       </p>

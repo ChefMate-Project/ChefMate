@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve Baba Selo. This repository is a local development app; keep the default startup self-contained and reproducible.
+Thank you for helping improve ChefMate. This repository is a local development app; keep the default startup self-contained and reproducible.
 
 ## Development
 

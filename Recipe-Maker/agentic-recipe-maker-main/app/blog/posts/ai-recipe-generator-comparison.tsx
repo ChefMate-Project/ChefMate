@@ -5,8 +5,8 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Not sure which AI recipe generator to use? We tested six popular tools—Let&apos;s Foodie,
-        DishGen, ChefGPT, FoodsGPT, Supercook, and Baba Selo—to help you find the best fit for your kitchen.
+        Not sure which AI recipe generator to use? We tested six popular toolsâ€”Let&apos;s Foodie,
+        DishGen, ChefGPT, FoodsGPT, Supercook, and ChefMateâ€”to help you find the best fit for your kitchen.
       </p>
 
       <h2>1. Let&apos;s Foodie</h2>
@@ -21,7 +21,7 @@ export default function PostContent() {
         </a>{" "}
         offers a straightforward, 100% free AI recipe generator. Enter your ingredients (with or
         without quantities), pick a serving size, cuisine type, difficulty, and dietary
-        preferences—then hit &quot;Generate My Recipe.&quot; It&apos;s simple and fast, with no
+        preferencesâ€”then hit &quot;Generate My Recipe.&quot; It&apos;s simple and fast, with no
         sign-up required. Great for quick, no-fuss recipe ideas when you have random ingredients
         on hand.
       </p>
@@ -73,7 +73,7 @@ export default function PostContent() {
           ChefGPT
         </a>{" "}
         is an AI-powered personal chef focused on health goals. Get recipes in one tap from
-        ingredients or dish searches. Track calories by snapping a photo of your meal—AI detects
+        ingredients or dish searches. Track calories by snapping a photo of your mealâ€”AI detects
         ingredients and estimates nutrition. Smart meal plans and real-time pantry tracking help
         reduce waste. Over 1 million dinners saved. Best for calorie and macro tracking alongside
         recipe generation.
@@ -142,10 +142,10 @@ export default function PostContent() {
         </li>
       </ul>
 
-      <h2>6. Baba Selo</h2>
+      <h2>6. ChefMate</h2>
       <p>
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         is an AI recipe generator with a warm, conversational kitchen vibe. Chat naturally
         to create personalized recipes, generate AI food images in multiple styles, and save your
@@ -200,7 +200,7 @@ export default function PostContent() {
               <td className="px-4 py-3">Free with premium options</td>
             </tr>
             <tr>
-              <td className="px-4 py-3">Baba Selo</td>
+              <td className="px-4 py-3">ChefMate</td>
               <td className="px-4 py-3">AI images, recipe saving, chat</td>
               <td className="px-4 py-3">Free tier, Pro available</td>
             </tr>
@@ -215,7 +215,7 @@ export default function PostContent() {
         pantry management, ChefGPT and Supercook shine. For recipe creation with AI
         images and a warm kitchen vibe,{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         is built for cooks who love to chat, create, and save their recipes. For more tips, see our{" "}
         <Link href="/blog/how-to-use-ai-recipe-generators-guide" className="text-amber-600 hover:text-amber-700 underline">

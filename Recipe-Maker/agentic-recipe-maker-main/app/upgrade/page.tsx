@@ -8,7 +8,7 @@ import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 const FAQ_ITEMS = [
     {
         q: "What's included in Pro?",
-        a: "Baba remembers your conversations—she recalls what you like, what you've asked before, and gives advice that fits. You keep all your chats—start new ones anytime, save and pin the ones you love. Everything in Free, plus persistent memory and unlimited chats.",
+        a: "ChefMate remembers your conversations—it recalls what you like, what you've asked before, and gives advice that fits. You keep all your chats—start new ones anytime, save and pin the ones you love. Everything in Free, plus persistent memory and unlimited chats.",
     },
     {
         q: "Can I cancel anytime?",
@@ -20,7 +20,7 @@ const FAQ_ITEMS = [
     },
     {
         q: "How do meal plans work?",
-        a: "Meal plans are free for everyone! Go to Meal Plans, tell Baba what you like—diet, cuisines, time limits—and choose daily or weekly. You can also ask Baba in chat: 'Help me plan my meals for the week' and she'll create a plan right there.",
+        a: "Meal plans are free for everyone! Go to Meal Plans, tell ChefMate what you like—diet, cuisines, time limits—and choose daily or weekly. You can also ask ChefMate in chat: 'Help me plan my meals for the week' and it will create a plan right there.",
     },
     {
         q: "What payment methods do you accept?",
@@ -83,7 +83,7 @@ export default function UpgradePlan() {
                         Pro
                     </p>
                     <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 max-w-2xl mx-auto leading-tight">
-                        Baba remembers. Keep all your chats.
+                        ChefMate remembers. Keep all your chats.
                     </h1>
                     <p className="text-gray-600 max-w-xl mx-auto text-lg">
                         From ${annualPricePerMonth}/month when you pay annually. Cancel anytime.
@@ -168,7 +168,7 @@ export default function UpgradePlan() {
                             )}
 
                             <p className="text-gray-700 mb-6">
-                                The complete Baba experience—she remembers, you keep all your chats.
+                                The complete ChefMate experience—persistent memory, unlimited chats, and personalized recipes.
                             </p>
 
                             <Link
@@ -181,7 +181,7 @@ export default function UpgradePlan() {
                             <ul className="space-y-3 text-sm text-gray-700 flex-1">
                                 <li className="flex items-start gap-3">
                                     <span className="text-amber-500 mt-0.5">✓</span>
-                                    <span><strong>Baba remembers</strong>—she recalls what you&apos;ve talked about and cooks up advice that fits</span>
+                                    <span><strong>ChefMate remembers</strong>—recalls what you&apos;ve talked about and cooks up advice that fits</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <span className="text-amber-500 mt-0.5">✓</span>
@@ -224,7 +224,7 @@ export default function UpgradePlan() {
                             <ul className="space-y-3 text-sm text-gray-600 flex-1">
                                 <li className="flex items-start gap-3">
                                     <span className="text-gray-400">•</span>
-                                    <span>Chat with Baba</span>
+                                    <span>Chat with ChefMate</span>
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <span className="text-gray-400">•</span>
@@ -236,7 +236,7 @@ export default function UpgradePlan() {
                                 </li>
                                 <li className="flex items-start gap-3">
                                     <span className="text-gray-400">•</span>
-                                    <span>One session—Baba doesn&apos;t remember yet</span>
+                                    <span>One session—memory not yet enabled</span>
                                 </li>
                             </ul>
                         </div>

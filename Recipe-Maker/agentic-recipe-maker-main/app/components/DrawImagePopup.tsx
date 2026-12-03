@@ -22,7 +22,7 @@ export const DrawImagePopup: React.FC<DrawImagePopupProps> = ({
 
   const handleSubmit = () => {
     if (!prompt.trim()) {
-      setError("Please enter a description for what you'd like Baba to draw.");
+      setError("Please enter a description for what you'd like ChefMate to draw.");
       return;
     }
     if (!user) {
@@ -30,22 +30,22 @@ export const DrawImagePopup: React.FC<DrawImagePopupProps> = ({
       return;
     }
 
-    // Check if the prompt is asking about Baba Selo herself
-    const babaSelfPromptPatterns = [
-      /baba\s*selo/i,
+    // Check if the prompt is asking about ChefMate itself
+    const chefMateSelfPromptPatterns = [
+      /chef\s*mate/i,
       /yourself/i,
       /your\s*portrait/i,
       /draw\s*you/i,
-      /draw\s*baba/i,
+      /draw\s*chef/i,
       /draw\s*yourself/i,
       /what\s*do\s*you\s*look\s*like/i
     ];
 
-    const isBabaSelfPortrait = babaSelfPromptPatterns.some(pattern => pattern.test(prompt.trim()));
+    const isSelfPortrait = chefMateSelfPromptPatterns.some(pattern => pattern.test(prompt.trim()));
 
-    // If it's a self-portrait request, use the consistent Baba Selo description
-    const finalPrompt = isBabaSelfPortrait
-      ? "A warm and lovable Croatian grandmother in her 70s wearing a traditional brown dress with a white apron and beige woven babushka headscarf, holding a wooden shepherd's crook. She has a kind, weathered face with laugh lines and wise eyes, standing in a rustic kitchen setting. Photorealistic style."
+    // If it's a self-portrait request, use a warm ChefMate mascot description
+    const finalPrompt = isSelfPortrait
+      ? "A warm, friendly master chef in a bright modern kitchen wearing a crisp white toque chef hat and warm amber apron, holding a wooden spoon beside simmering aromatic dishes. Photorealistic style."
       : prompt.trim();
 
     // Generate a unique ID for the drawing
@@ -83,8 +83,8 @@ export const DrawImagePopup: React.FC<DrawImagePopupProps> = ({
               <FontAwesomeIcon icon={faMagicWandSparkles} className="text-xl text-amber-700" />
             </div>
             <div>
-              <h2 className="text-xl font-bold">Let Baba Draw</h2>
-              <p className="text-sm text-gray-600">Describe what you'd like Baba to create</p>
+              <h2 className="text-xl font-bold">Let ChefMate Draw</h2>
+              <p className="text-sm text-gray-600">Describe what you'd like ChefMate to create</p>
             </div>
           </div>
           <button
@@ -113,7 +113,7 @@ export const DrawImagePopup: React.FC<DrawImagePopupProps> = ({
           />
           <div className="flex justify-between items-center mt-2">
             <p className="text-xs text-gray-500">
-              Be descriptive! The more details you provide, the better Baba can bring your vision to life.
+              Be descriptive! The more details you provide, the better ChefMate can bring your vision to life.
             </p>
           </div>
         </div>

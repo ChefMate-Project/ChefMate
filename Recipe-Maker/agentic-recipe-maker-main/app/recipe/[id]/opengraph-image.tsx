@@ -33,7 +33,7 @@ export default async function Image({
           }}
         >
           <img
-            src={recipe?.imageURL || "https://www.babaselo.com/baba-removebg.png"}
+            src={recipe?.imageURL || "https://chefmate.app/chefmate-logo.png"}
             alt={recipe?.recipeTitle || "ChefMate Recipe"}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
@@ -56,8 +56,8 @@ export default async function Image({
           }}
         >
           <img
-            src="https://www.babaselo.com/baba-removebg.png"
-            alt="Baba Selo"
+            src="https://chefmate.app/chefmate-logo.png"
+            alt="ChefMate"
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         </div>

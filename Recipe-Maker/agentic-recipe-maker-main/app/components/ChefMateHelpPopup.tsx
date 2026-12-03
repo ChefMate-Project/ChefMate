@@ -4,7 +4,7 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTimes, faCircleQuestion } from "@fortawesome/free-solid-svg-icons";
 
-interface BabaHelpPopupProps {
+interface ChefMateHelpPopupProps {
   isOpen: boolean;
   onClose: () => void;
 }
@@ -64,7 +64,7 @@ const HELP_ITEMS = [
   },
 ];
 
-export const BabaHelpPopup: React.FC<BabaHelpPopupProps> = ({ isOpen, onClose }) => {
+export const ChefMateHelpPopup: React.FC<ChefMateHelpPopupProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (

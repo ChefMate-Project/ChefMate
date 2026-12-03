@@ -125,46 +125,6 @@ export const renderNutritionInfo = (macros: NutritionalInfo) => {
     );
 };
 
-export const renderDiscountButton = () => (
-    <div className="mt-4">
-        <a
-            href="https://seloolive.com/discount/BABASELO10?redirect=/products/authentic-croatian-olive-oil?variant=40790542549035"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center px-5 py-3 bg-gradient-to-r from-teal-600 to-teal-500 text-white font-medium rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]"
-        >
-            <span className="relative z-10 flex flex-col items-start">
-                <span className="font-semibold">Get 10% Off Selo Olive Oil</span>
-                <span className="text-xs text-teal-100 mt-0.5">Authentic Croatian • Cold-Pressed</span>
-            </span>
-            <span className="ml-3 group-hover:translate-x-1 transition-transform duration-300">→</span>
-        </a>
-    </div>
-);
-
-export const linkifyLastSelo = (text: string): React.ReactNode => {
-    const target = "selo olive oil";
-    const lower = text.toLowerCase();
-    const lastIndex = lower.lastIndexOf(target);
-
-    if (lastIndex === -1) return text;
-
-    return (
-        <>
-            {text.substring(0, lastIndex)}
-            <a
-                href="https://seloolive.com/products/authentic-croatian-olive-oil?variant=40790542549035"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-            >
-                {text.substring(lastIndex, lastIndex + target.length)}
-            </a>
-            {text.substring(lastIndex + target.length)}
-        </>
-    );
-};
-
 export { type RecipeLink } from './types';
 
 export const renderDishPairingLinks = (
@@ -225,25 +185,7 @@ export const renderDishPairingLinks = (
 };
 
 export const linkifyOliveOil = (text: string): React.ReactNode => {
-    const target = "olive oil";
-    const lower = text.toLowerCase();
-    const index = lower.indexOf(target);
-    if (index === -1) return text;
-
-    return (
-        <>
-            {text.substring(0, index)}
-            <a
-                href="https://seloolive.com/products/authentic-croatian-olive-oil?variant=40790542549035"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-            >
-                {text.substring(index, index + target.length)}
-            </a>
-            {text.substring(index + target.length)}
-        </>
-    );
+    return text;
 };
 
 export const parseRecipe = (text: string) => {

@@ -16,10 +16,10 @@ interface MealDay {
   slots: MealSlot[];
 }
 
-function parseMealPlan(content: string): { intro: string; days: MealDay[]; babaTip: string; footer: string } {
+function parseMealPlan(content: string): { intro: string; days: MealDay[]; chefTip: string; footer: string } {
   const intro: string[] = [];
   const days: MealDay[] = [];
-  let babaTip = "";
+  let chefTip = "";
   let footerStart = 0;
 
   const lines = content.split(/\n/);
@@ -45,8 +45,8 @@ function parseMealPlan(content: string): { intro: string; days: MealDay[]; babaT
       while (i < lines.length) {
         const mealLine = lines[i];
         if (dayRegex.test(mealLine)) break;
-        if (/Baba'?s?\s*Tip/i.test(mealLine)) {
-          babaTip = mealLine.replace(/Baba'?s?\s*Tip\s*:?\s*\*{0,2}/i, "").trim().replace(/^\*+|\*+$/g, "");
+        if (/ChefMate'?s?\s*Tip/i.test(mealLine)) {
+          chefTip = mealLine.replace(/ChefMate'?s?\s*Tip\s*:?\s*\*{0,2}/i, "").trim().replace(/^\*+|\*+$/g, "");
           i++;
           footerStart = i;
           break;
@@ -67,8 +67,8 @@ function parseMealPlan(content: string): { intro: string; days: MealDay[]; babaT
       if (slots.length > 0) days.push({ dayName, slots });
       continue;
     }
-    if (/Baba'?s?\s*Tip/i.test(line)) {
-      babaTip = line.replace(/Baba'?s?\s*Tip\s*:?\s*\*{0,2}/i, "").trim().replace(/^\*+|\*+$/g, "");
+    if (/ChefMate'?s?\s*Tip/i.test(line)) {
+      chefTip = line.replace(/ChefMate'?s?\s*Tip\s*:?\s*\*{0,2}/i, "").trim().replace(/^\*+|\*+$/g, "");
       i++;
       footerStart = i;
       break;
@@ -80,7 +80,7 @@ function parseMealPlan(content: string): { intro: string; days: MealDay[]; babaT
   return {
     intro: intro.join(" ").trim(),
     days,
-    babaTip,
+    chefTip,
     footer,
   };
 }
@@ -148,9 +148,9 @@ export const MealPlanMessage: React.FC<{
             </div>
           ))}
         </div>
-        {parsed.babaTip && (
+        {parsed.chefTip && (
           <div className="px-5 py-3 bg-amber-50 border-t border-amber-100">
-            <p className="text-sm text-amber-800 italic">Baba&apos;s Tip: {renderMarkdown(parsed.babaTip)}</p>
+            <p className="text-sm text-amber-800 italic">ChefMate&apos;s Tip: {renderMarkdown(parsed.chefTip)}</p>
           </div>
         )}
         {parsed.footer && (

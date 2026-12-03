@@ -5,7 +5,7 @@ import { assertLocalRequest, requestToken } from "../../../lib/backend/local-ses
 import { spacetimeFetch } from "../../../lib/backend/spacetime-server";
 import { createChatAgent } from "../../../lib/chatGraph";
 import { createRecipeGraph } from "../../../lib/recipeGraph";
-import { createBabaChatTools } from "../../../lib/chatToolsLangchain";
+import { createChefMateChatTools } from "../../../lib/chatToolsLangchain";
 import { getPublicAIStatus } from "../../../lib/ai-config";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
   try {
     const account = await serverDb.collection("admins").doc(uid).get();
     if (!account.exists || account.data()?.active !== true) return NextResponse.json({ error: "Admin access required" }, { status: 403 });
-    const tools = createBabaChatTools(uid).map(tool => ({ name: tool.name, description: tool.description }));
+    const tools = createChefMateChatTools(uid).map(tool => ({ name: tool.name, description: tool.description }));
     const chat = graphData(await createChatAgent(uid, "Architecture inspection only").getGraphAsync());
     const recipe = graphData(createRecipeGraph().getGraph());
     let postgres: { status: string; detail: string } = { status: "unconfigured", detail: "No PostgreSQL URL configured" };

@@ -10,7 +10,7 @@ export default function PostContent() {
 
       <h2>Specify Pasta Shape and Style</h2>
       <p>
-        &quot;Spaghetti with garlic and olive oil&quot; or &quot;penne, creamy sauce, 20 minutes&quot; helps the AI. Mention what you have—canned tomatoes, cream, pesto—so it builds around it. See our{" "}
+        &quot;Spaghetti with garlic and olive oil&quot; or &quot;penne, creamy sauce, 20 minutes&quot; helps the AI. Mention what you haveâ€”canned tomatoes, cream, pestoâ€”so it builds around it. See our{" "}
         <Link href="/blog/how-to-use-ai-recipe-generators-guide" className="text-amber-600 hover:text-amber-700 underline">
           prompting guide
         </Link>.
@@ -26,7 +26,7 @@ export default function PostContent() {
         <Link href="/blog/ai-recipe-generator-ground-beef" className="text-amber-600 hover:text-amber-700 underline">
           ground beef
         </Link>
-        , or keep it veggie. For speed, add &quot;under 30 minutes&quot;—our{" "}
+        , or keep it veggie. For speed, add &quot;under 30 minutes&quot;â€”our{" "}
         <Link href="/blog/ai-recipe-generator-quick-meals" className="text-amber-600 hover:text-amber-700 underline">
           quick meals guide
         </Link>{" "}
@@ -42,16 +42,16 @@ export default function PostContent() {
         <Link href="/blog/ai-recipe-generators-vegan-keto-glutenfree" className="text-amber-600 hover:text-amber-700 underline">
           vegan, keto, gluten-free
         </Link>{" "}
-        prompts help. Gluten-free pasta? Say so—the AI will adapt.
+        prompts help. Gluten-free pasta? Say soâ€”the AI will adapt.
       </p>
 
       <h2>Save and Remix</h2>
       <p>
         Found a winner?{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        lets you save recipes and ask for variations—&quot;make it spicier&quot; or &quot;swap cream for tomato.&quot; See{" "}
+        lets you save recipes and ask for variationsâ€”&quot;make it spicier&quot; or &quot;swap cream for tomato.&quot; See{" "}
         <Link href="/blog/save-ai-generated-recipes" className="text-amber-600 hover:text-amber-700 underline">
           why saving AI recipes matters
         </Link>.

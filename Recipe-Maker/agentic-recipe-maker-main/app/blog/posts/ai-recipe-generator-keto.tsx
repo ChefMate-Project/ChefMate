@@ -34,7 +34,7 @@ export default function PostContent() {
 
       <h2>Substitutions for Keto</h2>
       <p>
-        Almond flour, coconut flour, erythritol—AI can suggest keto swaps. Verify critical ratios for baking. Our{" "}
+        Almond flour, coconut flour, erythritolâ€”AI can suggest keto swaps. Verify critical ratios for baking. Our{" "}
         <Link href="/blog/ai-recipe-substitutions" className="text-amber-600 hover:text-amber-700 underline">
           substitutions guide
         </Link>{" "}
@@ -45,9 +45,9 @@ export default function PostContent() {
       <p>
         FoodsGPT offers diabetes and low-carb plans.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        lets you chat—&quot;keto dinner with salmon and asparagus&quot;—and save recipes. Compare{" "}
+        lets you chatâ€”&quot;keto dinner with salmon and asparagus&quot;â€”and save recipes. Compare{" "}
         <Link href="/blog/ai-recipe-generator-comparison" className="text-amber-600 hover:text-amber-700 underline">
           AI recipe tools
         </Link>{" "}

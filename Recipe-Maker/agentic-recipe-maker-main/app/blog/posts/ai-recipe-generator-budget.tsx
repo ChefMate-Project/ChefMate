@@ -5,12 +5,12 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Eating well on a budget is easier with AI recipe generators. Focus on affordable ingredients, pantry staples, and smart substitutions—here&apos;s how.
+        Eating well on a budget is easier with AI recipe generators. Focus on affordable ingredients, pantry staples, and smart substitutionsâ€”here&apos;s how.
       </p>
 
       <h2>Budget-Friendly Prompts</h2>
       <p>
-        Tell the AI your constraints: &quot;cheap ingredients only&quot; or &quot;under $5 per serving.&quot; Mention staples you already have—rice, beans, eggs, canned tomatoes—so it builds around them. Our{" "}
+        Tell the AI your constraints: &quot;cheap ingredients only&quot; or &quot;under $5 per serving.&quot; Mention staples you already haveâ€”rice, beans, eggs, canned tomatoesâ€”so it builds around them. Our{" "}
         <Link href="/blog/how-to-use-ai-recipe-generators-guide" className="text-amber-600 hover:text-amber-700 underline">
           prompting guide
         </Link>{" "}
@@ -30,7 +30,7 @@ export default function PostContent() {
         <Link href="/blog/recipes-from-leftovers-ai" className="text-amber-600 hover:text-amber-700 underline">
           leftovers
         </Link>{" "}
-        before they go bad—AI excels at &quot;what can I make with this?&quot;
+        before they go badâ€”AI excels at &quot;what can I make with this?&quot;
       </p>
 
       <h2>Free Tools for Budget Cooking</h2>
@@ -41,7 +41,7 @@ export default function PostContent() {
         </Link>{" "}
         offer unlimited free use.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         has a free tier and lets you save recipes so you can reuse budget favorites.
       </p>

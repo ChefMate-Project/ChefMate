@@ -19,7 +19,7 @@ export default function PostContent() {
 
       <h2>Common Dairy Swaps</h2>
       <p>
-        Plant milk, coconut cream, nutritional yeast, cashew cream—AI knows the swaps. Ask for &quot;dairy-free version&quot; or &quot;swap cream for coconut milk.&quot; See our{" "}
+        Plant milk, coconut cream, nutritional yeast, cashew creamâ€”AI knows the swaps. Ask for &quot;dairy-free version&quot; or &quot;swap cream for coconut milk.&quot; See our{" "}
         <Link href="/blog/ai-recipe-substitutions" className="text-amber-600 hover:text-amber-700 underline">
           substitutions guide
         </Link>{" "}
@@ -47,7 +47,7 @@ export default function PostContent() {
       <p>
         Found a dairy-free version that works?{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         lets you save recipes so you can revisit and share. See{" "}
         <Link href="/blog/save-ai-generated-recipes" className="text-amber-600 hover:text-amber-700 underline">

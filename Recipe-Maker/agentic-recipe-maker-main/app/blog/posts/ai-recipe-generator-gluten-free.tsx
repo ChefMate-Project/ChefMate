@@ -5,7 +5,7 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Gluten-free cooking doesn&apos;t mean boring. AI recipe generators can suggest celiac-safe ideas—if you know how to ask and what to double-check.
+        Gluten-free cooking doesn&apos;t mean boring. AI recipe generators can suggest celiac-safe ideasâ€”if you know how to ask and what to double-check.
       </p>
 
       <h2>State Gluten-Free Up Front</h2>
@@ -24,9 +24,9 @@ export default function PostContent() {
         </Link>{" "}
         have diet filters.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        lets you chat—&quot;gluten-free pasta dish&quot; or &quot;something with rice, no gluten&quot;—and save recipes. For{" "}
+        lets you chatâ€”&quot;gluten-free pasta dish&quot; or &quot;something with rice, no gluten&quot;â€”and save recipes. For{" "}
         <Link href="/blog/ai-recipe-generator-dairy-free" className="text-amber-600 hover:text-amber-700 underline">
           dairy-free
         </Link>{" "}
@@ -35,7 +35,7 @@ export default function PostContent() {
 
       <h2>Double-Check Hidden Gluten</h2>
       <p>
-        AI can slip—soy sauce, malt, some broths. Verify ingredients if you have celiac. Our{" "}
+        AI can slipâ€”soy sauce, malt, some broths. Verify ingredients if you have celiac. Our{" "}
         <Link href="/blog/ai-generated-recipes-safe" className="text-amber-600 hover:text-amber-700 underline">
           safety guide
         </Link>{" "}
@@ -48,7 +48,7 @@ export default function PostContent() {
 
       <h2>Gluten-Free Swaps</h2>
       <p>
-        Need a substitute? Ask: &quot;gluten-free flour for this recipe&quot; or &quot;tamari instead of soy sauce.&quot; AI can suggest swaps—but verify for critical ingredients.
+        Need a substitute? Ask: &quot;gluten-free flour for this recipe&quot; or &quot;tamari instead of soy sauce.&quot; AI can suggest swapsâ€”but verify for critical ingredients.
       </p>
     </ArticleWrapper>
   );

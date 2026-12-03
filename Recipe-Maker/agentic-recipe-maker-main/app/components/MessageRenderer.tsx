@@ -4,8 +4,6 @@ import { RecipeMessage } from './RecipeMessage';
 import {
     renderMarkdown,
     renderNutritionInfo,
-    renderDiscountButton,
-    linkifyLastSelo,
     renderDishPairingLinks,
     isRecipe,
 } from './messageUtils';
@@ -35,10 +33,6 @@ function isCalorieInfo(data: unknown): data is NutritionalInfo {
         typeof (d.total as Record<string, unknown>).calories === "number" &&
         typeof (d.per_serving as Record<string, unknown>).calories === "number"
     );
-}
-
-function isAboutSeloOliveOil(text: unknown): boolean {
-    return typeof text === "string" && text.toLowerCase().includes("selo olive oil");
 }
 
 function textContent(content: string | NutritionalInfo): string {
@@ -263,12 +257,11 @@ const UserMessage: React.FC<{ content: string; imageUrl?: string }> = ({ content
 
 const AssistantMessageWrapper: React.FC<{ children: React.ReactNode; messageRef: React.RefObject<HTMLDivElement> | null }> = ({ children, messageRef }) => (
     <div ref={messageRef} className="flex items-start space-x-3">
-        <div className="flex-shrink-0 overflow-hidden rounded-full border-2 border-gray-200">
+        <div className="flex-shrink-0 overflow-hidden rounded-full border-2 border-amber-200 bg-amber-50">
             <img
                 src="/apple-touch-icon.png"
-                alt="Baba"
-                className="w-12 h-12 object-cover scale-150"
-                style={{ objectPosition: '50% 35%', transform: 'scale(1.5)' }}
+                alt="ChefMate"
+                className="w-10 h-10 object-cover"
             />
         </div>
         {children}
@@ -287,15 +280,6 @@ const LinkedMessage: React.FC<{ content: string; messageRef: React.RefObject<HTM
 const CalorieMessage: React.FC<{ content: NutritionalInfo; messageRef: React.RefObject<HTMLDivElement> | null }> = ({ content, messageRef }) => (
     <AssistantMessageWrapper messageRef={messageRef}>
         {renderNutritionInfo(content)}
-    </AssistantMessageWrapper>
-);
-
-const SeloMessage: React.FC<{ content: string; messageRef: React.RefObject<HTMLDivElement> | null }> = ({ content, messageRef }) => (
-    <AssistantMessageWrapper messageRef={messageRef}>
-        <div className="bg-[#fef3c7] text-[#171717] px-5 py-2.5 rounded-3xl">
-            {renderMarkdown(content)}
-            {renderDiscountButton()}
-        </div>
     </AssistantMessageWrapper>
 );
 
@@ -328,10 +312,6 @@ export const MessageRenderer: React.FC<MessageRendererProps> = ({
 
         if (isCalorieInfo(message.content)) {
             return <CalorieMessage content={message.content} messageRef={messageRef} />;
-        }
-
-        if (isAboutSeloOliveOil(message.content)) {
-            return <SeloMessage content={text} messageRef={messageRef} />;
         }
 
         if (isMealPlan(text)) {

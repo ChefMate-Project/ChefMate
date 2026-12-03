@@ -5,7 +5,7 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        ChatGPT can suggest recipes—but dedicated AI recipe tools like Baba Selo offer saving and food images. Here&apos;s when each makes sense.
+        ChatGPT can suggest recipesâ€”but dedicated AI recipe tools like ChefMate offer saving and food images. Here&apos;s when each makes sense.
       </p>
 
       <h2>When ChatGPT Is Enough</h2>
@@ -17,7 +17,7 @@ export default function PostContent() {
       <p>
         If you want to <strong>save recipes</strong> to a profile or <strong>generate AI food images</strong>, a dedicated tool is better.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         lets you chat to create recipes, save them, and get AI-generated photos in multiple styles. ChatGPT doesn&apos;t save recipes or create food images.
       </p>

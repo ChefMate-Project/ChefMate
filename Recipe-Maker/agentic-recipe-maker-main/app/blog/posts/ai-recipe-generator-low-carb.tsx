@@ -19,7 +19,7 @@ export default function PostContent() {
 
       <h2>Low-Carb vs Keto</h2>
       <p>
-        Keto is stricter (usually under 20–50g carbs/day). For{" "}
+        Keto is stricter (usually under 20â€“50g carbs/day). For{" "}
         <Link href="/blog/ai-recipe-generator-keto" className="text-amber-600 hover:text-amber-700 underline">
           keto
         </Link>
@@ -39,13 +39,13 @@ export default function PostContent() {
 
       <h2>Substitutions</h2>
       <p>
-        Cauliflower rice, zucchini noodles, almond flour—AI can suggest swaps. Verify for baking. Our{" "}
+        Cauliflower rice, zucchini noodles, almond flourâ€”AI can suggest swaps. Verify for baking. Our{" "}
         <Link href="/blog/ai-recipe-substitutions" className="text-amber-600 hover:text-amber-700 underline">
           substitutions guide
         </Link>{" "}
         has more.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         lets you save your favorite low-carb recipes for next time.
       </p>

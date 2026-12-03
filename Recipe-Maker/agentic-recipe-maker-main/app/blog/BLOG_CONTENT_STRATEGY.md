@@ -1,8 +1,8 @@
-# Baba Selo Blog: Phase 1 Content Strategy (30–50 Pages)
+# ChefMate Blog: Phase 1 Content Strategy (30–50 Pages)
 
 **Goal:** Prove the template. High-quality, indexed, useful pages that rank—not thin pSEO.
 
-**Baba Selo value prop:** AI recipe generator with chat, save-to-profile, AI food images. Free tier + Pro.
+**ChefMate value prop:** AI recipe generator with chat, save-to-profile, AI food images. Free tier + Pro.
 
 ---
 
@@ -81,13 +81,13 @@
 
 3. **Hub links:** Comparison + how-to guide should link out to most sub-pages. Long-tail pages link back to hub + 2–3 siblings.
 
-4. **Baba Selo CTA:** Every post mentions Baba Selo at least once with link to `/`.
+4. **ChefMate CTA:** Every post mentions ChefMate at least once with link to `/`.
 
 ---
 
 ## LLM Optimization
 
-- **Entity clarity:** Use "Baba Selo" and "AI recipe generator" consistently. LLMs index entities.
+- **Entity clarity:** Use "ChefMate" and "AI recipe generator" consistently. LLMs index entities.
 - **Structured answers:** Use H2/H3 for scannable sections. LLMs extract these.
 - **FAQ-style content:** Consider adding "What is...?" / "How does...?" sections where natural.
 - **Schema (future):** Article, FAQPage schema for rich snippets.
@@ -99,7 +99,7 @@
 Each new page must have:
 - **400+ words** of unique, useful content
 - **2–4 contextual internal links** in body
-- **1 Baba Selo mention** with link
+- **1 ChefMate mention** with link
 - **Distinct angle**—not just keyword swap of another post
 - **Real value**—answer the query better than a generic AI response would
 

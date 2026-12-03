@@ -205,7 +205,7 @@ export const VoiceRecordPopup: React.FC<VoiceRecordPopupProps> = ({
             <div>
               <h2 className="text-xl font-bold">Voice Message</h2>
               <div className="flex items-center gap-1">
-                <p className="text-sm text-gray-600">Record your message for Baba</p>
+                <p className="text-sm text-gray-600">Record your message for ChefMate</p>
                 <div className="group relative">
                   <FontAwesomeIcon 
                     icon={faCircleInfo} 

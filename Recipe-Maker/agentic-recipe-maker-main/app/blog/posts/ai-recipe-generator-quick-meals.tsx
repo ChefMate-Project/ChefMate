@@ -5,7 +5,7 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Short on time? AI recipe generators can suggest 15-, 20-, or 30-minute dinners—if you ask the right way. Here&apos;s how to get fast meal ideas that actually work.
+        Short on time? AI recipe generators can suggest 15-, 20-, or 30-minute dinnersâ€”if you ask the right way. Here&apos;s how to get fast meal ideas that actually work.
       </p>
 
       <h2>Why Time Limits Matter</h2>
@@ -37,9 +37,9 @@ export default function PostContent() {
       <p>
         Most AI recipe generators adapt when you specify time.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
-        lets you chat naturally—&quot;something with chicken, 20 minutes, Mediterranean style&quot;—and saves your favorites for next time. For weekly planning, see our{" "}
+        lets you chat naturallyâ€”&quot;something with chicken, 20 minutes, Mediterranean style&quot;â€”and saves your favorites for next time. For weekly planning, see our{" "}
         <Link href="/blog/ai-recipe-generator-meal-planning" className="text-amber-600 hover:text-amber-700 underline">
           meal planning guide
         </Link>.

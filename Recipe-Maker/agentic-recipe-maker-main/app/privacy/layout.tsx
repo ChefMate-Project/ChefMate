@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "https://www.babaselo.com/privacy",
+    canonical: "https://chefmate.app/privacy",
   },
 };
 

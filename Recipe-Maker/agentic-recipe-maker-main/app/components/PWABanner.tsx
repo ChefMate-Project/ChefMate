@@ -47,7 +47,7 @@ const PWABanner: React.FC = () => {
     <div className="fixed top-0 left-0 right-0 bg-black text-white py-2 px-4 flex items-center justify-between z-[9999] shadow-lg">
       <div className="flex items-center gap-2">
         <FontAwesomeIcon icon={faDownload} className="w-6 h-6" />
-        <span className="text-sm">Install Baba Selo for a better experience</span>
+        <span className="text-sm">Install ChefMate for a better experience</span>
       </div>
       <div className="flex items-center gap-2">
         <button

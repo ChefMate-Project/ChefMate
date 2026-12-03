@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { serverDb, serverAuth } from "../../../lib/backend/admin";
 const resend = null as any;
-const FROM_EMAIL = process.env.MEAL_PLAN_FROM_EMAIL || 'Baba Selo <onboarding@resend.dev>';
+const FROM_EMAIL = process.env.MEAL_PLAN_FROM_EMAIL || 'ChefMate <onboarding@resend.dev>';
 
 /**
  * Resend a meal plan's ingredients/shopping list to the user's email.
@@ -73,13 +73,13 @@ export async function POST(req: Request) {
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: [email],
-      subject: "Baba Selo's Shopping List — Ingredients",
+      subject: "ChefMate's Shopping List — Ingredients",
       html: `
         <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #333;">Your shopping list from Baba Selo</h2>
-          <p>Hello dear! Here are the ingredients for your ${planType} meal plan:</p>
+          <h2 style="color: #333;">Your shopping list from ChefMate</h2>
+          <p>Hello! Here are the ingredients for your ${planType} meal plan:</p>
           <pre style="white-space: pre-wrap; background: #f9f9f9; padding: 1rem; border-radius: 8px;">${shoppingList.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
-          <p style="margin-top: 1.5rem; color: #666;">With love,<br/>Baba Selo</p>
+          <p style="margin-top: 1.5rem; color: #666;">Happy cooking,<br/>ChefMate</p>
         </div>
       `,
     });

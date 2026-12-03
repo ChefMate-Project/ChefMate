@@ -5,12 +5,12 @@ export default function PostContent() {
   return (
     <ArticleWrapper>
       <p className="lead text-amber-800/90 text-lg">
-        Chicken is one of the most versatile proteins—and AI recipe generators know it. Get breast, thigh, whole bird, and leftover chicken ideas in seconds.
+        Chicken is one of the most versatile proteinsâ€”and AI recipe generators know it. Get breast, thigh, whole bird, and leftover chicken ideas in seconds.
       </p>
 
       <h2>Be Specific About the Cut</h2>
       <p>
-        &quot;Chicken breast&quot; vs &quot;chicken thighs&quot; changes everything. Thighs handle longer cooking; breasts dry out if overcooked. Tell the AI your cut and any constraints—&quot;boneless chicken thighs, 30 minutes.&quot; See our{" "}
+        &quot;Chicken breast&quot; vs &quot;chicken thighs&quot; changes everything. Thighs handle longer cooking; breasts dry out if overcooked. Tell the AI your cut and any constraintsâ€”&quot;boneless chicken thighs, 30 minutes.&quot; See our{" "}
         <Link href="/blog/how-to-use-ai-recipe-generators-guide" className="text-amber-600 hover:text-amber-700 underline">
           prompting guide
         </Link>.
@@ -30,20 +30,20 @@ export default function PostContent() {
 
       <h2>Leftover Chicken Ideas</h2>
       <p>
-        Rotisserie or leftover roast chicken? AI excels at repurposing. &quot;Leftover chicken, rice, and broccoli—something quick&quot; works. Our{" "}
+        Rotisserie or leftover roast chicken? AI excels at repurposing. &quot;Leftover chicken, rice, and broccoliâ€”something quick&quot; works. Our{" "}
         <Link href="/blog/recipes-from-leftovers-ai" className="text-amber-600 hover:text-amber-700 underline">
           leftovers guide
         </Link>{" "}
         has more.{" "}
         <Link href="/" className="text-amber-600 hover:text-amber-700 underline font-medium">
-          Baba Selo
+          ChefMate
         </Link>{" "}
         lets you chat naturally and save the recipe.
       </p>
 
       <h2>Verify Cooking Temperatures</h2>
       <p>
-        AI can suggest wrong temps. Always check chicken reaches 165°F internally. Our{" "}
+        AI can suggest wrong temps. Always check chicken reaches 165Â°F internally. Our{" "}
         <Link href="/blog/ai-generated-recipes-safe" className="text-amber-600 hover:text-amber-700 underline">
           safety guide
         </Link>{" "}

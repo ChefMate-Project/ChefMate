@@ -21,7 +21,7 @@ import { SendButtonSpinner } from "./SendButtonSpinner";
 import { usePoints } from '../context/PointsContext';
 import { TimerPopup } from "./TimerPopup";
 import { VoiceRecordPopup } from "./VoiceRecordPopup";
-import { BabaHelpPopup } from "./BabaHelpPopup";
+import { ChefMateHelpPopup } from "./ChefMateHelpPopup";
 
 interface ChatWindowProps {
   isSidebarOpen: boolean;
@@ -84,7 +84,7 @@ export const ChatWindow = forwardRef(
     // Add new state for voice recording popup
     const [isVoiceRecordOpen, setIsVoiceRecordOpen] = useState(false);
 
-    // Help popup - what Baba can do
+    // Help popup - what ChefMate can do
     const [isHelpOpen, setIsHelpOpen] = useState(false);
 
     const { showPointsToast } = usePoints();
@@ -452,7 +452,7 @@ export const ChatWindow = forwardRef(
             ...prev,
             {
               role: 'user',
-              content: 'Baba, look at this picture I took! What do you think?',
+              content: 'ChefMate, look at this picture I took! What do you think?',
               imageUrl: imagePreview // Add the image URL to the message
             }
           ]);
@@ -529,12 +529,12 @@ export const ChatWindow = forwardRef(
             { role: 'user', content: `Draw this for me: ${prompt}` }
           ]);
 
-          // Add Baba's response with the generated image
-          const babaResponse = `Here's what I drew for you, dear!\n\n![Generated Image](${data.imageUrl})`;
+          // Add ChefMate's response with the generated image
+          const chefResponse = `Here's what I generated for you!\n\n![Generated Image](${data.imageUrl})`;
 
           setMessages(prev => [
             ...prev,
-            { role: 'assistant', content: babaResponse }
+            { role: 'assistant', content: chefResponse }
           ]);
         } else {
           const errorMessage = data.error || "Failed to generate image";
@@ -581,7 +581,7 @@ export const ChatWindow = forwardRef(
         >
           <div className="p-6">
             <div className="flex justify-center mb-6">
-              <img src="/baba-removebg.png" alt="Baba" className="w-32 h-32" />
+              <img src="/chefmate-logo.png" alt="ChefMate" className="w-32 h-32 object-contain" />
             </div>
 
             <div className="text-center text-2xl font-semibold mb-4">
@@ -662,7 +662,7 @@ export const ChatWindow = forwardRef(
                       className="p-2 rounded-md hover:bg-amber-100 flex items-center justify-center"
                       style={{ background: "transparent" }}
                       onClick={() => setIsHelpOpen(true)}
-                      title="What can Baba do?"
+                      title="What can ChefMate do?"
                       aria-label="Help"
                     >
                       <FontAwesomeIcon icon={faCircleQuestion} className="text-amber-900" />
@@ -817,8 +817,8 @@ export const ChatWindow = forwardRef(
           onSubmit={handleVoiceSubmit}
         />
 
-        {/* Help Popup - What Baba can do */}
-        <BabaHelpPopup
+        {/* Help Popup - What ChefMate can do */}
+        <ChefMateHelpPopup
           isOpen={isHelpOpen}
           onClose={() => setIsHelpOpen(false)}
         />

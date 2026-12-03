@@ -5,7 +5,7 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-const SITE_URL = "https://www.babaselo.com";
+const SITE_URL = "https://chefmate.app";
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug } = await props.params;
@@ -13,13 +13,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   if (!post) {
     return {
-      title: "Post Not Found | Baba Selo AI Recipe Generator Blog",
+      title: "Post Not Found | ChefMate AI Recipe Generator Blog",
       description: "The blog post you're looking for doesn't exist.",
       metadataBase: new URL(SITE_URL),
     };
   }
 
-  const title = `${post.title} | Baba Selo AI Recipe Generator Blog`;
+  const title = `${post.title} | ChefMate AI Recipe Generator Blog`;
   const description = post.excerpt;
   const url = `${SITE_URL}/blog/${slug}`;
 
@@ -34,7 +34,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: "Baba Selo",
+      siteName: "ChefMate",
       type: "article",
       publishedTime: post.date,
       // opengraph-image.tsx in this folder provides the image

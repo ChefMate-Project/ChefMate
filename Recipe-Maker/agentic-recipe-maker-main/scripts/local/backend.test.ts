@@ -78,7 +78,7 @@ test('local sessions, admin topology, atomic reducers, uploads, and access restr
 });
 
 test('LangChain PGVectorStore uses the local PostgreSQL wire server and filters metadata', { skip: !integration }, async () => {
-  const connectionString = process.env.LOCAL_POSTGRES_URL || 'postgresql://baba:baba-local-only@127.0.0.1:5433/baba_selo';
+  const connectionString = process.env.LOCAL_POSTGRES_URL || 'postgresql://chefmate:chefmate-local-only@127.0.0.1:5433/chefmate';
   const table = `test_vectors_${randomUUID().replaceAll('-', '')}`;
   const embeddings = { embedDocuments: async (texts: string[]) => texts.map(t => t.includes('beans') ? [1, 0, 0] : [0, 1, 0]), embedQuery: async () => [1, 0, 0] };
   const pool = new Pool({ connectionString });

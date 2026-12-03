@@ -16,11 +16,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     // Default values (SEO: AI Recipe Generator keyword)
     const defaultTitle = "Recipe | AI Recipe Generator | ChefMate";
     const defaultDescription = "AI Recipe Generator - Discover and save delicious recipes created with ChefMate's AI assistant.";
-    const defaultImage = "https://www.babaselo.com/baba-removebg.png";
+    const defaultImage = "https://chefmate.app/chefmate-logo.png";
 
     if (!recipe) {
       return {
-        metadataBase: new URL('https://www.babaselo.com'),
+        metadataBase: new URL('https://chefmate.app'),
         title: defaultTitle,
         description: defaultDescription,
         openGraph: {
@@ -40,10 +40,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const title = `${recipe.recipeTitle} | ChefMate`;
     const description = recipe.recipeSummary || `A delicious ${recipe.cuisineType} recipe for ${recipe.recipeTitle}. Create and save with AI Recipe Generator | ChefMate.`;
     const image = recipe.imageURL || defaultImage;
-    const canonicalUrl = `https://www.babaselo.com/recipe/${id}`;
+    const canonicalUrl = `https://chefmate.app/recipe/${id}`;
 
     return {
-      metadataBase: new URL('https://www.babaselo.com'),
+      metadataBase: new URL('https://chefmate.app'),
       title,
       description,
       alternates: {
@@ -66,7 +66,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   } catch (error) {
     console.error('Error generating metadata:', error);
     return {
-      metadataBase: new URL('https://www.babaselo.com'),
+      metadataBase: new URL('https://chefmate.app'),
       title: 'Recipe | AI Recipe Generator | ChefMate',
       description: 'AI Recipe Generator - Discover and save delicious recipes with ChefMate.',
     };

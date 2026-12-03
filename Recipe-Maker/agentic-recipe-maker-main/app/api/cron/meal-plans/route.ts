@@ -3,7 +3,7 @@ import { serverDb, serverAuth } from "../../../lib/backend/admin";
 import { generateMealPlanWithRecipes } from '../../../lib/meal-plan/mealPlanService';
 
 const resend = null as any;
-const FROM_EMAIL = process.env.MEAL_PLAN_FROM_EMAIL || 'Baba Selo <onboarding@resend.dev>';
+const FROM_EMAIL = process.env.MEAL_PLAN_FROM_EMAIL || 'ChefMate <onboarding@resend.dev>';
 const CRON_SECRET = process.env.CRON_SECRET;
 
 function getLocalTimeInTimezone(date: Date, timeZone: string): { hour: number; minute: number; dayOfWeek: number } {
@@ -88,13 +88,13 @@ export async function GET(req: Request) {
         const { error } = await resend.emails.send({
           from: FROM_EMAIL,
           to: [email],
-          subject: isWeekly ? "Baba Selo's Weekly Meal Plan" : "Baba Selo's Daily Meal Plan",
+          subject: isWeekly ? "ChefMate's Weekly Meal Plan" : "ChefMate's Daily Meal Plan",
           html: `
             <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto;">
-              <h2>${isWeekly ? 'Your Weekly Meal Plan' : 'Your Daily Meal Plan'} from Baba Selo</h2>
-              <p>Hello dear! Here's what I've planned for you${isWeekly ? ' this week' : ' today'}:</p>
+              <h2>${isWeekly ? 'Your Weekly Meal Plan' : 'Your Daily Meal Plan'} from ChefMate</h2>
+              <p>Hello! Here's what I've planned for you${isWeekly ? ' this week' : ' today'}:</p>
               <pre style="white-space: pre-wrap; background: #f9f9f9; padding: 1rem; border-radius: 8px;">${result.plainContent.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
-              <p style="margin-top: 1.5rem; color: #666;">With love, Baba Selo</p>
+              <p style="margin-top: 1.5rem; color: #666;">Happy cooking, ChefMate</p>
             </div>
           `,
         });
