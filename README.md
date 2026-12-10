@@ -234,27 +234,21 @@ ChefMate/
 │   │
 │   └── index.ts
 │
-├── Recipe-Maker/
-│   └── agentic-recipe-maker-main/
-│       │
-│       ├── app/
-│       │   ├── assistant/
-│       │   ├── tracker/
-│       │   └── api/
-│       │       ├── assistant/
-│       │       │   └── generate/
-│       │       └── tracker/
-│       │           └── log/
-│       │
-│       ├── frontend/
-│       ├── backend/
-│       └── package.json
+├── app/
+│   ├── assistant/
+│   ├── tracker/
+│   └── api/
+│       ├── assistant/
+│       │   └── generate/
+│       └── tracker/
+│           └── log/
 │
-├── assets/
-│   ├── chefmate-banner.png
-│   ├── chefmate-demo.gif
-│   └── screenshots/
-│
+├── public/
+├── scripts/
+├── spacetimedb/
+├── next.config.mjs
+├── package.json
+├── render.yaml
 ├── PROJECT_STRUCTURE.md
 ├── LICENSE
 └── README.md
@@ -306,7 +300,7 @@ git clone https://github.com/ChefMate-Project/ChefMate.git
 ### 2. Navigate to the application
 
 ```bash
-cd ChefMate/Recipe-Maker/agentic-recipe-maker-main
+cd ChefMate
 ```
 
 ### 3. Install dependencies

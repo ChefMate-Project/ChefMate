@@ -2,7 +2,6 @@ services:
   - type: web
     name: chefmate
     runtime: node
-    rootDir: Recipe-Maker/agentic-recipe-maker-main
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /
