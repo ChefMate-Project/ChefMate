@@ -58,7 +58,8 @@ Everything under `.local/` is private runtime state and ignored by Git. Restarti
 | --- | --- |
 | `npm run dev` | Start the local stack and development server |
 | `npm run build` | Build the Next.js app |
-| `npm start` | Start the local stack and serve an existing production build |
+| `npm start` | Serve an existing production build |
+| `npm run start:local` | Start the local stack and serve an existing production build |
 | `npm run typecheck` | Check app and script types |
 | `npm test` | Run offline unit and repository checks |
 | `npm run test:integration` | Test the running local backend and pgvector |

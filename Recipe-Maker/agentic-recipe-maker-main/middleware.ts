@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 /** The bundled developer account is intended for loopback access only. */
 export function middleware(request: NextRequest) {
   const url = new URL(`${request.nextUrl.protocol}//${request.headers.get('host') || request.nextUrl.host}`);
-  if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
+  const deployed = process.env.RENDER === 'true' || process.env.NODE_ENV === 'production';
+  if (!deployed && !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
     return NextResponse.json({ error: 'This local development app only accepts loopback requests.' }, { status: 403 });
   }
   const origin = request.headers.get('origin');
