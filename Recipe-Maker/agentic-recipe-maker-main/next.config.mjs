@@ -1,10 +1,15 @@
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     distDir: process.env.NEXT_BUILD_DIR || '.next',
+    outputFileTracingRoot: __dirname,
     webpack(config, { isServer }) {
       // Keep the owner credential and database connection out of browser bundles.
-      config.resolve.alias['local-data-request'] = path.resolve('app/lib/backend', isServer ? 'request.server.ts' : 'request.ts');
+      config.resolve.alias['local-data-request'] = path.join(__dirname, 'app/lib/backend', isServer ? 'request.server.ts' : 'request.ts');
       return config;
     },
     experimental: {
