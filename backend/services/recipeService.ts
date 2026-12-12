@@ -368,7 +368,7 @@ export async function generateAllRecipes(input: GenerateRecipesInput): Promise<{
       (chosenProvider === "openai"
         ? "gpt-4o-mini"
         : chosenProvider === "google"
-        ? "gemini-1.5-flash"
+        ? "gemini-3.5-flash-lite"
         : chosenProvider === "groq"
         ? "llama-3.3-70b-versatile"
         : chosenProvider === "deepseek"
@@ -399,7 +399,7 @@ export async function generateAllRecipes(input: GenerateRecipesInput): Promise<{
     "recipeGeneration",
     {
       temperature: 0.7,
-      maxTokens: 2048,
+      maxTokens: 4096,
       json: true,
       model: requestedModel,
     },

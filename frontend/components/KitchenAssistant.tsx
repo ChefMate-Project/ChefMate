@@ -65,7 +65,7 @@ interface AISettings {
 const DEFAULT_MODELS: Record<string, string> = {
   ollama: "qwen2.5:3b",
   openai: "gpt-4o-mini",
-  google: "gemini-1.5-flash",
+  google: "gemini-3.5-flash-lite",
   groq: "llama-3.3-70b-versatile",
   deepseek: "deepseek-chat",
   anthropic: "claude-3-5-sonnet-20241022",
@@ -480,7 +480,7 @@ export const KitchenAssistant: React.FC<KitchenAssistantProps> = ({
                   <option value="ollama">🏠 Local Ollama (qwen2.5:3b)</option>
                   <option value="groq">⚡ Groq (Ultra-Fast llama-3.3)</option>
                   <option value="openai">🤖 OpenAI (gpt-4o / gpt-4o-mini)</option>
-                  <option value="google">💎 Google Gemini (gemini-1.5-flash)</option>
+                  <option value="google">💎 Google Gemini (gemini-3.5-flash-lite)</option>
                   <option value="deepseek">🐋 DeepSeek (deepseek-chat)</option>
                   <option value="anthropic">🧠 Anthropic (Claude 3.5 Sonnet)</option>
                 </select>
