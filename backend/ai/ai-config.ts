@@ -56,16 +56,37 @@ function connection(provider: string, rawURL: string | undefined, key: string | 
 }
 
 export function getAIConfig(env: AIEnvironment = process.env): AIConfig {
-  const provider = (env.AI_PROVIDER || "openai").toLowerCase();
+  const inferredProvider =
+    !env.AI_PROVIDER && !env.OPENAI_API_KEY
+      ? env.GEMINI_API_KEY || env.GOOGLE_API_KEY || (env.AI_API_KEY && /^(AQ\.|AIza)/.test(env.AI_API_KEY.trim()))
+        ? "google"
+        : !env.AI_API_KEY && env.ANTHROPIC_API_KEY
+        ? "anthropic"
+        : !env.AI_API_KEY && env.GROQ_API_KEY
+        ? "groq"
+        : "openai"
+      : "openai";
+  const provider = (env.AI_PROVIDER || inferredProvider).toLowerCase();
   const conn = connection(provider, env.AI_BASE_URL, env.AI_API_KEY, env);
-  const defaultModel = env.AI_MODEL || (provider === "openai" ? "gpt-4o" : provider === "ollama" ? "qwen2.5:7b" : "");
-  const smallModel = env.AI_MODEL || (provider === "openai" ? "gpt-4o-mini" : defaultModel);
+  const defaultModel =
+    env.AI_MODEL ||
+    (provider === "openai"
+      ? "gpt-4o"
+      : provider === "ollama"
+      ? "qwen2.5:7b"
+      : provider === "google"
+      ? "gemini-3.5-flash-lite"
+      : "");
+  const smallModel =
+    env.AI_MODEL ||
+    (provider === "openai" ? "gpt-4o-mini" : defaultModel);
   const models = {
     chat: env.AI_CHAT_MODEL || defaultModel,
     recipeGeneration: env.AI_RECIPE_MODEL || smallModel,
     enrichment: env.AI_ENRICHMENT_MODEL || smallModel,
     translation: env.AI_TRANSLATION_MODEL || smallModel,
-    vision: env.AI_VISION_MODEL || (provider === "openai" ? "gpt-4o-mini" : ""), embedding: "",
+    vision: env.AI_VISION_MODEL || (provider === "openai" ? "gpt-4o-mini" : provider === "google" ? defaultModel : ""),
+    embedding: "",
   };
   if (conn.configured && (!models.chat || !models.recipeGeneration || !models.enrichment || !models.translation)) {
     conn.configured = false; conn.error = "Set AI_MODEL to a model (or Azure deployment) available from your provider.";

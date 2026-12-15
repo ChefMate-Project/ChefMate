@@ -5,6 +5,8 @@ import { serverDb, serverAuth } from "../../lib/backend/admin";
 import { queryCorpus } from '../../lib/stores/balkanCorpusStore';
 import { resolveRecipeLinks } from '../../lib/resolvePairingLinks';
 
+export const maxDuration = 60;
+
 // Add timer detection helper
 const isTimerRequest = (text: string): { isTimer: boolean; seconds: number } => {
     const lowerText = text.toLowerCase().trim();
