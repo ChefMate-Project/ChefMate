@@ -679,10 +679,6 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="relative z-10 pt-6 mt-6 border-t border-white/20 flex items-center justify-between text-xs text-amber-200/90">
-            <span>Google · Mobile OTP · Gmail OTP</span>
-            <span>Cook Smart · Eat Better</span>
-          </div>
         </section>
 
         {/* Right Auth Panel */}
@@ -1493,20 +1489,6 @@ export default function LoginPage() {
               .
             </p>
 
-            <nav
-              className="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-amber-800/85"
-              aria-label="Discover ChefMate"
-            >
-              <Link href="/explore" className="hover:text-amber-950 underline underline-offset-4">
-                Explore Recipes
-              </Link>
-              <Link href="/assistant" className="hover:text-amber-950 underline underline-offset-4">
-                Kitchen Assistant
-              </Link>
-              <Link href="/blog" className="hover:text-amber-950 underline underline-offset-4">
-                Blog
-              </Link>
-            </nav>
           </div>
         </section>
       </div>

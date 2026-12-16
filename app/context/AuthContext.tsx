@@ -344,6 +344,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <AuthContext.Provider value={{ user: effectiveUser, realUser: user, signIn, signInWithUsername, requestSignupOtp, signUpWithOtp, requestPasswordReset, confirmPasswordReset, completeGoogleSignIn, logOut, deleteAccount, loading, isSigningIn, authError, clearAuthError }}>
+      {pathname !== "/login" && (
       <div className="fixed top-4 right-8 z-30 flex items-center gap-2">
         {effectiveUser && (
           /* Spoon Menu Button - only shown for authenticated users */
@@ -387,6 +388,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           onLogout={logOut}
         />
       </div>
+      )}
 
       {children}
     </AuthContext.Provider>
