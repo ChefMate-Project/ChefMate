@@ -33,6 +33,8 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { logMeal } from "../stores/trackerStore";
 import type { AssistantRecipeResponse } from "../types";
+import { useCart } from "../../app/context/CartContext";
+import { isIngredientMissingFromPantry } from "../../app/lib/groceryCatalog";
 
 interface KitchenAssistantProps {
   onMealLogged?: () => void;
@@ -101,6 +103,8 @@ export const KitchenAssistant: React.FC<KitchenAssistantProps> = ({
   const [macroViewMode, setMacroViewMode] = useState<"perServing" | "total">("perServing");
   const [loggedNotification, setLoggedNotification] = useState<string | null>(null);
   const [currentServingsScale, setCurrentServingsScale] = useState<number>(4);
+
+  const { addItem, addItems, isInCart, openCart } = useCart();
 
   // Favorites / Cookbook State
   const [savedFavorites, setSavedFavorites] = useState<AssistantRecipeResponse[]>([]);
@@ -323,13 +327,21 @@ export const KitchenAssistant: React.FC<KitchenAssistantProps> = ({
         if (ing.unit) {
           display = `${scaledQty}${ing.unit ? ` ${ing.unit}` : ""} ${ing.name}${ing.notes ? `, ${ing.notes}` : ""}`;
         }
+        const isMissing = isIngredientMissingFromPantry(
+          ing.name,
+          ingredients,
+          cookingOil
+        );
         return {
           ...ing,
           scaledQuantity: scaledQty,
           scaledDisplay: display,
+          isMissing,
         };
       })
     : [];
+
+  const missingRecipeIngredients = scaledIngredients.filter((ing) => ing.isMissing);
 
   const scaledNutrition = activeRecipe
     ? {
@@ -1087,44 +1099,105 @@ export const KitchenAssistant: React.FC<KitchenAssistantProps> = ({
               </div>
             </div>
 
-            {/* Combined Food Weight Highlight Badge */}
-            <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-amber-50 border border-amber-200 rounded-xl text-xs sm:text-sm font-medium text-amber-900">
-              <FontAwesomeIcon icon={faWeightScale} className="text-amber-700 text-base" />
-              <span>
-                <strong>Total Combined Prepared Food:</strong> ~{scaledTotalWeightGrams}g (approx.{" "}
-                {Math.round(scaledTotalWeightGrams / currentServingsScale)}g per person)
-              </span>
+            {/* Combined Food Weight Highlight Badge & Missing Pantry Banner */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 py-2.5 bg-amber-50 border border-amber-200 rounded-xl text-xs sm:text-sm font-medium text-amber-900">
+              <div className="flex items-center gap-2.5">
+                <FontAwesomeIcon icon={faWeightScale} className="text-amber-700 text-base" />
+                <span>
+                  <strong>Total Combined Prepared Food:</strong> ~{scaledTotalWeightGrams}g (approx.{" "}
+                  {Math.round(scaledTotalWeightGrams / currentServingsScale)}g per person)
+                </span>
+              </div>
+
+              {missingRecipeIngredients.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    addItems(
+                      missingRecipeIngredients.map((ing) => ({
+                        name: ing.name,
+                        neededAmount: `${ing.scaledQuantity} ${ing.unit}`.trim(),
+                        sourceRecipe: activeRecipe.title,
+                      }))
+                    );
+                    openCart();
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors shrink-0"
+                >
+                  <FontAwesomeIcon icon={faCartShopping} />
+                  <span>
+                    Order {missingRecipeIngredients.length} Missing on Blinkit / Zepto
+                  </span>
+                </button>
+              )}
             </div>
 
             {/* Ingredient Checklist */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
               {scaledIngredients.map((ing, idx) => {
                 const isChecked = !!checkedIngredients[idx];
+                const inCart = isInCart(ing.name);
                 return (
-                  <label
+                  <div
                     key={idx}
                     onClick={() => setCheckedIngredients((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-                    className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
+                    className={`flex items-center justify-between gap-2 p-3 rounded-xl border transition-all cursor-pointer ${
                       isChecked
-                        ? "bg-stone-50 border-stone-200 text-stone-400 line-through"
+                        ? "bg-stone-50 border-stone-200 text-stone-400"
+                        : ing.isMissing
+                        ? "bg-amber-50/70 border-amber-300 text-amber-950 hover:bg-amber-50"
                         : "bg-white border-amber-200/80 text-amber-950 hover:bg-amber-50/50"
                     }`}
                   >
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => {}}
-                      className="mt-0.5 rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
-                    />
-                    <div className="flex-1 text-sm">
-                      <span className="font-semibold text-amber-950">{ing.scaledDisplay}</span>
+                    <div className="flex items-start gap-3 min-w-0">
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => {}}
+                        className="mt-1 rounded text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer shrink-0"
+                      />
+                      <div className="min-w-0 text-sm">
+                        <span className={`font-semibold block ${isChecked ? "line-through text-stone-400" : "text-amber-950"}`}>
+                          {ing.scaledDisplay}
+                        </span>
+                        {ing.isMissing && !isChecked && (
+                          <span className="inline-block text-[10px] font-bold text-amber-800 bg-amber-200/70 px-1.5 py-0.5 rounded mt-0.5">
+                            Low / Not in pantry list
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </label>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (inCart) {
+                          openCart();
+                        } else {
+                          addItem({
+                            name: ing.name,
+                            neededAmount: `${ing.scaledQuantity} ${ing.unit}`.trim(),
+                            sourceRecipe: activeRecipe.title,
+                          });
+                        }
+                      }}
+                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center gap-1 shrink-0 transition-colors ${
+                        inCart
+                          ? "bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200"
+                          : "bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300"
+                      }`}
+                      title={inCart ? "View in Grocery Cart" : "Ingredient kam hai? Cart me daalein"}
+                    >
+                      <FontAwesomeIcon icon={inCart ? faCheck : faCartShopping} className="text-[10px]" />
+                      <span>{inCart ? "In Cart" : "+ Cart"}</span>
+                    </button>
+                  </div>
                 );
               })}
             </div>
             <p className="text-xs text-stone-400 italic">
-              Tap any ingredient to check it off as you measure and prep in your kitchen.
+              Tap any ingredient to check it off, ya agar koi item kam hai to <strong>+ Cart</strong> dabakar Blinkit vs Zepto price compare karein.
             </p>
           </div>
 
@@ -1567,15 +1640,38 @@ export const KitchenAssistant: React.FC<KitchenAssistantProps> = ({
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-amber-100">
-              <button
-                type="button"
-                onClick={handleCopyShoppingList}
-                className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition-colors"
-              >
-                <FontAwesomeIcon icon={faCopy} className="text-xs" />
-                <span>{shoppingCopied ? "Copied to Clipboard!" : "Copy Shopping List"}</span>
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-amber-100">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const unchecked = scaledIngredients.filter((_, idx) => !shoppingChecked[idx]);
+                    if (unchecked.length > 0) {
+                      addItems(
+                        unchecked.map((ing) => ({
+                          name: ing.name,
+                          neededAmount: `${ing.scaledQuantity} ${ing.unit}`.trim(),
+                          sourceRecipe: activeRecipe.title,
+                        }))
+                      );
+                    }
+                    setShowShoppingModal(false);
+                    openCart();
+                  }}
+                  className="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors"
+                >
+                  <FontAwesomeIcon icon={faCartShopping} className="text-xs" />
+                  <span>Compare &amp; Order on Blinkit / Zepto</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyShoppingList}
+                  className="px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
+                >
+                  <FontAwesomeIcon icon={faCopy} className="text-xs" />
+                  <span>{shoppingCopied ? "Copied!" : "Copy"}</span>
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowShoppingModal(false)}

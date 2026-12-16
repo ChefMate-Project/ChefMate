@@ -12,7 +12,8 @@ const KitchenAssistant = dynamic(() => import("./KitchenAssistant").then((m) => 
 const DailyTracker = dynamic(() => import("./DailyTracker").then((m) => m.DailyTracker), { ssr: false });
 const PatientCareSection = dynamic(() => import("./PatientCareSection").then((m) => m.PatientCareSection), { ssr: false });
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faComments, faKitchenSet, faChartPie, faHeartPulse } from "@fortawesome/free-solid-svg-icons";
+import { faComments, faKitchenSet, faChartPie, faHeartPulse, faCartShopping } from "@fortawesome/free-solid-svg-icons";
+import { useCart } from "../context/CartContext";
 
 async function fetchWithAuth(url: string, options: RequestInit = {}) {
   const user = auth?.currentUser;
@@ -33,6 +34,7 @@ export const HomeClient = () => {
   const [chatListRefreshKey, setChatListRefreshKey] = useState(0);
   const [activeView, setActiveView] = useState<"chat" | "assistant" | "tracker" | "patient">("chat");
   const { user } = useAuth();
+  const { items: cartItems, openCart } = useCart();
 
   const fetchPlan = useCallback(async () => {
     if (!user) return;
@@ -166,6 +168,20 @@ export const HomeClient = () => {
                 className={activeView === "patient" ? "text-emerald-200" : "text-emerald-600"}
               />
               <span>Patient Diet</span>
+            </button>
+            <button
+              type="button"
+              onClick={openCart}
+              className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shrink-0 text-amber-900 hover:bg-white/80 hover:text-amber-950"
+              title="Open Grocery Cart & Compare Blinkit vs Zepto"
+            >
+              <FontAwesomeIcon icon={faCartShopping} className="text-amber-700" />
+              <span>Cart</span>
+              {cartItems.length > 0 && (
+                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">
+                  {cartItems.length}
+                </span>
+              )}
             </button>
           </div>
           <div className="w-8 hidden sm:block" />

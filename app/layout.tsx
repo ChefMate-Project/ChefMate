@@ -3,7 +3,9 @@ import { AuthProvider } from "./context/AuthContext";
 import { DeleteRecipeProvider } from "./context/DeleteRecipeContext";
 import { PointsProvider } from "./context/PointsContext";
 import { PlanDebugProvider } from "./context/PlanDebugContext";
+import { CartProvider } from "./context/CartContext";
 import { PlanDebugToggle } from "./components/PlanDebugToggle";
+import { GroceryCartDrawer } from "./components/GroceryCartDrawer";
 
 export const viewport = {
   width: "device-width",
@@ -67,8 +69,11 @@ export default function RootLayout({
           <AuthProvider>
             <DeleteRecipeProvider>
               <PointsProvider>
-                {children}
-                <PlanDebugToggle />
+                <CartProvider>
+                  {children}
+                  <GroceryCartDrawer />
+                  <PlanDebugToggle />
+                </CartProvider>
               </PointsProvider>
             </DeleteRecipeProvider>
           </AuthProvider>
