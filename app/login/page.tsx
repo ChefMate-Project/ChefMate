@@ -20,12 +20,15 @@ import {
   faKey,
   faLock,
   faMobileScreenButton,
+  faPause,
+  faPlay,
   faRotateRight,
   faScaleBalanced,
   faSpinner,
   faUser,
   faUtensils,
 } from "@fortawesome/free-solid-svg-icons";
+import { LoginStudioReel } from "../components/LoginStudioReel";
 import { useAuth } from "../context/AuthContext";
 
 type ViewMode = "login" | "signup" | "forgot";
@@ -162,6 +165,7 @@ export default function LoginPage() {
   const [forgotStep, setForgotStep] = useState<ForgotStep>("identify");
   const [otpChannel, setOtpChannel] = useState<OtpChannel>("mobile");
   const [activeShowcase, setActiveShowcase] = useState(0);
+  const [isReelPlaying, setIsReelPlaying] = useState(true);
 
   // Sign In fields
   const [loginUsername, setLoginUsername] = useState("");
@@ -236,6 +240,14 @@ export default function LoginPage() {
       setTimeout(() => otpInputRefs.current[0]?.focus(), 50);
     }
   }, [view, signupStep, forgotStep]);
+
+  useEffect(() => {
+    if (!isReelPlaying) return;
+    const timer = window.setInterval(() => {
+      setActiveShowcase((prev) => (prev + 1) % KITCHEN_SHOWCASE.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [isReelPlaying]);
 
   const currentShowcase = KITCHEN_SHOWCASE[activeShowcase];
   const displayError = formError || authError;
@@ -524,61 +536,73 @@ export default function LoginPage() {
       />
 
       <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-[2rem] overflow-hidden bg-white/95 backdrop-blur-md shadow-[0_24px_70px_-15px_rgba(120,53,15,0.25)] border border-amber-200/90">
-        {/* Left Creative Kitchen Studio Showcase */}
-        <section className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-gradient-to-br from-[#2b1407] via-[#5c2509] to-[#9a3412] text-amber-50 p-9 relative overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-amber-400/20 blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-16 bottom-12 h-52 w-52 rounded-full bg-orange-400/20 blur-2xl"
-          />
+        {/* Left Creative Culinary Video Showcase */}
+        <section className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#2b1407] text-amber-50 p-9 relative overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            <LoginStudioReel activeScene={activeShowcase} isPlaying={isReelPlaying} />
+          </div>
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-5 top-24 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1 text-[11px] font-medium text-amber-100 animate-slow-bounce"
+            className="pointer-events-none absolute right-5 top-24 z-10 rounded-full bg-black/35 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] font-medium text-amber-100 animate-slow-bounce"
           >
             🌶️ Masala Magic
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-7 bottom-24 rounded-full bg-emerald-500/20 backdrop-blur-sm border border-emerald-300/25 px-3 py-1 text-[11px] font-medium text-emerald-100"
+            className="pointer-events-none absolute right-7 bottom-24 z-10 rounded-full bg-emerald-950/60 backdrop-blur-md border border-emerald-300/30 px-3 py-1 text-[11px] font-medium text-emerald-100"
           >
             🥗 Smart Macros
           </div>
 
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-2 mb-7 shadow-lg shadow-black/10">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-1 shadow-inner">
-                <Image
-                  src="/chefmate-logo.png"
-                  alt="ChefMate Logo"
-                  width={36}
-                  height={36}
-                  className="object-contain"
+            <div className="flex items-center justify-between gap-2 mb-7">
+              <div className="inline-flex items-center gap-3 rounded-2xl bg-black/35 backdrop-blur-md border border-white/20 px-3.5 py-2 shadow-lg shadow-black/20">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-1 shadow-inner">
+                  <Image
+                    src="/chefmate-logo.png"
+                    alt="ChefMate Logo"
+                    width={36}
+                    height={36}
+                    className="object-contain"
+                  />
+                </div>
+                <div>
+                  <div className="font-bold text-base tracking-tight text-white flex items-center gap-1.5">
+                    ChefMate
+                    <FontAwesomeIcon icon={faFireFlameCurved} className="text-amber-400 text-xs" />
+                  </div>
+                  <div className="text-[10px] uppercase tracking-widest text-amber-200/90">
+                    AI Kitchen Studio
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsReelPlaying((p) => !p)}
+                title={isReelPlaying ? "Pause culinary reel" : "Play culinary reel"}
+                className="inline-flex items-center gap-1.5 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/20 px-3 py-1.5 text-[11px] font-semibold text-amber-100 transition-colors"
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    isReelPlaying ? "bg-amber-400 animate-pulse" : "bg-amber-200/40"
+                  }`}
                 />
-              </div>
-              <div>
-                <div className="font-bold text-base tracking-tight text-white flex items-center gap-1.5">
-                  ChefMate
-                  <FontAwesomeIcon icon={faFireFlameCurved} className="text-amber-400 text-xs" />
-                </div>
-                <div className="text-[10px] uppercase tracking-widest text-amber-200/90">
-                  AI Kitchen Studio
-                </div>
-              </div>
+                <FontAwesomeIcon icon={isReelPlaying ? faPause : faPlay} className="text-[10px]" />
+                <span>{isReelPlaying ? "Studio Reel" : "Paused"}</span>
+              </button>
             </div>
 
-            <h1 className="text-3xl font-extrabold leading-tight text-white mb-3">
+            <h1 className="text-3xl font-extrabold leading-tight text-white drop-shadow-sm mb-3">
               Turn everyday ingredients into chef-level meals.
             </h1>
-            <p className="text-sm text-amber-100/80 leading-relaxed mb-6">
+            <p className="text-sm text-amber-100/90 leading-relaxed mb-6 drop-shadow-sm">
               Sign in with your <span className="text-amber-200 font-semibold">Username &amp; Password</span> or <span className="text-amber-200 font-semibold">Google</span>. New accounts verify automatically via Mobile or Gmail OTP.
             </p>
 
-            {/* Interactive Recipe Preview Card */}
-            <div className="rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-4 shadow-xl">
+            {/* Interactive Recipe Preview Card synced with Video Reel */}
+            <div className="rounded-2xl bg-black/45 backdrop-blur-md border border-white/20 p-4 shadow-2xl">
               <div className="flex gap-1.5 mb-3">
                 {KITCHEN_SHOWCASE.map((item, idx) => (
                   <button
@@ -588,7 +612,7 @@ export default function LoginPage() {
                     className={`flex-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition-all ${
                       activeShowcase === idx
                         ? "bg-amber-500 text-amber-950 shadow-sm"
-                        : "bg-white/10 text-amber-100/80 hover:bg-white/15"
+                        : "bg-white/10 text-amber-100/85 hover:bg-white/20"
                     }`}
                   >
                     <FontAwesomeIcon icon={item.icon} className="mr-1" />
@@ -597,7 +621,7 @@ export default function LoginPage() {
                 ))}
               </div>
 
-              <div className="rounded-xl bg-white/10 border border-white/10 p-3.5 transition-all">
+              <div className="rounded-xl bg-black/30 border border-white/15 p-3.5 transition-all">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">
@@ -614,14 +638,14 @@ export default function LoginPage() {
                   {currentShowcase.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-amber-50 border border-white/10"
+                      className="rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-amber-50 border border-white/15"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-amber-200/90 pt-2 border-t border-white/10">
+                <div className="flex items-center justify-between text-[11px] text-amber-200/90 pt-2 border-t border-white/15">
                   <span>{currentShowcase.servings}</span>
                   <span>
                     {currentShowcase.calories} · {currentShowcase.protein}
@@ -629,14 +653,33 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <p className="text-[11px] text-amber-100/75 mt-3 leading-relaxed">
+              {/* Scene reel indicators */}
+              <div className="mt-3 flex items-center gap-1.5">
+                {KITCHEN_SHOWCASE.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveShowcase(idx)}
+                    aria-label={`Show ${item.tab}`}
+                    className="h-1 flex-1 overflow-hidden rounded-full bg-white/20"
+                  >
+                    <span
+                      className={`block h-full rounded-full transition-all duration-500 ${
+                        activeShowcase === idx ? "w-full bg-amber-400" : "w-0 bg-amber-400/50"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <p className="text-[11px] text-amber-100/85 mt-3 leading-relaxed">
                 <FontAwesomeIcon icon={faBolt} className="text-amber-400 mr-1.5" />
                 {currentShowcase.tip}
               </p>
             </div>
           </div>
 
-          <div className="relative z-10 pt-6 mt-6 border-t border-white/15 flex items-center justify-between text-xs text-amber-200/80">
+          <div className="relative z-10 pt-6 mt-6 border-t border-white/20 flex items-center justify-between text-xs text-amber-200/90">
             <span>Google · Mobile OTP · Gmail OTP</span>
             <span>Cook Smart · Eat Better</span>
           </div>
@@ -644,20 +687,39 @@ export default function LoginPage() {
 
         {/* Right Auth Panel */}
         <section className="lg:col-span-7 p-6 sm:p-10 lg:p-11 flex flex-col justify-center bg-white">
-          {/* Mobile Brand Header */}
-          <div className="flex flex-col items-center text-center lg:hidden mb-5">
-            <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center p-2 shadow-sm mb-2">
-              <Image
-                src="/chefmate-logo.png"
-                alt="ChefMate Logo"
-                width={54}
-                height={54}
-                className="object-contain"
-              />
+          {/* Mobile Brand Video Header */}
+          <div className="relative w-full h-28 rounded-2xl overflow-hidden lg:hidden mb-5 shadow-md border border-amber-200/80">
+            <LoginStudioReel activeScene={activeShowcase} isPlaying={isReelPlaying} />
+            <div className="relative z-10 h-full px-4 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-amber-50/95 border border-amber-200 flex items-center justify-center p-1.5 shadow-sm">
+                  <Image
+                    src="/chefmate-logo.png"
+                    alt="ChefMate Logo"
+                    width={40}
+                    height={40}
+                    className="object-contain"
+                  />
+                </div>
+                <div>
+                  <span className="text-lg font-bold tracking-tight text-white flex items-center gap-1.5">
+                    ChefMate
+                    <FontAwesomeIcon icon={faFireFlameCurved} className="text-amber-400 text-xs" />
+                  </span>
+                  <span className="text-[11px] font-medium text-amber-200 block">
+                    {currentShowcase.dish}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsReelPlaying((p) => !p)}
+                className="rounded-full bg-black/45 border border-white/25 px-2.5 py-1 text-[11px] font-semibold text-amber-100"
+              >
+                <FontAwesomeIcon icon={isReelPlaying ? faPause : faPlay} className="mr-1 text-[10px]" />
+                {isReelPlaying ? "Reel" : "Paused"}
+              </button>
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
-              ChefMate Kitchen Studio
-            </span>
           </div>
 
           <div className="max-w-md w-full mx-auto">
