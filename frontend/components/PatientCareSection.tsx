@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBookmark,
+  faCartShopping,
   faCheck,
   faChevronDown,
   faChevronUp,
@@ -31,6 +32,7 @@ import {
   type PatientDish,
 } from "../../app/lib/patientDiets";
 import { logMeal } from "../stores/trackerStore";
+import { useCart } from "../../app/context/CartContext";
 
 interface PatientCareSectionProps {
   onNavigateToTracker?: () => void;
@@ -84,6 +86,7 @@ export const PatientCareSection: React.FC<PatientCareSectionProps> = ({
 
   const [savedPlans, setSavedPlans] = useState<SavedPatientPlan[]>([]);
   const [showSavedDrawer, setShowSavedDrawer] = useState(false);
+  const { addItem, addItems, isInCart, openCart } = useCart();
 
   useEffect(() => {
     try {
@@ -869,14 +872,55 @@ export const PatientCareSection: React.FC<PatientCareSectionProps> = ({
                 {/* Expandable Ingredients & Preparation */}
                 {isExpanded && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-amber-100">
-                    <div className="rounded-2xl bg-amber-50/40 p-4 space-y-2">
-                      <h5 className="text-xs font-extrabold uppercase tracking-wider text-amber-900">
-                        Ingredients (for {servings}× serving)
-                      </h5>
-                      <ul className="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc pl-4">
-                        {meal.ingredients.map((ing, i) => (
-                          <li key={i}>{ing}</li>
-                        ))}
+                    <div className="rounded-2xl bg-amber-50/40 p-4 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <h5 className="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                          Ingredients (for {servings}× serving)
+                        </h5>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            addItems(
+                              meal.ingredients.map((ing) => ({
+                                name: ing,
+                                sourceRecipe: meal.name,
+                              }))
+                            );
+                            openCart();
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold flex items-center gap-1"
+                        >
+                          <FontAwesomeIcon icon={faCartShopping} className="text-[10px]" />
+                          <span>Order All</span>
+                        </button>
+                      </div>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-stone-700">
+                        {meal.ingredients.map((ing, i) => {
+                          const inCart = isInCart(ing);
+                          return (
+                            <li
+                              key={i}
+                              className="flex items-center justify-between gap-2 bg-white/80 border border-amber-100 rounded-xl px-2.5 py-1.5"
+                            >
+                              <span>{ing}</span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  inCart
+                                    ? openCart()
+                                    : addItem({ name: ing, sourceRecipe: meal.name })
+                                }
+                                className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
+                                  inCart
+                                    ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                                    : "bg-amber-100 hover:bg-amber-200 text-amber-950"
+                                }`}
+                              >
+                                {inCart ? "In Cart ✓" : "+ Cart"}
+                              </button>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                     <div className="rounded-2xl bg-emerald-50/40 p-4 space-y-2">

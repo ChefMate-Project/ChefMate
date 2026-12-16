@@ -543,7 +543,7 @@ export async function registerAccountWithOtp(
       displayName,
       email: email || "",
       mobile,
-      authMethod: channel === "mobile" ? "signup-mobile" : "signup-gmail",
+      authMethod: "signup-gmail",
       status: "success",
       userAgent: meta.userAgent,
     }),

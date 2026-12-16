@@ -1,10 +1,11 @@
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBookmark, faWineGlass, faAppleWhole, faUtensils, faGlobe, faClock, faGaugeHigh } from '@fortawesome/free-solid-svg-icons';
+import { faBookmark, faWineGlass, faAppleWhole, faUtensils, faGlobe, faClock, faGaugeHigh, faCartShopping, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { RecipeClassification } from './types';
 import type { RecipeLink } from './types';
 import { linkifyOliveOil, parseRecipe } from './messageUtils';
 import { FilterTag } from './FilterTag';
+import { useCart } from '../context/CartContext';
 
 interface RecipeMessageProps {
     content: string;
@@ -25,6 +26,7 @@ export const RecipeMessage: React.FC<RecipeMessageProps> = ({
     setLoading,
     handleSaveRecipe
 }) => {
+    const { addItem, addItems, isInCart, openCart } = useCart();
     const { title: rawTitle, ingredients, directions } = parseRecipe(content);
     // Parse "Kajmak (Creamy dairy spread)" into title + subtitle
     const titleMatch = rawTitle.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
@@ -46,15 +48,55 @@ export const RecipeMessage: React.FC<RecipeMessageProps> = ({
 
                 {/* Ingredients */}
                 <div className="px-5 pb-3">
-                    <div className="font-semibold text-gray-800 mb-1.5 text-sm">Ingredients</div>
-                    <ul className="list-disc list-inside text-sm space-y-0.5 text-gray-700">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <div className="font-semibold text-gray-800 text-sm">Ingredients</div>
+                        {ingredients.length > 0 && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    addItems(
+                                        ingredients.map((ing) => ({
+                                            name: ing,
+                                            sourceRecipe: title,
+                                        }))
+                                    );
+                                    openCart();
+                                }}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold shadow-xs transition-colors"
+                                title="Missing ingredients Cart me daal kar Blinkit/Zepto price compare karein"
+                            >
+                                <FontAwesomeIcon icon={faCartShopping} className="w-3 h-3" />
+                                <span>Order Missing (Blinkit/Zepto)</span>
+                            </button>
+                        )}
+                    </div>
+                    <ul className="text-sm space-y-1 text-gray-700">
                         {ingredients.map((ing, i) => {
                             const lowerIng = ing.toLowerCase();
-                            if (!foundOliveOilInIngredients && lowerIng.includes("olive oil")) {
-                                foundOliveOilInIngredients = true;
-                                return <li key={i}>{linkifyOliveOil(ing)}</li>;
-                            }
-                            return <li key={i}>{ing}</li>;
+                            const inCart = isInCart(ing);
+                            const labelContent =
+                                !foundOliveOilInIngredients && lowerIng.includes("olive oil")
+                                    ? ((foundOliveOilInIngredients = true), linkifyOliveOil(ing))
+                                    : ing;
+                            return (
+                                <li key={i} className="flex items-center justify-between gap-2 rounded-lg bg-white/60 px-2.5 py-1 border border-amber-200/60">
+                                    <span className="min-w-0">{labelContent}</span>
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            inCart ? openCart() : addItem({ name: ing, sourceRecipe: title })
+                                        }
+                                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 transition-colors ${
+                                            inCart
+                                                ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                                                : "bg-amber-100 hover:bg-amber-200 text-amber-950"
+                                        }`}
+                                    >
+                                        <FontAwesomeIcon icon={inCart ? faCheck : faCartShopping} className="mr-1 text-[9px]" />
+                                        {inCart ? "In Cart" : "+ Cart"}
+                                    </button>
+                                </li>
+                            );
                         })}
                     </ul>
                 </div>
