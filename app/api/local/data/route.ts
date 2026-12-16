@@ -6,7 +6,11 @@ export async function POST(request: Request) {
   try { assertLocalRequest(request); } catch { return NextResponse.json({ error: "Local backend unavailable" }, { status: 403 }); }
   try {
     const op = await request.json();
-    if (op.action === "write" || !["recipes", "users", "marketplaceItems"].includes(op.path?.split("/")[0])) {
+    const rootCollection = op.path?.split("/")[0];
+    if (rootCollection === "localAccounts" || rootCollection === "loginLogs" || rootCollection === "localOtps") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+    if (op.action === "write" || !["recipes", "users", "marketplaceItems"].includes(rootCollection)) {
       try { await requireLocalSession(request); } catch { return NextResponse.json({ error: "Local sign-in required" }, { status: 401 }); }
     }
     return NextResponse.json(await executeOperation(op));

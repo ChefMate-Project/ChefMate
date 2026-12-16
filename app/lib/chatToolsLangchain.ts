@@ -4,6 +4,7 @@
  */
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
+import { getAppBaseUrl } from "./app-url";
 import {
   handleSaveRecipe,
   handleGetSimilarRecipes,
@@ -44,7 +45,7 @@ export function createChefMateChatTools(userId: string) {
     ),
     tool(
       async ({ recipeContent }) => {
-        const baseUrl = `http://127.0.0.1:${process.env.PORT || 3001}`;
+        const baseUrl = getAppBaseUrl();
         let cls = null;
         try {
           const res = await fetch(`${baseUrl}/api/classifyRecipe`, {

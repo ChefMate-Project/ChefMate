@@ -1,6 +1,7 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { executeFirestoreOperation, isFirebaseSelected } from "./firestore-server";
 import { selectRows, type Operation } from "./protocol";
 
 export const localDirectory = () => path.resolve(process.cwd(), ".local");
@@ -18,6 +19,9 @@ export async function spacetimeFetch(endpoint: string, init?: RequestInit) {
 }
 
 export async function executeOperation(op: Operation): Promise<any> {
+  if (isFirebaseSelected()) {
+    return executeFirestoreOperation(op);
+  }
   if (op.action === "write") {
     await spacetimeFetch("call/commit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify([JSON.stringify(op.writes)]) });
     return { ok: true };

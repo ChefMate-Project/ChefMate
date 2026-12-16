@@ -353,7 +353,7 @@ export const ChatWindow = forwardRef(
           } else {
             setMessages((prev) => [
               ...prev,
-              { role: "assistant", content: "Ah, my head! It's like I've been up all night making sarma for a village wedding. Try refreshing the page, darling—I'll do better next time!." },
+              { role: "assistant", content: "Something went wrong while generating a response. Please refresh the page or try again in a moment." },
             ]);
           }
         } else {
@@ -380,12 +380,12 @@ export const ChatWindow = forwardRef(
           } else if (data.error) {
             setMessages((prev) => [
               ...prev,
-              { role: "assistant", content: `Oh dear, something went wrong: ${data.error}. Try again in a moment, darling!` },
+              { role: "assistant", content: `Something went wrong: ${data.error}. Please try again in a moment.` },
             ]);
           } else {
             setMessages((prev) => [
               ...prev,
-              { role: "assistant", content: "Ah, my head! It's like I've been up all night making sarma for a village wedding. Try refreshing the page, darling—I'll do better next time!." },
+              { role: "assistant", content: "Something went wrong while generating a response. Please refresh the page or try again in a moment." },
             ]);
           }
         }
@@ -477,7 +477,7 @@ export const ChatWindow = forwardRef(
             console.error('API Error:', data);
             const errorMessage = data.details
               ? `Sorry dear, something went wrong: ${data.details}`
-              : 'Sorry dear, I had trouble analyzing that image. Could you try uploading it again?';
+              : 'Unable to analyze that image. Please try uploading it again.';
 
             setMessages(prev => [
               ...prev,
@@ -488,7 +488,7 @@ export const ChatWindow = forwardRef(
           console.error('Error analyzing image:', error);
           setMessages(prev => [
             ...prev,
-            { role: 'assistant', content: 'Oh dear, something went wrong while analyzing the image. Could you try again?' }
+            { role: 'assistant', content: 'Something went wrong while analyzing the image. Please try again.' }
           ]);
         } finally {
           setLoading(false);
@@ -542,7 +542,7 @@ export const ChatWindow = forwardRef(
           setMessages(prev => [
             ...prev,
             { role: 'user', content: `Draw this for me: ${prompt}` },
-            { role: 'assistant', content: "Oh dear, my artistic vision seems a bit clouded today. Could you try asking again? Sometimes my paintbrush needs a little rest!" }
+            { role: 'assistant', content: "Unable to generate the image right now. Please try again in a moment." }
           ]);
         }
       } catch (error) {
@@ -551,7 +551,7 @@ export const ChatWindow = forwardRef(
         setMessages(prev => [
           ...prev,
           { role: 'user', content: `Draw this for me: ${prompt}` },
-          { role: 'assistant', content: "Ah, my artistic spirit is feeling a bit under the weather. Let's try again in a moment, dear!" }
+          { role: 'assistant', content: "Something went wrong while generating the image. Please try again in a moment." }
         ]);
       } finally {
         setLoading(false);
@@ -585,7 +585,7 @@ export const ChatWindow = forwardRef(
             </div>
 
             <div className="text-center text-2xl font-semibold mb-4">
-              Ask me anything, dear
+              How can I help you in the kitchen today?
             </div>
 
             <ChatMessages

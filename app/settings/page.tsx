@@ -75,7 +75,13 @@ const styleMigration: Record<string, ImageStyle> = {
 };
 
 export default function SettingsPage() {
-  const { user, loading } = useAuth();
+  const { user, loading, deleteAccount } = useAuth();
+
+  // Delete account state
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   // Local state
   const [username, setUsername] = useState<string>("");
@@ -606,6 +612,95 @@ export default function SettingsPage() {
         </div>
 
         {/* Pro: Meal plans config moved to /meal-plans */}
+
+        {/* Delete Account (Permanent) */}
+        <div className="p-8 border border-red-200 rounded-2xl shadow-sm bg-white md:col-span-2 transition-shadow hover:shadow-md hover:shadow-red-900/5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="p-2.5 bg-red-50 rounded-xl text-red-600">
+                <span className="text-xl" aria-hidden="true">🗑️</span>
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900">Delete Account</h3>
+                <p className="text-sm text-gray-600 mt-1">
+                  Permanently delete your ChefMate account ({username || user?.username ? `@${username || user?.username}` : user?.email || user?.displayName || "current account"}), saved profile, recipes, and login records. This action cannot be undone.
+                </p>
+              </div>
+            </div>
+
+            {!showDeleteConfirm && (
+              <button
+                type="button"
+                onClick={() => {
+                  setShowDeleteConfirm(true);
+                  setDeleteError(null);
+                  setDeleteConfirmText("");
+                }}
+                className="shrink-0 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-sm transition-colors"
+              >
+                Delete Account
+              </button>
+            )}
+          </div>
+
+          {showDeleteConfirm && (
+            <div className="mt-6 pt-6 border-t border-red-100 space-y-4">
+              {deleteError && (
+                <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  {deleteError}
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="delete-confirm-input" className="block text-sm font-medium text-gray-800 mb-1.5">
+                  Type <span className="font-mono font-bold text-red-600">DELETE</span> to permanently erase your account:
+                </label>
+                <input
+                  id="delete-confirm-input"
+                  type="text"
+                  value={deleteConfirmText}
+                  onChange={(e) => setDeleteConfirmText(e.target.value)}
+                  placeholder="Type DELETE"
+                  disabled={isDeletingAccount}
+                  className="w-full max-w-xs p-3 border border-red-200 rounded-xl text-sm focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/20 disabled:opacity-60"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={isDeletingAccount || deleteConfirmText.trim() !== "DELETE"}
+                  onClick={async () => {
+                    setDeleteError(null);
+                    setIsDeletingAccount(true);
+                    try {
+                      await deleteAccount();
+                    } catch (err) {
+                      setDeleteError(err instanceof Error ? err.message : "Failed to delete account.");
+                      setIsDeletingAccount(false);
+                    }
+                  }}
+                  className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isDeletingAccount ? "Deleting Account..." : "Permanently Delete Account"}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isDeletingAccount}
+                  onClick={() => {
+                    setShowDeleteConfirm(false);
+                    setDeleteConfirmText("");
+                    setDeleteError(null);
+                  }}
+                  className="px-5 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-medium text-sm transition-colors disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
     </SidebarLayout>

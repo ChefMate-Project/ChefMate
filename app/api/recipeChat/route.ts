@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 
         if (!recipeContent) {
             return NextResponse.json({
-                assistantMessage: "I'm sorry dear, but I can't seem to find the recipe details. Please try refreshing the page."
+                assistantMessage: "Recipe details could not be found. Please refresh the page and try again."
             });
         }
 

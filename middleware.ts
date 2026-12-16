@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { isAllowedLocalOrTunnelHost } from './app/lib/host-check';
 
 const DEPLOYED =
   process.env.NODE_ENV === 'production' ||
@@ -7,7 +8,7 @@ const DEPLOYED =
   Boolean(process.env.RAILWAY_ENVIRONMENT) ||
   Boolean(process.env.NETLIFY);
 
-/** Restrict non-deployed local development requests to same-origin loopback access. */
+/** Restrict non-deployed local development requests to loopback or private LAN access. */
 export function middleware(request: NextRequest) {
   if (DEPLOYED) {
     return NextResponse.next();
@@ -22,8 +23,8 @@ export function middleware(request: NextRequest) {
     request.nextUrl.protocol.replace(/:$/, '');
   const url = new URL(`${proto}://${host}`);
 
-  if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
-    return NextResponse.json({ error: 'This local development app only accepts loopback requests.' }, { status: 403 });
+  if (!isAllowedLocalOrTunnelHost(url.hostname)) {
+    return NextResponse.json({ error: 'This local development app only accepts local network requests.' }, { status: 403 });
   }
 
   const origin = request.headers.get('origin');

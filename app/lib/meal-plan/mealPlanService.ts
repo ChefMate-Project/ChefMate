@@ -1,4 +1,5 @@
 import { MODELS } from '../models';
+import { getAppBaseUrl } from '../app-url';
 import { lazyAIClient } from '../ai-client';
 /**
  * Shared meal plan generation logic.
@@ -9,9 +10,7 @@ import OpenAI from 'openai';
 
 const ai = lazyAIClient();
 
-function getBaseUrl(): string {
-  return `http://127.0.0.1:${process.env.PORT || 3001}`;
-}
+const getBaseUrl = getAppBaseUrl;
 
 function formatPlanForEmail(
   parsed: {

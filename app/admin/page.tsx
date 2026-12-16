@@ -10,6 +10,7 @@ import RecipeModernizer from './components/RecipeModernizer';
 import MarketplaceManager from './components/MarketplaceManager';
 import PointsManager from './components/PointsManager';
 import DatabaseMigrations from './components/DatabaseMigrations';
+import LoginActivityManager from './components/LoginActivityManager';
 import { isAdmin } from '../config/admin';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown, faChevronRight } from '@fortawesome/free-solid-svg-icons';
@@ -51,6 +52,7 @@ export default function AdminPage() {
     const [isRecipeModernizerOpen, setIsRecipeModernizerOpen] = useState(false);
     const [isMarketplaceOpen, setIsMarketplaceOpen] = useState(false);
     const [isPointsManagerOpen, setIsPointsManagerOpen] = useState(false);
+    const [isLoginActivityOpen, setIsLoginActivityOpen] = useState(true);
 
     // First, wait for auth to initialize
     useEffect(() => {
@@ -129,6 +131,14 @@ export default function AdminPage() {
                 <h2 className="text-xl font-semibold text-amber-950">AI architecture &rarr;</h2>
                 <p className="mt-2 text-amber-900">Explore the LangGraph chat and recipe flows, LangChain tools, models, and backend status.</p>
             </Link>
+
+            <CollapsibleSection
+                title="User Accounts & Login History"
+                isOpen={isLoginActivityOpen}
+                onToggle={() => setIsLoginActivityOpen(!isLoginActivityOpen)}
+            >
+                <LoginActivityManager user={user} />
+            </CollapsibleSection>
 
             <DatabaseMigrations user={user} showPointsToast={showPointsToast} />
 

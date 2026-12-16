@@ -122,15 +122,14 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({ isOpen, onClose, onLog
                     </li>
 
                     <hr />
-                    <li
-                        className="flex items-center px-4 py-2 rounded-md hover:bg-amber-50 cursor-pointer"
-                        onClick={() => { signIn(); onClose(); }}
-                    >
-                        <FontAwesomeIcon icon={faShieldHalved} className="text-amber-700 mr-3" />
-                        <span className="font-medium">Continue as local developer</span>
+                    <li className="flex items-center px-4 py-2 rounded-md hover:bg-amber-50 cursor-pointer">
+                        <Link href="/login" onClick={onClose} className="flex items-center w-full">
+                            <FontAwesomeIcon icon={faShieldHalved} className="text-amber-700 mr-3" />
+                            <span className="font-medium">Sign In / Create Account</span>
+                        </Link>
                     </li>
                     <li className="px-4 py-1">
-                        <p className="text-xs text-gray-500">New here? One click and you&apos;re in.</p>
+                        <p className="text-xs text-gray-500">Login with username &amp; password.</p>
                     </li>
                 </ul>
             </div>

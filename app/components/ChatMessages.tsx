@@ -144,7 +144,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = ({
         const currentUser = auth.currentUser;
 
         if (!currentUser) { // Check currentUser directly
-            onAssistantResponse(`Oh dear, I see you'd like to save this wonderful recipe! 🤗 But first, you'll need to <a href="/login" class="underline text-amber-600 hover:text-amber-700">continue with Google</a> to get set up. That way, I can keep all your recipes safe and organized in your personal recipe vault! Plus, you'll earn special spoon points for each recipe you save. Shall we get you set up, dear? 👩‍🍳✨`);
+            onAssistantResponse(`Please <a href="/login" class="underline text-amber-600 hover:text-amber-700">sign in</a> to save this recipe to your personal collection and earn Spoon Points.`);
             setLoading(false);
             return;
         }

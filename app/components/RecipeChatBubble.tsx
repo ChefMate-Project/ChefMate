@@ -84,7 +84,7 @@ export const RecipeChatBubble: React.FC<RecipeChatBubbleProps> = ({ recipeConten
                     console.error("Error fetching nutritional info:", error);
                     const errorMessage: Message = { 
                         role: "assistant", 
-                        content: "Oh dear, I had trouble calculating the nutritional information. Let's try that again later." 
+                        content: "Unable to calculate nutritional information right now. Please try again later." 
                     };
                     setMessages(prev => [...prev, errorMessage]);
                 })
@@ -117,7 +117,7 @@ export const RecipeChatBubble: React.FC<RecipeChatBubbleProps> = ({ recipeConten
                 console.error("Error in recipe chat:", error);
                 const errorMessage: Message = { 
                     role: "assistant", 
-                    content: "Oh dear, something went wrong. Could you try asking that again?" 
+                    content: "Something went wrong. Please try asking again." 
                 };
                 setMessages(prev => [...prev, errorMessage]);
             })

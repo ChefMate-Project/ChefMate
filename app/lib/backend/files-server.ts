@@ -1,11 +1,12 @@
 import "server-only";
 import { mkdir, writeFile, readFile, unlink } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { localDirectory } from "./spacetime-server";
 
 export function filePath(key: string) {
   if (!key || key.includes("\\") || key.split("/").some(p => !p || p === "." || p === "..") || !/^[\w./-]+$/.test(key)) throw new Error("Invalid file path");
-  const root = path.join(localDirectory(), "uploads");
+  const root = process.env.VERCEL ? path.join(os.tmpdir(), "chefmate-uploads") : path.join(localDirectory(), "uploads");
   const resolved = path.resolve(root, key);
   if (!resolved.startsWith(root + path.sep)) throw new Error("Invalid file path");
   return resolved;

@@ -38,7 +38,15 @@ export const serverDb = {
 export const serverAuth = {
   verifyToken: verifyLocalToken,
   async getUser(uid: string) {
-    if (uid !== LOCAL_USER.uid) throw new Error("Unknown local user");
-    return LOCAL_USER;
+    if (uid === LOCAL_USER.uid) return LOCAL_USER;
+    const snap = await serverDb.collection("users").doc(uid).get();
+    if (!snap.exists) throw new Error("Unknown local user");
+    const data = snap.data() || {};
+    return {
+      uid,
+      displayName: data.displayName || "Chef",
+      email: data.email || "",
+      photoURL: data.photoURL ?? null,
+    };
   },
 };

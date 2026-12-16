@@ -4,6 +4,7 @@
  */
 
 import { serverDb, serverAuth } from "./backend/admin";
+import { getAppBaseUrl } from "./app-url";
 import { createChatModel, messageText } from './ai-model';
 import { requireAIConfig } from './ai-config';
 
@@ -189,7 +190,7 @@ export async function handleGetNutrition({ recipeContent }: { recipeContent: str
     return { success: false, error: 'No recipe content.' };
   }
   try {
-    const baseUrl = `http://127.0.0.1:${process.env.PORT || 3001}`;
+    const baseUrl = getAppBaseUrl();
     const res = await fetch(`${baseUrl}/api/macroInfo`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -231,7 +232,7 @@ export async function handleIngredientSubstitution({ ingredient }: { ingredient:
       return { success: true, ingredient: key, substitutions: subs };
     }
   }
-  return { success: false, error: `No substitution for "${ingredient}" in my kitchen book. Try asking Dadi in your own words!` };
+  return { success: false, error: `No substitution for "${ingredient}" was found in the quick reference list. Please ask in chat for tailored alternatives.` };
 }
 
 export async function handleSetTimer({ seconds }: { seconds: number }) {

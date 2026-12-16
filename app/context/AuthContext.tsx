@@ -2,7 +2,21 @@
 
 import React, { createContext, useContext, useState, useEffect, useRef } from "react";
 import { usePlanDebug } from "./PlanDebugContext";
-import { signIn as signInLocal, onAuthStateChanged, signOut } from "../lib/backend/auth";
+import {
+  signIn as signInLocal,
+  requestSignupOtp as requestSignupOtpLocal,
+  requestPasswordResetOtp as requestPasswordResetOtpLocal,
+  confirmPasswordReset as confirmPasswordResetLocal,
+  activateGoogleSession as activateGoogleSessionLocal,
+  deleteCurrentAccount as deleteCurrentAccountLocal,
+  onAuthStateChanged,
+  signOut,
+  type SignupOtpPayload,
+  type SignupOtpResponse,
+  type PasswordResetRequestPayload,
+  type PasswordResetRequestResponse,
+  type PasswordResetConfirmPayload,
+} from "../lib/backend/auth";
 import { auth, db } from "../lib/backend/client";
 import { useRouter, usePathname } from "next/navigation"; // Import Next.js router & usePathname
 import { ProfileMenu } from "../components/ProfileMenu";
@@ -16,24 +30,56 @@ interface AuthContextType {
   /** Actual session user (for admin check when simulating logged out) */
   realUser: any;
   signIn: () => Promise<void>;
+  signInWithUsername: (input: {
+    username: string;
+    password: string;
+    rememberMe?: boolean;
+  }) => Promise<boolean>;
+  requestSignupOtp: (input: SignupOtpPayload) => Promise<SignupOtpResponse | null>;
+  signUpWithOtp: (input: {
+    username: string;
+    name: string;
+    email?: string;
+    mobile?: string;
+    password: string;
+    channel: "gmail" | "mobile";
+    otp: string;
+    rememberMe?: boolean;
+  }) => Promise<boolean>;
+  requestPasswordReset: (input: PasswordResetRequestPayload) => Promise<PasswordResetRequestResponse | null>;
+  confirmPasswordReset: (input: PasswordResetConfirmPayload) => Promise<boolean>;
+  completeGoogleSignIn: () => Promise<boolean>;
   logOut: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
   loading: boolean;
+  isSigningIn: boolean;
   authError: string | null;
+  clearAuthError: () => void;
 }
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
   realUser: null,
   signIn: async () => {},
+  signInWithUsername: async () => false,
+  requestSignupOtp: async () => null,
+  signUpWithOtp: async () => false,
+  requestPasswordReset: async () => null,
+  confirmPasswordReset: async () => false,
+  completeGoogleSignIn: async () => false,
   logOut: async () => {},
+  deleteAccount: async () => {},
   loading: true,
+  isSigningIn: false,
   authError: null,
+  clearAuthError: () => {},
 });
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const planDebug = usePlanDebug();
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [isSigningIn, setIsSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isSpoonMenuOpen, setIsSpoonMenuOpen] = useState(false);
@@ -48,10 +94,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setUser(currentUser);
       setLoading(false);
 
-      // Only redirect to home if user is logged in AND currently on '/login' or '/'
-      // This ensures that if the user is already on a page (like '/recipe/[id]'),
-      // they won't be kicked back to home, preserving their intended UX.
-      if (currentUser && (pathname === "/login" || pathname === "/")) {
+      // Redirect to home once authenticated on '/login'
+      if (currentUser && pathname === "/login") {
         router.push("/");
       }
     });
@@ -83,12 +127,112 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () => unsubscribe();
   }, [user]);
 
+  const clearAuthError = () => setAuthError(null);
+
   const signIn = async () => {
     setAuthError(null);
+    setIsSigningIn(true);
     try {
       await signInLocal();
     } catch {
       setAuthError("Local sign-in failed. Check that npm run dev is running.");
+    } finally {
+      setIsSigningIn(false);
+    }
+  };
+
+  const signInWithUsername = async (input: {
+    username: string;
+    password: string;
+    rememberMe?: boolean;
+  }) => {
+    setAuthError(null);
+    setIsSigningIn(true);
+    try {
+      await signInLocal({ mode: "login", ...input });
+      return true;
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Invalid username or password.");
+      return false;
+    } finally {
+      setIsSigningIn(false);
+    }
+  };
+
+  const requestSignupOtp = async (input: SignupOtpPayload) => {
+    setAuthError(null);
+    setIsSigningIn(true);
+    try {
+      return await requestSignupOtpLocal(input);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Could not send verification OTP.");
+      return null;
+    } finally {
+      setIsSigningIn(false);
+    }
+  };
+
+  const signUpWithOtp = async (input: {
+    username: string;
+    name: string;
+    email?: string;
+    mobile?: string;
+    password: string;
+    channel: "gmail" | "mobile";
+    otp: string;
+    rememberMe?: boolean;
+  }) => {
+    setAuthError(null);
+    setIsSigningIn(true);
+    try {
+      await signInLocal({ mode: "signup", ...input });
+      return true;
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Account verification failed. Please try again.");
+      return false;
+    } finally {
+      setIsSigningIn(false);
+    }
+  };
+
+  const requestPasswordReset = async (input: PasswordResetRequestPayload) => {
+    setAuthError(null);
+    setIsSigningIn(true);
+    try {
+      return await requestPasswordResetOtpLocal(input);
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Could not send password reset OTP.");
+      return null;
+    } finally {
+      setIsSigningIn(false);
+    }
+  };
+
+  const confirmPasswordReset = async (input: PasswordResetConfirmPayload) => {
+    setAuthError(null);
+    setIsSigningIn(true);
+    try {
+      await confirmPasswordResetLocal(input);
+      return true;
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Password reset failed.");
+      return false;
+    } finally {
+      setIsSigningIn(false);
+    }
+  };
+
+  const completeGoogleSignIn = async () => {
+    setAuthError(null);
+    setIsSigningIn(true);
+    try {
+      await activateGoogleSessionLocal();
+      return true;
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Could not complete Google sign-in.");
+      return false;
+    } finally {
+      setIsSigningIn(false);
     }
   };
   const logOut = async () => {
@@ -99,6 +243,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     } catch (error) {
       console.error("Error logging out:", error);
     }
+  };
+
+  const deleteAccount = async () => {
+    await deleteCurrentAccountLocal();
+    router.replace("/login");
   };
 
   const toggleProfileMenu = () => {
@@ -194,7 +343,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const effectiveUser = planDebug?.simulateLoggedOut ? null : user;
 
   return (
-    <AuthContext.Provider value={{ user: effectiveUser, realUser: user, signIn, logOut, loading, authError }}>
+    <AuthContext.Provider value={{ user: effectiveUser, realUser: user, signIn, signInWithUsername, requestSignupOtp, signUpWithOtp, requestPasswordReset, confirmPasswordReset, completeGoogleSignIn, logOut, deleteAccount, loading, isSigningIn, authError, clearAuthError }}>
       <div className="fixed top-4 right-8 z-30 flex items-center gap-2">
         {effectiveUser && (
           /* Spoon Menu Button - only shown for authenticated users */

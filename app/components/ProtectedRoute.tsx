@@ -6,6 +6,7 @@ import { useRouter, usePathname } from "next/navigation";
 
 // Add paths that require authentication
 const protectedPaths = [
+  '/',
   '/marketplace',
   '/settings',
   '/admin',
@@ -14,6 +15,11 @@ const protectedPaths = [
   '/recipes'
 ];
 
+const matchesProtectedPath = (pathname: string) =>
+  protectedPaths.some(path =>
+    path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(path + '/')
+  );
+
 export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAuth();
   const router = useRouter();
@@ -21,7 +27,7 @@ export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     // Check if current path is protected
-    const isProtectedPath = protectedPaths.some(path => pathname === path || pathname.startsWith(path + '/'));
+    const isProtectedPath = matchesProtectedPath(pathname);
 
     // If it's a protected path and user is not authenticated (and we're done loading)
     if (isProtectedPath && !loading && !user) {
@@ -47,7 +53,7 @@ export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
   // If it's a protected path and user is not authenticated, don't render anything
   // This prevents any flash of content before the redirect
-  const isProtectedPath = protectedPaths.some(path => pathname === path || pathname.startsWith(path + '/'));
+  const isProtectedPath = matchesProtectedPath(pathname);
   if (isProtectedPath && !user) {
     return null;
   }

@@ -13,6 +13,8 @@ coverage/
 .env
 .env*.local
 !.env.example
+*firebase-adminsdk*.json
+firebase-key.json
 
 # Debug & logs
 npm-debug.log*

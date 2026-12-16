@@ -68,7 +68,7 @@ const Timer: React.FC<{ initialSeconds: number }> = ({ initialSeconds }) => {
         if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
             try {
                 new Notification('Timer complete!', {
-                    body: "Time's up, dear!",
+                    body: "Your kitchen timer is complete.",
                     icon: '/favicon.svg',
                 });
             } catch {
@@ -231,7 +231,7 @@ const TimerMessage: React.FC<{ seconds: number; messageRef: React.RefObject<HTML
                 Here&apos;s your {seconds >= 60
                     ? `${Math.floor(seconds / 60)} minute`
                     : `${seconds} second`
-                } timer, dear! I&apos;ll let you know when it&apos;s done.
+                } timer. I&apos;ll notify you when it&apos;s done.
             </p>
             <Timer initialSeconds={seconds} />
         </div>

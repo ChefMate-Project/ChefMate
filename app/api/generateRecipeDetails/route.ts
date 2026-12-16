@@ -1,11 +1,8 @@
 import { NextResponse } from "next/server";
+import { getAppBaseUrl } from "../../lib/app-url";
 import { createRecipeGraph } from "../../lib/recipeGraph";
 
-function getBaseUrl() {
-  if (process.env.RENDER_EXTERNAL_URL) return process.env.RENDER_EXTERNAL_URL;
-  if (process.env.APP_BASE_URL) return process.env.APP_BASE_URL.replace(/\/+$/, "");
-  return `http://127.0.0.1:${process.env.PORT || 3001}`;
-}
+const getBaseUrl = getAppBaseUrl;
 
 function round2(n: unknown): number {
   return Math.round((Number(n) || 0) * 100) / 100;
