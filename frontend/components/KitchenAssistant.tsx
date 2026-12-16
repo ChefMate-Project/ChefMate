@@ -228,7 +228,22 @@ export const KitchenAssistant: React.FC<KitchenAssistantProps> = ({
 
   // Generate All Possible Recipes via API
   const handleGenerateRecipe = async () => {
-    if (ingredients.length === 0) {
+    const pendingParts = inputValue
+      .split(/[,;\n]+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+    const effectiveIngredients = [...ingredients];
+    for (const part of pendingParts) {
+      if (!effectiveIngredients.some((existing) => existing.toLowerCase() === part.toLowerCase())) {
+        effectiveIngredients.push(part);
+      }
+    }
+    if (pendingParts.length > 0) {
+      setIngredients(effectiveIngredients);
+      setInputValue("");
+    }
+
+    if (effectiveIngredients.length === 0) {
       setError("Please add at least one ingredient you have on hand.");
       return;
     }
@@ -241,7 +256,7 @@ export const KitchenAssistant: React.FC<KitchenAssistantProps> = ({
 
     try {
       const requestPayload: any = {
-        ingredients,
+        ingredients: effectiveIngredients,
         servings,
         dietaryPreferences: dietPreference ? [dietPreference] : [],
         cookingOil,
@@ -761,29 +776,58 @@ export const KitchenAssistant: React.FC<KitchenAssistantProps> = ({
         )}
 
         {/* Submit Button */}
-        <div className="pt-2">
+        <div className="pt-2 space-y-3">
           <button
             type="button"
             onClick={handleGenerateRecipe}
-            disabled={loading || ingredients.length === 0}
-            className={`w-full py-4 rounded-2xl font-bold text-white text-base sm:text-lg flex items-center justify-center gap-3 shadow-md transition-all ${
-              loading || ingredients.length === 0
-                ? "bg-amber-300 cursor-not-allowed"
-                : "bg-amber-700 hover:bg-amber-800 active:scale-[0.99] shadow-amber-900/20"
+            disabled={loading || (ingredients.length === 0 && inputValue.trim().length === 0)}
+            className={`w-full py-4 px-5 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-3 shadow-md transition-all ${
+              loading
+                ? "bg-amber-800 text-white cursor-wait shadow-amber-900/25"
+                : ingredients.length === 0 && inputValue.trim().length === 0
+                ? "bg-amber-100 text-amber-800/75 border border-amber-300 cursor-not-allowed shadow-none"
+                : "bg-amber-700 hover:bg-amber-800 text-white active:scale-[0.99] shadow-amber-900/20"
             }`}
           >
             {loading ? (
               <>
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                <span>ChefMate is discovering all possible meals with your ingredients...</span>
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin shrink-0" />
+                <span>ChefMate is generating meals... Please wait</span>
               </>
             ) : (
               <>
                 <FontAwesomeIcon icon={faUtensils} />
-                <span>Generate All Possible Meals for {servings} {servings === 1 ? "Person" : "People"}</span>
+                <span>
+                  {ingredients.length === 0 && inputValue.trim().length === 0
+                    ? "Select or Add Ingredients to Generate Meals"
+                    : `Generate All Possible Meals for ${servings} ${servings === 1 ? "Person" : "People"}`}
+                </span>
               </>
             )}
           </button>
+
+          {loading && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2.5 shadow-sm"
+            >
+              <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-amber-950">
+                <span className="flex items-center gap-2">
+                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-600 animate-ping" />
+                  Preparing your custom recipes...
+                </span>
+                <span className="text-amber-700 text-xs">Takes a few seconds</span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-amber-200/80 overflow-hidden relative">
+                <div className="h-full w-1/2 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 animate-shimmer" />
+              </div>
+              <p className="text-xs text-amber-800/80">
+                Matching ingredients with {cookingOil} • Scaling for {servings}{" "}
+                {servings === 1 ? "person" : "people"} • Estimating nutrition
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
