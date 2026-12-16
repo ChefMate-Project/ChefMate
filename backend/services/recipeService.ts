@@ -61,7 +61,7 @@ Distinct Meal Styles to provide:
 
 CRITICAL RULES:
 - Strictly use ONLY the user's ingredients + staples. Do not invent unlisted major items.
-- Scale ingredient quantities and total prepared weight for EXACTLY the requested servings count.
+- Scale ingredient quantities realistically for EXACTLY the requested servings count using authentic Indian culinary proportions (e.g., for 4 servings: ~250-350g primary protein/veg like paneer or potatoes, ~150-200g onions/tomatoes, and ONLY ~10-20g aromatics like ginger/garlic/chilies or 5-15g whole spices—NEVER equal weights across main items and aromatics).
 - Keep cooking instructions concise, clear, and numbered (3-5 steps per meal).
 - Compute accurate total & per-serving calories, protein, carbs, and fat.
 
@@ -209,6 +209,62 @@ function buildFallbackVariations(
   ];
 }
 
+function estimateSmartIngredient(name: string, numServings: number) {
+  const lower = name.toLowerCase();
+  let perServingGrams = 80;
+  let notes = "prepped evenly";
+
+  if (/(ginger|garlic|adrak|lahsun|lehsun|chili|chilli|mirch|jalapeno)/i.test(lower)) {
+    perServingGrams = 5;
+    notes = "finely minced or grated";
+  } else if (/(turmeric|haldi|cumin|jeera|garam masala|masala|spice|pepper|salt|methi|coriander powder|dhaniya|hing|mustard seed|rai|curry leaf|cardamom|cinnamon|clove)/i.test(lower)) {
+    perServingGrams = 3;
+    notes = "for tempering & seasoning";
+  } else if (/(coriander|cilantro|mint|pudina|lemon|lime)/i.test(lower)) {
+    perServingGrams = 6;
+    notes = "fresh garnish";
+  } else if (/(ghee|oil|butter|cream|malai)/i.test(lower)) {
+    perServingGrams = 7;
+    notes = "for sauteing";
+  } else if (/(onion|pyaz|tomato|tamatar|capsicum|bell pepper|carrot|gajar|peas|matar)/i.test(lower)) {
+    perServingGrams = 45;
+    notes = "finely chopped";
+  } else if (/(paneer|tofu|chicken|fish|egg|potato|aloo|cauliflower|gobhi|broccoli|spinach|palak|dal|lentil|rice|chana|rajma|beans)/i.test(lower)) {
+    perServingGrams = 80;
+    notes = "cut / measured for cooking";
+  }
+
+  const quantity = Math.max(2, Math.round(perServingGrams * numServings));
+  return {
+    name,
+    quantity,
+    unit: "g",
+    notes,
+    display: `${quantity}g ${name} (${notes})`,
+    estimatedGrams: quantity,
+  };
+}
+
+function clampSuspiciousAromaticWeight(ing: any, numServings: number) {
+  const name = String(ing?.name || "Ingredient");
+  const lower = name.toLowerCase();
+  const qty = Number(ing?.quantity) || 1;
+  const unit = String(ing?.unit || "").toLowerCase();
+  const isGramUnit = unit === "g" || unit === "gm" || unit === "grams" || unit === "gram" || unit === "";
+
+  if (isGramUnit && /(ginger|garlic|adrak|lahsun|lehsun|chili|chilli|mirch)/i.test(lower) && qty > numServings * 15) {
+    const fixedQty = Math.max(5, Math.round(numServings * 5));
+    return {
+      ...ing,
+      quantity: fixedQty,
+      unit: ing?.unit || "g",
+      display: `${fixedQty}g ${name}${ing?.notes ? `, ${ing.notes}` : ""}`,
+      estimatedGrams: fixedQty,
+    };
+  }
+  return ing;
+}
+
 function normalizeMeal(
   raw: any,
   idx: number,
@@ -227,17 +283,10 @@ function normalizeMeal(
 
   const title =
     raw.title || `ChefMate ${cleanIngredients[0] || "Special"} Creation #${idx + 1}`;
-  const totalWeightGrams =
-    Number(raw.totalWeightGrams) || Math.round(numServings * 250);
 
   const rawIngredients = Array.isArray(raw.ingredients) && raw.ingredients.length
-    ? raw.ingredients
-    : cleanIngredients.map((name) => ({
-        name,
-        quantity: numServings * 100,
-        unit: "g",
-        display: `${numServings * 100}g ${name}`,
-      }));
+    ? raw.ingredients.map((item: any) => clampSuspiciousAromaticWeight(item, numServings))
+    : cleanIngredients.map((name) => estimateSmartIngredient(name, numServings));
 
   const ingredients = rawIngredients.map((ing: any) => ({
     name: ing.name || "Ingredient",
@@ -249,6 +298,15 @@ function normalizeMeal(
       `${ing.quantity || ""} ${ing.unit || ""} ${ing.name || ""}`.trim(),
     estimatedGrams: Number(ing.estimatedGrams) || undefined,
   }));
+
+  const summedIngredientGrams = ingredients.reduce(
+    (sum: number, item: any) => sum + (Number(item.estimatedGrams) || (String(item.unit).toLowerCase().startsWith("g") ? Number(item.quantity) || 0 : 0)),
+    0
+  );
+  const totalWeightGrams =
+    summedIngredientGrams > 0
+      ? Math.round(summedIngredientGrams)
+      : Number(raw.totalWeightGrams) || Math.round(numServings * 220);
 
   const instructions =
     Array.isArray(raw.instructions) && raw.instructions.length
@@ -421,7 +479,7 @@ Remember:
 
   let rawMealsList: any[] = [];
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 25000);
+  const timeoutId = setTimeout(() => controller.abort(), 45000);
 
   try {
     const response = await chatModel.invoke(
