@@ -720,17 +720,17 @@ export default function LoginPage() {
                   ? "Create ChefMate Account"
                   : "Verify Gmail OTP"}
               </h2>
-              <p className="text-sm text-gray-500 mt-1.5">
-                {view === "login"
-                  ? "Or use your username & password"
-                  : view === "forgot"
-                  ? forgotStep === "identify"
-                    ? "Enter your account details — we will send a reset OTP to your registered Gmail."
-                    : `OTP automatically sent to ${maskedTarget}`
-                  : signupStep === "details"
-                  ? "Sign up with your Gmail & Mobile No. (OTP will be sent to your Gmail)"
-                  : `OTP automatically sent to ${maskedTarget}`}
-              </p>
+              {!(view === "signup" && signupStep === "details") && (
+                <p className="text-sm text-gray-500 mt-1.5">
+                  {view === "login"
+                    ? "Or use your username & password"
+                    : view === "forgot"
+                    ? forgotStep === "identify"
+                      ? "Enter your account details — we will send a reset OTP to your registered Gmail."
+                      : `OTP automatically sent to ${maskedTarget}`
+                    : `OTP automatically sent to ${maskedTarget}`}
+                </p>
+              )}
             </div>
 
             {/* Success Banner */}
