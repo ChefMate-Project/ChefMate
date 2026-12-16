@@ -5,7 +5,7 @@ const TUNNEL_HOST_REGEX =
  * Returns true if hostname is loopback, private LAN IPv4, or an active temporary dev tunnel host.
  */
 export function isAllowedLocalOrTunnelHost(hostname: string): boolean {
-  if (["localhost", "127.0.0.1", "[::1]"].includes(hostname)) return true;
+  if (["localhost", "127.0.0.1", "0.0.0.0", "[::1]"].includes(hostname)) return true;
   if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
   if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
   const m172 = hostname.match(/^172\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/);

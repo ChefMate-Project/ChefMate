@@ -34,8 +34,9 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     assertLocalRequest(request);
-  } catch {
-    return NextResponse.json({ error: "Local sign-in unavailable. Start with npm run dev:local." }, { status: 403 });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : "Sign-in request rejected.";
+    return NextResponse.json({ error: reason }, { status: 403 });
   }
 
   let body: {
@@ -104,7 +105,7 @@ export async function POST(request: Request) {
     const response = NextResponse.json({ user, token });
     response.cookies.set(COOKIE_NAME, token, {
       httpOnly: true,
-      sameSite: "strict",
+      sameSite: "lax",
       path: "/",
     });
     return response;

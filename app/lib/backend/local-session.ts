@@ -4,7 +4,6 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { isReservedPath } from "../../config/reservedPaths";
 import { isAllowedLocalOrTunnelHost } from "../host-check";
-import { isFirebaseSelected } from "./firestore-server";
 import { deliverOtp } from "./otp-delivery";
 import { executeOperation, localDirectory } from "./spacetime-server";
 
@@ -51,26 +50,69 @@ interface StoredOtpRecord {
   createdAt: number;
 }
 
+function parseHostnameList(value: string | null | undefined): string[] {
+  if (!value) return [];
+  return value
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((item) => {
+      try {
+        return new URL(item.includes("://") ? item : `http://${item}`).hostname.toLowerCase();
+      } catch {
+        return "";
+      }
+    })
+    .filter(Boolean);
+}
+
 export function assertLocalRequest(request: Request) {
   const url = new URL(request.url);
-  // Behind Vercel/proxies or LAN, validate the public Host/Origin while preserving same-origin CSRF checks.
-  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
-  const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
-  const host = forwardedHost || request.headers.get("host") || url.host;
-  const proto = forwardedProto || url.protocol.replace(/:$/, "");
-  const publicUrl = new URL(`${proto}://${host}`);
+  const candidateHosts = new Set<string>([
+    ...parseHostnameList(request.headers.get("x-forwarded-host")),
+    ...parseHostnameList(request.headers.get("host")),
+    url.hostname.toLowerCase(),
+    ...parseHostnameList(process.env.APP_BASE_URL),
+    ...parseHostnameList(process.env.RENDER_EXTERNAL_URL),
+    ...parseHostnameList(process.env.VERCEL_URL),
+  ]);
+
   const isHostedDeployment = Boolean(
-    process.env.VERCEL ||
-      process.env.RENDER ||
+    process.env.NODE_ENV === "production" ||
+      process.env.RENDER === "true" ||
+      process.env.VERCEL ||
+      process.env.RAILWAY_ENVIRONMENT ||
+      process.env.NETLIFY ||
       process.env.APP_BASE_URL ||
-      (process.env.NODE_ENV === "production" && isFirebaseSelected())
+      process.env.RENDER_EXTERNAL_URL
   );
-  if (!isHostedDeployment && (!isAllowedLocalOrTunnelHost(url.hostname) || !isAllowedLocalOrTunnelHost(publicUrl.hostname))) {
-    throw new Error("Local backend only accepts local network requests");
+
+  if (!isHostedDeployment) {
+    const publicHost =
+      parseHostnameList(request.headers.get("x-forwarded-host"))[0] ||
+      parseHostnameList(request.headers.get("host"))[0] ||
+      url.hostname.toLowerCase();
+    if (!isAllowedLocalOrTunnelHost(publicHost)) {
+      throw new Error("Sign-in only accepts local network or configured hosts.");
+    }
   }
+
   const origin = request.headers.get("origin");
-  if (origin && origin !== publicUrl.origin) throw new Error("Cross-origin local request rejected");
-  if (request.headers.get("sec-fetch-site") === "cross-site") throw new Error("Cross-site local request rejected");
+  if (origin) {
+    let originHost = "";
+    try {
+      originHost = new URL(origin).hostname.toLowerCase();
+    } catch {
+      throw new Error("Invalid request origin.");
+    }
+    if (!candidateHosts.has(originHost)) {
+      throw new Error("Cross-origin request rejected.");
+    }
+  }
+
+  if (request.headers.get("sec-fetch-site") === "cross-site") {
+    throw new Error("Cross-site request rejected.");
+  }
 }
 
 async function signature(payload: string) {
