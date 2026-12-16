@@ -3,7 +3,7 @@ import type { DiseaseProfile } from "./patientDiets";
 export const EXTRA_PATIENT_DISEASES: DiseaseProfile[] = [
   {
     id: "jaundice-recovery",
-    name: "Jaundice / Hepatitis Recovery (Piliya)",
+    name: "Jaundice / Hepatitis Recovery (पीलिया / हेपेटाइटिस)",
     aliases: ["jaundice", "piliya", "bilirubin", "hepatitis", "liver yellow"],
     category: "Digestive & Liver",
     summary: "Oil-free, soft carbohydrate & hydrating plant diet that rests the liver while bilirubin normalizes.",
@@ -100,7 +100,7 @@ export const EXTRA_PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "ibs-constipation",
-    name: "IBS & Chronic Constipation (Kabz)",
+    name: "IBS & Chronic Constipation (कब्ज और पेट की समस्या)",
     aliases: ["constipation", "kabz", "ibs", "bloating", "gut", "digestion"],
     category: "Digestive & Liver",
     summary: "Probiotic + balanced soluble/insoluble fiber meals with warm hydration for smooth bowel motility.",
@@ -197,7 +197,7 @@ export const EXTRA_PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "osteoporosis-bone",
-    name: "Osteoporosis & Bone Strength",
+    name: "Osteoporosis & Bone Strength (हड्डियों की कमजोरी)",
     aliases: ["osteoporosis", "bone", "calcium", "joint", "vitamin d", "arthritis", "haddi"],
     category: "Blood, Bone & Recovery",
     summary: "High-calcium, Vitamin D, Vitamin K2 & magnesium Indian diet featuring ragi, sesame, curd, and greens.",
@@ -294,7 +294,7 @@ export const EXTRA_PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "weight-loss-obesity",
-    name: "Obesity & Healthy Weight Management",
+    name: "Obesity & Healthy Weight Management (मोटापा और वजन घटाना)",
     aliases: ["weight loss", "obesity", "motapa", "fat loss", "calorie deficit", "slimming"],
     category: "Metabolic & Endocrine",
     summary: "High-satiety, protein-rich, volume-dense Indian meals (~1350 kcal/day) without starving or skipping dal-roti.",
@@ -391,7 +391,7 @@ export const EXTRA_PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "post-surgery-weakness",
-    name: "Post-Surgery & Weakness Recovery (High Protein)",
+    name: "Post-Surgery & Weakness Recovery (ऑपरेशन के बाद की कमजोरी)",
     aliases: ["surgery", "post op", "weakness", "healing", "wound", "protein", "kamzori"],
     category: "Blood, Bone & Recovery",
     summary: "High-protein, Vitamin C & zinc-enriched nourishing meals designed to accelerate tissue repair and rebuild strength.",

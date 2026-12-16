@@ -54,7 +54,7 @@ export const DISEASE_CATEGORIES = [
 export const PATIENT_DISEASES: DiseaseProfile[] = [
   {
     id: "diabetes-type-2",
-    name: "Type 2 Diabetes (Blood Sugar)",
+    name: "Type 2 Diabetes (मधुमेह / शुगर)",
     aliases: ["sugar", "madhumeh", "diabetic", "glucose", "insulin", "prediabetes"],
     category: "Metabolic & Endocrine",
     summary: "Low-glycemic, high-fiber Indian meals that prevent sharp post-meal blood sugar spikes.",
@@ -155,7 +155,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "hypertension",
-    name: "Hypertension (High Blood Pressure)",
+    name: "Hypertension (हाई ब्लड प्रेशर / उच्च रक्तचाप)",
     aliases: ["high bp", "blood pressure", "bp", "dash diet", "cardiac pressure"],
     category: "Heart & Blood Pressure",
     summary: "DASH-inspired potassium-rich, low-sodium Indian diet to naturally relax blood vessels.",
@@ -255,7 +255,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "thyroid-hypo",
-    name: "Hypothyroidism (Thyroid Care)",
+    name: "Hypothyroidism (थायरॉइड)",
     aliases: ["thyroid", "hypothyroid", "tsh", "metabolism", "weight gain thyroid"],
     category: "Metabolic & Endocrine",
     summary: "Selenium, zinc, iodine-balanced, and high-protein meals timed cleanly around thyroid medication.",
@@ -355,7 +355,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "acidity-gerd",
-    name: "Acidity, GERD & Gastritis",
+    name: "Acidity, GERD & Gastritis (एसिडिटी, गैस और पेट की जलन)",
     aliases: ["acidity", "gas", "heartburn", "gerd", "gastritis", "acid reflux", "ulcer", "pet me jalan"],
     category: "Digestive & Liver",
     summary: "Alkaline, soothing, low-fat, non-spicy small meals that calm stomach lining and reduce acid reflux.",
@@ -455,7 +455,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "anemia",
-    name: "Anemia (Low Hemoglobin / Iron Deficiency)",
+    name: "Anemia (एनीमिया / खून की कमी)",
     aliases: ["anemia", "hemoglobin", "hb low", "iron deficiency", "khoon ki kami", "weakness"],
     category: "Blood, Bone & Recovery",
     summary: "Iron-dense meals paired with Vitamin C (amla/lemon) to maximize iron absorption; tea/coffee kept away from meals.",
@@ -554,7 +554,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "fatty-liver",
-    name: "Fatty Liver (NAFLD / Liver Care)",
+    name: "Fatty Liver (फैटी लिवर / जिगर की चर्बी)",
     aliases: ["fatty liver", "liver", "nafld", "sgpt", "sgot", "jigar"],
     category: "Digestive & Liver",
     summary: "Sugar-free, ultra-low saturated fat, antioxidant-rich Indian diet to reverse liver fat buildup.",
@@ -653,7 +653,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "kidney-care",
-    name: "Chronic Kidney Care (Low Potassium & Sodium)",
+    name: "Chronic Kidney Care (किडनी रोग / गुर्दे की देखभाल)",
     aliases: ["kidney", "ckd", "creatinine", "renal", "dialysis", "gurdha"],
     category: "Kidney & Uric Acid",
     summary: "Renal-friendly low-sodium, leached low-potassium, phosphorus-controlled meals (adjust protein with your nephrologist).",
@@ -753,7 +753,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "kidney-stones",
-    name: "Kidney Stones (Oxalate & Calcium Balanced)",
+    name: "Kidney Stones (गुर्दे की पथरी)",
     aliases: ["kidney stone", "pathri", "renal stone", "calcium oxalate"],
     category: "Kidney & Uric Acid",
     summary: "High-hydration, citrate-rich, low-oxalate, low-salt diet to prevent crystal formation and flush stones.",
@@ -853,7 +853,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "uric-acid-gout",
-    name: "High Uric Acid & Gout",
+    name: "High Uric Acid & Gout (यूरिक एसिड और गठिया)",
     aliases: ["uric acid", "gout", "gathiya", "joint pain", "purine"],
     category: "Kidney & Uric Acid",
     summary: "Low-purine, cherry/Vitamin C enriched, alkaline hydration diet to lower uric acid crystals in joints.",
@@ -953,7 +953,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "pcos-pcod",
-    name: "PCOS / PCOD Hormonal Balance",
+    name: "PCOS / PCOD Hormonal Balance (पीसीओएस / हार्मोन असंतुलन)",
     aliases: ["pcos", "pcod", "periods", "hormone", "insulin resistance pcos"],
     category: "Metabolic & Endocrine",
     summary: "Anti-inflammatory, high-protein, spearmint & seed-cycling inspired Indian meals to calm insulin and androgen levels.",
@@ -1050,7 +1050,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "fever-typhoid-dengue",
-    name: "Typhoid, Dengue & Viral Fever Recovery",
+    name: "Typhoid, Dengue & Viral Fever Recovery (टाइफाइड, डेंगू और बुखार)",
     aliases: ["fever", "typhoid", "dengue", "viral", "platelet", "recovery", "weakness"],
     category: "Blood, Bone & Recovery",
     summary: "Soft, hygienic, ultra-digestible high-hydration & gentle protein recovery meals to restore strength and gut mucosa.",
@@ -1149,7 +1149,7 @@ export const PATIENT_DISEASES: DiseaseProfile[] = [
   },
   {
     id: "cholesterol-heart",
-    name: "High Cholesterol & Heart Protection",
+    name: "High Cholesterol & Heart Protection (हाई कोलेस्ट्रॉल और हृदय रोग)",
     aliases: ["cholesterol", "ldl", "triglycerides", "heart", "cardiac", "dil"],
     category: "Heart & Blood Pressure",
     summary: "Soluble-fiber, plant-sterol, and omega-3 rich Indian diet to lower LDL cholesterol and triglycerides.",
