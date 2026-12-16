@@ -1,7 +1,7 @@
 // app/components/ChatSidebar.tsx
 import React, { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHamburger, faPersonRifle, faPencilRuler, faClose, faThumbtack, faTrashAlt, faStarOfLife, faNewspaper, faCalendarDays, faUtensils, faChartPie } from "@fortawesome/free-solid-svg-icons";
+import { faHamburger, faPersonRifle, faPencilRuler, faClose, faThumbtack, faTrashAlt, faStarOfLife, faNewspaper, faCalendarDays, faUtensils, faChartPie, faHeartPulse } from "@fortawesome/free-solid-svg-icons";
 import { useAuth } from "../context/AuthContext";
 import { RecipeList } from "./RecipeList";
 import { ChatList } from "./ChatList";
@@ -219,6 +219,13 @@ export const ChatSidebar = ({
                             >
                                 <FontAwesomeIcon icon={faChartPie} className="text-amber-700" />
                                 <span>Daily Tracker</span>
+                            </Link>
+                            <Link
+                                href="/patient-care"
+                                className="flex items-center justify-start gap-2.5 text-sm text-emerald-950 font-bold hover:text-emerald-900 transition-colors p-2.5 rounded-xl hover:bg-emerald-100/70 bg-emerald-100/50 border border-emerald-200/80 shadow-xs"
+                            >
+                                <FontAwesomeIcon icon={faHeartPulse} className="text-emerald-700" />
+                                <span>Patient Diet Care</span>
                             </Link>
                             <Link
                                 href={user ? (username ? `/${username}` : "/recipes") : "/explore"}

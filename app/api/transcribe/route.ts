@@ -1,6 +1,7 @@
+import { GoogleGenAI } from '@google/genai';
+import { getAIConfig } from '../../lib/ai-config';
 import { lazyOpenAI } from '../../lib/openai-client';
 import { NextResponse } from 'next/server';
-import OpenAI from 'openai';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -21,42 +22,63 @@ export async function POST(request: Request) {
       );
     }
 
-    // Create a temporary file
-    const tempDir = os.tmpdir();
-    const tempFilePath = path.join(tempDir, `audio-${Date.now()}.webm`);
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
 
-    try {
-      // Convert the file to a Buffer and write to temp file
-      const arrayBuffer = await file.arrayBuffer();
-      const buffer = Buffer.from(arrayBuffer);
-      fs.writeFileSync(tempFilePath, buffer);
+    if (process.env.OPENAI_API_KEY) {
+      const tempDir = os.tmpdir();
+      const tempFilePath = path.join(tempDir, `audio-${Date.now()}.webm`);
+      try {
+        fs.writeFileSync(tempFilePath, buffer);
+        const transcription = await openai.audio.transcriptions.create({
+          file: fs.createReadStream(tempFilePath),
+          model: 'whisper-1',
+          language: 'en',
+          response_format: 'json',
+        });
+        fs.unlinkSync(tempFilePath);
+        if (!transcription.text) {
+          throw new Error('No transcription text received');
+        }
+        return NextResponse.json({ text: transcription.text });
+      } catch (error) {
+        if (fs.existsSync(tempFilePath)) {
+          fs.unlinkSync(tempFilePath);
+        }
+        throw error;
+      }
+    }
 
-      console.log('Audio file saved to:', tempFilePath);
-      console.log('File size:', fs.statSync(tempFilePath).size);
-
-      // Call OpenAI's Whisper API with the temp file
-      const transcription = await openai.audio.transcriptions.create({
-        file: fs.createReadStream(tempFilePath),
-        model: 'whisper-1',
-        language: 'en',
-        response_format: 'json',
+    const config = getAIConfig();
+    if (config.provider === 'google' && config.apiKey) {
+      const genai = new GoogleGenAI({ apiKey: config.apiKey });
+      const result = await genai.models.generateContent({
+        model: config.models.chat || 'gemini-2.5-flash',
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              {
+                inlineData: {
+                  mimeType: file.type || 'audio/webm',
+                  data: buffer.toString('base64'),
+                },
+              },
+              {
+                text: 'Transcribe the spoken audio accurately in plain text without adding extra commentary.',
+              },
+            ],
+          },
+        ],
       });
-
-      // Clean up the temp file
-      fs.unlinkSync(tempFilePath);
-
-      if (!transcription.text) {
+      const text = (result.text || '').trim();
+      if (!text) {
         throw new Error('No transcription text received');
       }
-
-      return NextResponse.json({ text: transcription.text });
-    } catch (error) {
-      // Clean up temp file in case of error
-      if (fs.existsSync(tempFilePath)) {
-        fs.unlinkSync(tempFilePath);
-      }
-      throw error;
+      return NextResponse.json({ text });
     }
+
+    throw new Error('Speech transcription requires an OpenAI or Google Gemini API key.');
   } catch (error: any) {
     console.error('Error in transcribe API:', error);
     return NextResponse.json(

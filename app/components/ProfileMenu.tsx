@@ -1,7 +1,7 @@
 // app/components/ProfileMenu.tsx
 import React, { useRef, useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBookOpenReader, faGear, faHome, faSignOut, faStarOfLife, faSpoon, faCompass, faStore, faShieldHalved, faNewspaper, faCalendarDays, faUtensils, faChartPie } from "@fortawesome/free-solid-svg-icons";
+import { faBookOpenReader, faGear, faHome, faSignOut, faStarOfLife, faSpoon, faCompass, faStore, faShieldHalved, faNewspaper, faCalendarDays, faUtensils, faChartPie, faHeartPulse } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../context/AuthContext';
@@ -108,6 +108,12 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({ isOpen, onClose, onLog
                             <span className="font-semibold text-amber-950">Daily Tracker</span>
                         </Link>
                     </li>
+                    <li className="flex items-center px-4 py-2 rounded-md hover:bg-emerald-50 cursor-pointer">
+                        <Link href="/patient-care" className="flex items-center w-full">
+                            <FontAwesomeIcon icon={faHeartPulse} className="text-emerald-700 mr-3" />
+                            <span className="font-semibold text-emerald-950">Patient Diet Care</span>
+                        </Link>
+                    </li>
                     <li className="flex items-center px-4 py-2 rounded-md hover:bg-amber-50 cursor-pointer">
                         <Link href="/explore" className="flex items-center w-full">
                             <FontAwesomeIcon icon={faCompass} className="text-amber-700 mr-3" />
@@ -181,6 +187,12 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({ isOpen, onClose, onLog
                     <Link href="/tracker" className="flex items-center w-full">
                         <FontAwesomeIcon icon={faChartPie} className="text-amber-700 mr-3" />
                         <span className="font-semibold text-amber-950">Daily Nutrition Tracker</span>
+                    </Link>
+                </li>
+                <li className="flex items-center px-4 py-2 rounded-md hover:bg-emerald-50 cursor-pointer">
+                    <Link href="/patient-care" className="flex items-center w-full">
+                        <FontAwesomeIcon icon={faHeartPulse} className="text-emerald-700 mr-3" />
+                        <span className="font-semibold text-emerald-950">Patient Diet Care</span>
                     </Link>
                 </li>
                 <li className="flex items-center px-4 py-2 rounded-md hover:bg-amber-50 cursor-pointer">

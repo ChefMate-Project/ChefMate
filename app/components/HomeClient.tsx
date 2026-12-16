@@ -10,8 +10,9 @@ const ChatWindow = dynamic(() => import("./ChatWindow").then((m) => m.ChatWindow
 const ChatSidebar = dynamic(() => import("./ChatSidebar").then((m) => m.ChatSidebar), { ssr: false });
 const KitchenAssistant = dynamic(() => import("./KitchenAssistant").then((m) => m.KitchenAssistant), { ssr: false });
 const DailyTracker = dynamic(() => import("./DailyTracker").then((m) => m.DailyTracker), { ssr: false });
+const PatientCareSection = dynamic(() => import("./PatientCareSection").then((m) => m.PatientCareSection), { ssr: false });
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faComments, faKitchenSet, faChartPie } from "@fortawesome/free-solid-svg-icons";
+import { faComments, faKitchenSet, faChartPie, faHeartPulse } from "@fortawesome/free-solid-svg-icons";
 
 async function fetchWithAuth(url: string, options: RequestInit = {}) {
   const user = auth?.currentUser;
@@ -30,7 +31,7 @@ export const HomeClient = () => {
   const [currentChatId, setCurrentChatId] = useState<string | null>(null);
   const [plan, setPlan] = useState<"free" | "pro">("pro");
   const [chatListRefreshKey, setChatListRefreshKey] = useState(0);
-  const [activeView, setActiveView] = useState<"chat" | "assistant" | "tracker">("chat");
+  const [activeView, setActiveView] = useState<"chat" | "assistant" | "tracker" | "patient">("chat");
   const { user } = useAuth();
 
   const fetchPlan = useCallback(async () => {
@@ -114,11 +115,11 @@ export const HomeClient = () => {
             </span>
           </div>
 
-          <div className="inline-flex rounded-xl bg-amber-100/80 p-1 border border-amber-200/80 shadow-xs">
+          <div className="inline-flex rounded-xl bg-amber-100/80 p-1 border border-amber-200/80 shadow-xs overflow-x-auto max-w-full whitespace-nowrap">
             <button
               type="button"
               onClick={() => setActiveView("chat")}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shrink-0 ${
                 activeView === "chat"
                   ? "bg-white text-amber-950 shadow-xs"
                   : "text-amber-800/80 hover:text-amber-950"
@@ -130,7 +131,7 @@ export const HomeClient = () => {
             <button
               type="button"
               onClick={() => setActiveView("assistant")}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shrink-0 ${
                 activeView === "assistant"
                   ? "bg-white text-amber-950 shadow-xs"
                   : "text-amber-800/80 hover:text-amber-950"
@@ -142,7 +143,7 @@ export const HomeClient = () => {
             <button
               type="button"
               onClick={() => setActiveView("tracker")}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shrink-0 ${
                 activeView === "tracker"
                   ? "bg-white text-amber-950 shadow-xs"
                   : "text-amber-800/80 hover:text-amber-950"
@@ -150,6 +151,21 @@ export const HomeClient = () => {
             >
               <FontAwesomeIcon icon={faChartPie} className="text-amber-600" />
               <span>Daily Tracker</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveView("patient")}
+              className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+                activeView === "patient"
+                  ? "bg-emerald-700 text-white shadow-xs"
+                  : "text-emerald-800 hover:text-emerald-950"
+              }`}
+            >
+              <FontAwesomeIcon
+                icon={faHeartPulse}
+                className={activeView === "patient" ? "text-emerald-200" : "text-emerald-600"}
+              />
+              <span>Patient Diet</span>
             </button>
           </div>
           <div className="w-8 hidden sm:block" />
@@ -181,6 +197,14 @@ export const HomeClient = () => {
             <div className="px-4 sm:px-8 py-6">
               <DailyTracker
                 onNavigateToAssistant={() => setActiveView("assistant")}
+              />
+            </div>
+          )}
+
+          {activeView === "patient" && (
+            <div className="px-4 sm:px-8 py-6">
+              <PatientCareSection
+                onNavigateToTracker={() => setActiveView("tracker")}
               />
             </div>
           )}
