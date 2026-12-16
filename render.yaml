@@ -4,21 +4,33 @@ services:
     runtime: node
     buildCommand: npm ci && npm run build
     startCommand: npm start
-    healthCheckPath: /
+    healthCheckPath: /login
     envVars:
       - key: NODE_VERSION
         value: 22
+      - key: DATABASE_PROVIDER
+        value: firebase
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
       - key: AI_PROVIDER
-        value: openai
+        value: google
       - key: AI_MODEL
-        value: gpt-4o
-      - key: OPENAI_API_KEY
+        value: gemini-3.5-flash-lite
+      - key: AI_EMBEDDING_PROVIDER
+        value: disabled
+      - key: GEMINI_API_KEY
         sync: false
-      - key: POSTGRES_URL
+      - key: SESSION_SECRET
         sync: false
-      - key: SPACETIMEDB_URL
+      - key: GMAIL_SMTP_USER
         sync: false
-      - key: SPACETIMEDB_DATABASE
-        value: chefmate
-      - key: SPACETIMEDB_TOKEN
+      - key: GMAIL_SMTP_APP_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
         sync: false
