@@ -14,9 +14,10 @@ function publicOrigin(request: Request) {
 export async function GET(request: Request) {
   const origin = publicOrigin(request);
   try {
-    assertLocalRequest(request);
-  } catch {
-    return NextResponse.redirect(`${origin}/login?google_error=${encodeURIComponent("Google Sign-In request origin rejected.")}`);
+    assertLocalRequest(request, { allowCrossSiteGet: true });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : "Google Sign-In request origin rejected.";
+    return NextResponse.redirect(`${origin}/login?google_error=${encodeURIComponent(reason)}`);
   }
 
   const clientId = (process.env.GOOGLE_CLIENT_ID || "").trim();

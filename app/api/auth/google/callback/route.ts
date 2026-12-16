@@ -21,9 +21,10 @@ export async function GET(request: Request) {
     NextResponse.redirect(`${origin}/login?google_error=${encodeURIComponent(msg)}`);
 
   try {
-    assertLocalRequest(request);
-  } catch {
-    return fail("Google Sign-In request origin rejected.");
+    assertLocalRequest(request, { allowCrossSiteGet: true });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : "Google Sign-In request origin rejected.";
+    return fail(reason);
   }
 
   const reqUrl = new URL(request.url);
@@ -65,7 +66,12 @@ export async function GET(request: Request) {
     });
 
     if (!tokenRes.ok) {
-      return fail("Failed to verify Google login code.");
+      const errJson = (await tokenRes.json().catch(() => ({}))) as {
+        error?: string;
+        error_description?: string;
+      };
+      const detail = errJson.error_description || errJson.error || "Failed to verify Google login code.";
+      return fail(detail);
     }
     const tokenData = (await tokenRes.json()) as { access_token?: string };
     if (!tokenData.access_token) {

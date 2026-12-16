@@ -204,6 +204,11 @@ export default function LoginPage() {
       const googleStatus = params.get("google");
       const googleErr = params.get("google_error");
       if (googleStatus === "success") {
+        try {
+          window.sessionStorage.setItem("chefmate_tab_session", "1");
+        } catch {
+          // ignore
+        }
         window.history.replaceState({}, "", "/login");
         void completeGoogleSignIn();
       } else if (googleErr) {
