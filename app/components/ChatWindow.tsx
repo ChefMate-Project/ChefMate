@@ -391,9 +391,13 @@ export const ChatWindow = forwardRef(
         }
       } catch (error) {
         console.error("Error sending message:", error);
+        const msg = error instanceof Error ? error.message : "Unable to get response.";
+        const friendlyMsg = /failed to fetch|networkerror|load failed/i.test(msg)
+          ? "Could not reach the ChefMate server. Please make sure the server is running (npm run dev) or check your internet connection, then refresh and try again."
+          : `Error: ${msg}`;
         setMessages((prev) => [
           ...prev,
-          { role: "assistant", content: `Error: ${error instanceof Error ? error.message : "Unable to get response."}` },
+          { role: "assistant", content: friendlyMsg },
         ]);
       } finally {
         setLoading(false);

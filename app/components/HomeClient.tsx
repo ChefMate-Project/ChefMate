@@ -109,7 +109,7 @@ export const HomeClient = () => {
       <div className={`transition-all duration-300 flex-grow flex flex-col h-screen overflow-hidden ${sidebarClass}`}>
         {/* Top Feature Mode Switcher */}
         <header className="sticky top-0 z-10 bg-amber-50/80 backdrop-blur-md border-b border-amber-100/90 px-4 py-2.5 flex items-center justify-between">
-          <div className={`flex items-center gap-2 ${isSidebarOpen && !isMobileOverlay ? "pl-2" : "pl-12"}`}>
+          <div className={`flex items-center gap-2 ${isSidebarOpen && !isMobileOverlay ? "pl-2" : "pl-14"}`}>
             <span className="font-extrabold text-amber-950 tracking-tight text-lg hidden sm:inline">
               ChefMate
             </span>
