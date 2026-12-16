@@ -66,7 +66,10 @@ function parseHostnameList(value: string | null | undefined): string[] {
     .filter(Boolean);
 }
 
-export function assertLocalRequest(request: Request) {
+export function assertLocalRequest(
+  request: Request,
+  options?: { allowCrossSiteGet?: boolean }
+) {
   const url = new URL(request.url);
   const candidateHosts = new Set<string>([
     ...parseHostnameList(request.headers.get("x-forwarded-host")),
@@ -110,7 +113,10 @@ export function assertLocalRequest(request: Request) {
     }
   }
 
-  if (request.headers.get("sec-fetch-site") === "cross-site") {
+  const isCrossSiteNavigate =
+    request.method === "GET" &&
+    (request.headers.get("sec-fetch-mode") === "navigate" || Boolean(options?.allowCrossSiteGet));
+  if (request.headers.get("sec-fetch-site") === "cross-site" && !isCrossSiteNavigate) {
     throw new Error("Cross-site request rejected.");
   }
 }
