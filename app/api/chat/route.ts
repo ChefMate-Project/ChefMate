@@ -9,82 +9,82 @@ export const maxDuration = 60;
 
 // Add timer detection helper
 const isTimerRequest = (text: string): { isTimer: boolean; seconds: number } => {
-    const lowerText = text.toLowerCase().trim();
+  const lowerText = text.toLowerCase().trim();
 
-    // Common timer keywords that might appear in the request
-    const timerKeywords = [
-        'timer', 'countdown', 'remind me in', 'set timer', 'set a timer',
-        'set alarm', 'wake me up in', 'alert me in', 'notify me in'
-    ];
+  // Common timer keywords that might appear in the request
+  const timerKeywords = [
+    'timer', 'countdown', 'remind me in', 'set timer', 'set a timer',
+    'set alarm', 'wake me up in', 'alert me in', 'notify me in'
+  ];
 
-    // First, check if any timer keywords are present
-    const hasTimerKeyword = timerKeywords.some(keyword => lowerText.includes(keyword));
-    if (!hasTimerKeyword) return { isTimer: false, seconds: 0 };
+  // First, check if any timer keywords are present
+  const hasTimerKeyword = timerKeywords.some(keyword => lowerText.includes(keyword));
+  if (!hasTimerKeyword) return { isTimer: false, seconds: 0 };
 
-    // Complex time patterns
-    const timePatterns: { pattern: RegExp; handler: (match: RegExpMatchArray) => number }[] = [
-        // Hours and minutes patterns
-        {
-            pattern: /(\d+)\s*hours?\s*(?:and\s*)?(\d+)\s*(?:min(?:ute)?s?)?/i,
-            handler: (match) => (parseInt(match[1]) * 3600) + (parseInt(match[2]) * 60)
-        },
-        {
-            pattern: /(\d+)\s*hrs?\s*(?:and\s*)?(\d+)\s*(?:min(?:ute)?s?)?/i,
-            handler: (match) => (parseInt(match[1]) * 3600) + (parseInt(match[2]) * 60)
-        },
-        {
-            pattern: /(\d+):(\d+)(?::(\d+))?/,
-            handler: (match) => (parseInt(match[1]) * 3600) + (parseInt(match[2]) * 60) + (parseInt(match[3] || '0'))
-        },
+  // Complex time patterns
+  const timePatterns: { pattern: RegExp; handler: (match: RegExpMatchArray) => number }[] = [
+    // Hours and minutes patterns
+    {
+      pattern: /(\d+)\s*hours?\s*(?:and\s*)?(\d+)\s*(?:min(?:ute)?s?)?/i,
+      handler: (match) => (parseInt(match[1]) * 3600) + (parseInt(match[2]) * 60)
+    },
+    {
+      pattern: /(\d+)\s*hrs?\s*(?:and\s*)?(\d+)\s*(?:min(?:ute)?s?)?/i,
+      handler: (match) => (parseInt(match[1]) * 3600) + (parseInt(match[2]) * 60)
+    },
+    {
+      pattern: /(\d+):(\d+)(?::(\d+))?/,
+      handler: (match) => (parseInt(match[1]) * 3600) + (parseInt(match[2]) * 60) + (parseInt(match[3] || '0'))
+    },
 
-        // Hours only patterns
-        {
-            pattern: /(\d+)\s*hours?/i,
-            handler: (match) => parseInt(match[1]) * 3600
-        },
-        {
-            pattern: /(\d+)\s*hrs?/i,
-            handler: (match) => parseInt(match[1]) * 3600
-        },
+    // Hours only patterns
+    {
+      pattern: /(\d+)\s*hours?/i,
+      handler: (match) => parseInt(match[1]) * 3600
+    },
+    {
+      pattern: /(\d+)\s*hrs?/i,
+      handler: (match) => parseInt(match[1]) * 3600
+    },
 
-        // Minutes and seconds patterns
-        {
-            pattern: /(\d+)\s*min(?:ute)?s?\s*(?:and\s*)?(\d+)\s*sec(?:ond)?s?/i,
-            handler: (match) => (parseInt(match[1]) * 60) + parseInt(match[2])
-        },
+    // Minutes and seconds patterns
+    {
+      pattern: /(\d+)\s*min(?:ute)?s?\s*(?:and\s*)?(\d+)\s*sec(?:ond)?s?/i,
+      handler: (match) => (parseInt(match[1]) * 60) + parseInt(match[2])
+    },
 
-        // Minutes only patterns
-        {
-            pattern: /(\d+)\s*min(?:ute)?s?/i,
-            handler: (match) => parseInt(match[1]) * 60
-        },
+    // Minutes only patterns
+    {
+      pattern: /(\d+)\s*min(?:ute)?s?/i,
+      handler: (match) => parseInt(match[1]) * 60
+    },
 
-        // Seconds only patterns
-        {
-            pattern: /(\d+)\s*sec(?:ond)?s?/i,
-            handler: (match) => parseInt(match[1])
-        },
+    // Seconds only patterns
+    {
+      pattern: /(\d+)\s*sec(?:ond)?s?/i,
+      handler: (match) => parseInt(match[1])
+    },
 
-        // Bare number with timer keyword (assume minutes)
-        {
-            pattern: /(?:timer for|set timer for|countdown for|remind me in)\s*(\d+)(?!\s*(?:sec|hr|hour|minute|min))/i,
-            handler: (match) => parseInt(match[1]) * 60
-        }
-    ];
-
-    for (const { pattern, handler } of timePatterns) {
-        const match = lowerText.match(pattern);
-        if (match) {
-            const seconds = handler(match);
-
-            // Ensure the time is reasonable (between 5 seconds and 2 hours)
-            if (seconds >= 5 && seconds <= 7200) {
-                return { isTimer: true, seconds };
-            }
-        }
+    // Bare number with timer keyword (assume minutes)
+    {
+      pattern: /(?:timer for|set timer for|countdown for|remind me in)\s*(\d+)(?!\s*(?:sec|hr|hour|minute|min))/i,
+      handler: (match) => parseInt(match[1]) * 60
     }
+  ];
 
-    return { isTimer: false, seconds: 0 };
+  for (const { pattern, handler } of timePatterns) {
+    const match = lowerText.match(pattern);
+    if (match) {
+      const seconds = handler(match);
+
+      // Ensure the time is reasonable (between 5 seconds and 2 hours)
+      if (seconds >= 5 && seconds <= 7200) {
+        return { isTimer: true, seconds };
+      }
+    }
+  }
+
+  return { isTimer: false, seconds: 0 };
 };
 
 // Store authenticated prompts through the server's private document connection.
@@ -107,17 +107,17 @@ export async function POST(req: Request) {
   let verifiedUserId = 'anonymous';
   let userIsAuthenticated = false;
   try {
-      const authorization = req.headers.get('authorization');
-      if (authorization?.startsWith('Bearer ')) {
-          const idToken = authorization.split('Bearer ')[1];
-          const decodedToken = await serverAuth.verifyToken(idToken);
-          verifiedUserId = decodedToken.uid;
-          userIsAuthenticated = true;
-      }
+    const authorization = req.headers.get('authorization');
+    if (authorization?.startsWith('Bearer ')) {
+      const idToken = authorization.split('Bearer ')[1];
+      const decodedToken = await serverAuth.verifyToken(idToken);
+      verifiedUserId = decodedToken.uid;
+      userIsAuthenticated = true;
+    }
   } catch (error) {
-      console.error("Auth Error in chat (treating as anonymous):", error);
-      verifiedUserId = 'anonymous';
-      userIsAuthenticated = false;
+    console.error("Auth Error in chat (treating as anonymous):", error);
+    verifiedUserId = 'anonymous';
+    userIsAuthenticated = false;
   }
 
   const { messages, dietaryPreferences, preferredCookingOil } = await req.json();

@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const channel = body.channel === "mobile" ? "mobile" : "gmail";
+    const channel = "gmail" as const;
     if (body.action === "reset") {
       const result = await resetPasswordWithOtp(
         {

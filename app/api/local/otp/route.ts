@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       name: body.name || "",
       email: body.email,
       mobile: body.mobile,
-      channel: body.channel === "mobile" ? "mobile" : "gmail",
+      channel: "gmail",
     });
     return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {

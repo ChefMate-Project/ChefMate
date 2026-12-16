@@ -340,27 +340,27 @@ export async function requestSignupOtp(input: {
   name: string;
   email?: string;
   mobile?: string;
-  channel: "gmail" | "mobile";
+  channel?: "gmail" | "mobile";
 }) {
   const username = normalizeUsername(input.username);
   const displayName = input.name.trim();
   if (displayName.length < 2 || displayName.length > 50) {
     throw new Error("Chef Name must be between 2 and 50 characters.");
   }
-  const channel = input.channel === "mobile" ? "mobile" : "gmail";
+  const channel = "gmail" as const;
   const email = input.email?.trim() ? normalizeGmail(input.email) : null;
   const mobile = input.mobile?.trim() ? normalizeMobile(input.mobile) : null;
 
-  if (channel === "gmail" && !email) {
+  if (!email) {
     throw new Error("Please enter your Gmail address.");
   }
-  if (channel === "mobile" && !mobile) {
+  if (!mobile) {
     throw new Error("Please enter your mobile number.");
   }
 
   await assertNewAccountAvailable({ username, email, mobile });
 
-  const target = (channel === "mobile" ? mobile : email)!;
+  const target = email;
   const otp = randomInt(100000, 1000000).toString();
   const { salt, hash } = hashSecret(otp);
   const now = Date.now();
@@ -463,7 +463,7 @@ export async function registerAccountWithOtp(
     email?: string;
     mobile?: string;
     password: string;
-    channel: "gmail" | "mobile";
+    channel?: "gmail" | "mobile";
     otp: string;
   },
   meta: RequestMeta = {}
@@ -473,21 +473,21 @@ export async function registerAccountWithOtp(
   if (displayName.length < 2 || displayName.length > 50) {
     throw new Error("Chef Name must be between 2 and 50 characters.");
   }
-  const channel = input.channel === "mobile" ? "mobile" : "gmail";
+  const channel = "gmail" as const;
   const email = input.email?.trim() ? normalizeGmail(input.email) : null;
   const mobile = input.mobile?.trim() ? normalizeMobile(input.mobile) : null;
 
-  if (channel === "gmail" && !email) {
+  if (!email) {
     throw new Error("Please enter your Gmail address.");
   }
-  if (channel === "mobile" && !mobile) {
+  if (!mobile) {
     throw new Error("Please enter your mobile number.");
   }
   if (typeof input.password !== "string" || input.password.length < 8) {
     throw new Error("Password must be at least 8 characters long.");
   }
 
-  const target = (channel === "mobile" ? mobile : email)!;
+  const target = email;
 
   await assertNewAccountAvailable({ username, email, mobile });
 
@@ -679,21 +679,17 @@ async function resolveAccountForReset(identifier: string): Promise<StoredLocalAc
 
 export async function requestPasswordResetOtp(input: {
   identifier: string;
-  channel: "gmail" | "mobile";
+  channel?: "gmail" | "mobile";
 }) {
   const account = await resolveAccountForReset(input.identifier);
   if (!account) {
     throw new Error("No ChefMate account found for that username, Gmail, or mobile number.");
   }
 
-  const channel = input.channel === "mobile" ? "mobile" : "gmail";
-  const target = channel === "mobile" ? account.mobile : account.email;
+  const channel = "gmail" as const;
+  const target = account.email;
   if (!target) {
-    throw new Error(
-      channel === "mobile"
-        ? "This account does not have a mobile number linked. Try Gmail OTP instead."
-        : "This account does not have a Gmail linked. Try Mobile OTP instead."
-    );
+    throw new Error("This account does not have a Gmail address linked for password reset.");
   }
 
   const otp = randomInt(100000, 1000000).toString();
@@ -740,7 +736,7 @@ export async function requestPasswordResetOtp(input: {
 export async function resetPasswordWithOtp(
   input: {
     identifier: string;
-    channel: "gmail" | "mobile";
+    channel?: "gmail" | "mobile";
     otp: string;
     newPassword: string;
   },
@@ -755,10 +751,10 @@ export async function resetPasswordWithOtp(
     throw new Error("Account not found.");
   }
 
-  const channel = input.channel === "mobile" ? "mobile" : "gmail";
-  const target = channel === "mobile" ? account.mobile : account.email;
+  const channel = "gmail" as const;
+  const target = account.email;
   if (!target) {
-    throw new Error("Selected verification channel is not linked to this account.");
+    throw new Error("No Gmail address is linked to this account.");
   }
 
   const otpDocPath = await consumeAndVerifyOtp("reset", channel, target, input.otp, meta, {
