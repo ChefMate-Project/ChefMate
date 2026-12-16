@@ -25,7 +25,7 @@ async function fetchWithAuth(url: string, options: RequestInit = {}) {
 
 export const HomeClient = () => {
   const chatWindowRef = useRef<any>();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState<number | null>(null);
   const [currentChatId, setCurrentChatId] = useState<string | null>(null);
   const [plan, setPlan] = useState<"free" | "pro">("pro");
@@ -58,9 +58,7 @@ export const HomeClient = () => {
     const updateSidebarState = () => {
       const width = window.innerWidth;
       setWindowWidth(width);
-      if (width >= 768) {
-        setIsSidebarOpen(true);
-      } else {
+      if (width < 768) {
         setIsSidebarOpen(false);
       }
     };
@@ -110,7 +108,7 @@ export const HomeClient = () => {
       <div className={`transition-all duration-300 flex-grow flex flex-col h-screen overflow-hidden ${sidebarClass}`}>
         {/* Top Feature Mode Switcher */}
         <header className="sticky top-0 z-10 bg-amber-50/80 backdrop-blur-md border-b border-amber-100/90 px-4 py-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-2 pl-12 md:pl-2">
+          <div className={`flex items-center gap-2 ${isSidebarOpen && !isMobileOverlay ? "pl-2" : "pl-12"}`}>
             <span className="font-extrabold text-amber-950 tracking-tight text-lg hidden sm:inline">
               ChefMate
             </span>

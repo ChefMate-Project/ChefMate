@@ -10,16 +10,14 @@ interface SidebarLayoutProps {
 }
 
 export const SidebarLayout = ({ children }: SidebarLayoutProps) => {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState<number | null>(null);
 
   useEffect(() => {
     const updateSidebarState = () => {
       const width = window.innerWidth;
       setWindowWidth(width);
-      if (width >= 768) {
-        setIsSidebarOpen(true);
-      } else {
+      if (width < 768) {
         setIsSidebarOpen(false);
       }
     };
@@ -56,7 +54,7 @@ export const SidebarLayout = ({ children }: SidebarLayoutProps) => {
         />
       )}
 
-      <main className={`transition-all duration-300 flex-grow min-h-screen pt-14 md:pt-0 ${sidebarClass}`}>
+      <main className={`transition-all duration-300 flex-grow min-h-screen pt-14 ${isSidebarOpen && !isMobileOverlay ? "md:pt-0" : "md:pl-12 md:pt-0"} ${sidebarClass}`}>
         {children}
       </main>
     </div>
