@@ -32,8 +32,7 @@ import { LoginStudioReel } from "../components/LoginStudioReel";
 import { useAuth } from "../context/AuthContext";
 
 type ViewMode = "login" | "signup" | "forgot";
-type OtpChannel = "mobile" | "gmail";
-type SignupStep = "choose" | "details" | "otp";
+type SignupStep = "details" | "otp";
 type ForgotStep = "identify" | "verify";
 
 const KITCHEN_SHOWCASE = [
@@ -161,9 +160,8 @@ export default function LoginPage() {
   } = useAuth();
 
   const [view, setView] = useState<ViewMode>("login");
-  const [signupStep, setSignupStep] = useState<SignupStep>("choose");
+  const [signupStep, setSignupStep] = useState<SignupStep>("details");
   const [forgotStep, setForgotStep] = useState<ForgotStep>("identify");
-  const [otpChannel, setOtpChannel] = useState<OtpChannel>("mobile");
   const [activeShowcase, setActiveShowcase] = useState(0);
   const [isReelPlaying, setIsReelPlaying] = useState(true);
 
@@ -184,7 +182,6 @@ export default function LoginPage() {
 
   // Forgot password fields
   const [resetIdentifier, setResetIdentifier] = useState("");
-  const [resetChannel, setResetChannel] = useState<OtpChannel>("mobile");
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -278,25 +275,12 @@ export default function LoginPage() {
     setSignupPassword("");
     setConfirmPassword("");
     if (nextView === "signup") {
-      setSignupStep("choose");
+      setSignupStep("details");
     }
     if (nextView === "forgot") {
       setForgotStep("identify");
     }
     clearOtpState();
-  };
-
-  const handleChooseSignupChannel = (channel: OtpChannel) => {
-    setOtpChannel(channel);
-    setSignupUsername("");
-    setName("");
-    setGmail("");
-    setMobile("");
-    setSignupPassword("");
-    setConfirmPassword("");
-    setFormError(null);
-    clearAuthError();
-    setSignupStep("details");
   };
 
   // SIGN IN: Username + Password
@@ -335,12 +319,12 @@ export default function LoginPage() {
     const cleanGmail = gmail.trim();
     const cleanMobile = mobile.trim();
 
-    if (otpChannel === "mobile" && (!cleanMobile || !isValidMobile(cleanMobile))) {
-      setFormError("Please enter a valid 10-digit mobile number.");
+    if (!cleanGmail || !isValidGmail(cleanGmail)) {
+      setFormError("Please enter a valid @gmail.com address.");
       return;
     }
-    if (otpChannel === "gmail" && (!cleanGmail || !isValidGmail(cleanGmail))) {
-      setFormError("Please enter a valid @gmail.com address.");
+    if (!cleanMobile || !isValidMobile(cleanMobile)) {
+      setFormError("Please enter a valid 10-digit mobile number.");
       return;
     }
     if (cleanName.length < 2) {
@@ -363,9 +347,9 @@ export default function LoginPage() {
     const res = await requestSignupOtp({
       username: cleanUsername,
       name: cleanName,
-      email: otpChannel === "gmail" ? cleanGmail : undefined,
-      mobile: otpChannel === "mobile" ? cleanMobile : undefined,
-      channel: otpChannel,
+      email: cleanGmail,
+      mobile: cleanMobile,
+      channel: "gmail",
     });
 
     if (!res?.sent) return;
@@ -377,7 +361,7 @@ export default function LoginPage() {
     setSignupStep("otp");
   };
 
-  // SIGN UP STEP 3: Verify OTP & Create Account
+  // SIGN UP STEP 2: Verify Gmail OTP & Create Account
   const handleVerifySignupOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -397,16 +381,16 @@ export default function LoginPage() {
     await signUpWithOtp({
       username: signupUsername.trim().replace(/^@+/, ""),
       name: name.trim(),
-      email: otpChannel === "gmail" ? gmail.trim() : undefined,
-      mobile: otpChannel === "mobile" ? mobile.trim() : undefined,
+      email: gmail.trim(),
+      mobile: mobile.trim(),
       password: signupPassword,
-      channel: otpChannel,
+      channel: "gmail",
       otp: code,
       rememberMe: false,
     });
   };
 
-  // FORGOT PASSWORD STEP 1: Send Reset OTP
+  // FORGOT PASSWORD STEP 1: Send Reset OTP to Gmail
   const handleSendResetOtp = async (e?: React.FormEvent) => {
     e?.preventDefault();
     setFormError(null);
@@ -420,7 +404,7 @@ export default function LoginPage() {
 
     const res = await requestPasswordReset({
       identifier: resetIdentifier.trim(),
-      channel: resetChannel,
+      channel: "gmail",
     });
 
     if (!res?.sent) return;
@@ -458,7 +442,7 @@ export default function LoginPage() {
 
     const ok = await confirmPasswordReset({
       identifier: resetIdentifier.trim(),
-      channel: resetChannel,
+      channel: "gmail",
       otp: code,
       newPassword,
     });
@@ -598,7 +582,7 @@ export default function LoginPage() {
               Turn everyday ingredients into chef-level meals.
             </h1>
             <p className="text-sm text-amber-100/90 leading-relaxed mb-6 drop-shadow-sm">
-              Sign in with your <span className="text-amber-200 font-semibold">Username &amp; Password</span> or <span className="text-amber-200 font-semibold">Google</span>. New accounts verify automatically via Mobile or Gmail OTP.
+              Sign in with your <span className="text-amber-200 font-semibold">Username &amp; Password</span> or <span className="text-amber-200 font-semibold">Google</span>. New accounts verify automatically via Gmail OTP.
             </p>
 
             {/* Interactive Recipe Preview Card synced with Video Reel */}
@@ -680,7 +664,7 @@ export default function LoginPage() {
           </div>
 
           <div className="relative z-10 pt-6 mt-6 border-t border-white/20 flex items-center justify-between text-xs text-amber-200/90">
-            <span>Google · Mobile OTP · Gmail OTP</span>
+            <span>Google · Gmail OTP · Firebase</span>
             <span>Cook Smart · Eat Better</span>
           </div>
         </section>
@@ -732,25 +716,19 @@ export default function LoginPage() {
                   ? forgotStep === "identify"
                     ? "Forgot your password?"
                     : "Reset your password"
-                  : signupStep === "choose"
-                  ? "Create Account"
                   : signupStep === "details"
-                  ? otpChannel === "mobile"
-                    ? "Continue with Mobile No."
-                    : "Continue with Gmail"
-                  : "Verify OTP"}
+                  ? "Create ChefMate Account"
+                  : "Verify Gmail OTP"}
               </h2>
               <p className="text-sm text-gray-500 mt-1.5">
                 {view === "login"
                   ? "Or use your username & password"
                   : view === "forgot"
                   ? forgotStep === "identify"
-                    ? "Enter your account details and choose where to receive a reset OTP."
+                    ? "Enter your account details — we will send a reset OTP to your registered Gmail."
                     : `OTP automatically sent to ${maskedTarget}`
-                  : signupStep === "choose"
-                  ? "Choose how you want to verify your new ChefMate account"
                   : signupStep === "details"
-                  ? `Enter your ${otpChannel === "mobile" ? "Mobile No." : "Gmail"}, username, and password`
+                  ? "Sign up with your Gmail & Mobile No. (OTP will be sent to your Gmail)"
                   : `OTP automatically sent to ${maskedTarget}`}
               </p>
             </div>
@@ -913,37 +891,9 @@ export default function LoginPage() {
                   />
                 </div>
 
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">
-                    Send reset OTP to
-                  </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setResetChannel("mobile")}
-                      className={`flex items-center justify-center gap-2 rounded-full border py-2.5 px-3 text-sm font-semibold transition-all ${
-                        resetChannel === "mobile"
-                          ? "border-emerald-500 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500/20"
-                          : "border-gray-200 bg-white text-gray-600 hover:border-amber-300"
-                      }`}
-                    >
-                      <FontAwesomeIcon icon={faMobileScreenButton} />
-                      <span>Mobile No.</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setResetChannel("gmail")}
-                      className={`flex items-center justify-center gap-2 rounded-full border py-2.5 px-3 text-sm font-semibold transition-all ${
-                        resetChannel === "gmail"
-                          ? "border-red-400 bg-red-50 text-red-900 ring-2 ring-red-400/20"
-                          : "border-gray-200 bg-white text-gray-600 hover:border-amber-300"
-                      }`}
-                    >
-                      <FontAwesomeIcon icon={faEnvelope} />
-                      <span>Gmail</span>
-                    </button>
-                  </div>
-                </div>
+                <p className="text-xs text-gray-500 px-1">
+                  A 6-digit reset OTP will be sent to the Gmail linked to your account.
+                </p>
 
                 <button
                   type="submit"
@@ -953,12 +903,12 @@ export default function LoginPage() {
                   {isSigningIn ? (
                     <>
                       <FontAwesomeIcon icon={faSpinner} className="animate-spin" />
-                      <span>Sending Reset OTP...</span>
+                      <span>Sending Reset OTP to Gmail...</span>
                     </>
                   ) : (
                     <>
                       <FontAwesomeIcon icon={faKey} className="text-sm" />
-                      <span>Send Reset OTP</span>
+                      <span>Send Reset OTP to Gmail</span>
                     </>
                   )}
                 </button>
@@ -1091,160 +1041,82 @@ export default function LoginPage() {
               </form>
             )}
 
-            {/* ================= VIEW 3: CREATE ACCOUNT STEP 1 (CHOOSE METHOD + GOOGLE) ================= */}
-            {view === "signup" && signupStep === "choose" && (
-              <div className="space-y-3.5">
-                <button
-                  type="button"
-                  onClick={() => handleChooseSignupChannel("mobile")}
-                  className="w-full flex items-center justify-between rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 hover:border-emerald-400 px-5 py-4 text-left transition-all group"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
-                      <FontAwesomeIcon icon={faMobileScreenButton} />
-                    </span>
-                    <div>
-                      <div className="text-sm font-bold text-gray-900">Continue with Mobile No.</div>
-                      <div className="text-xs text-gray-500">Verify with SMS OTP on your phone</div>
-                    </div>
-                  </div>
-                  <FontAwesomeIcon
-                    icon={faArrowRight}
-                    className="text-emerald-600 group-hover:translate-x-1 transition-transform"
-                  />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleChooseSignupChannel("gmail")}
-                  className="w-full flex items-center justify-between rounded-2xl border-2 border-red-200 bg-red-50/40 hover:bg-red-50 hover:border-red-400 px-5 py-4 text-left transition-all group"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500 text-white shadow-sm">
-                      <FontAwesomeIcon icon={faEnvelope} />
-                    </span>
-                    <div>
-                      <div className="text-sm font-bold text-gray-900">Continue with Gmail</div>
-                      <div className="text-xs text-gray-500">Verify with Email OTP on your Gmail</div>
-                    </div>
-                  </div>
-                  <FontAwesomeIcon
-                    icon={faArrowRight}
-                    className="text-red-500 group-hover:translate-x-1 transition-transform"
-                  />
-                </button>
-
-                <div className="relative my-3">
-                  <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                    <div className="w-full border-t border-gray-200" />
-                  </div>
-                  <div className="relative flex justify-center text-xs uppercase tracking-wider">
-                    <span className="bg-white px-3 text-gray-400 font-medium">or</span>
-                  </div>
-                </div>
-
-                {/* Sign up with Google */}
-                <button
-                  type="button"
-                  onClick={handleGoogleAuth}
-                  disabled={isSigningIn}
-                  className="w-full flex items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 py-3 px-4 text-sm font-medium text-gray-700 shadow-sm transition-colors disabled:opacity-60"
-                >
-                  <GoogleLogo />
-                  <span>Sign up with Google</span>
-                </button>
-
-                <p className="text-center text-sm text-gray-500 pt-2">
-                  Already have an account?{" "}
-                  <button
-                    type="button"
-                    onClick={() => switchView("login")}
-                    className="font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-2"
-                  >
-                    Sign in
-                  </button>
-                </p>
-              </div>
-            )}
-
-            {/* ================= VIEW 3: CREATE ACCOUNT STEP 2 (DETAILS + AUTO SEND OTP) ================= */}
+            {/* ================= VIEW 3: CREATE ACCOUNT STEP 1 (GMAIL + MOBILE + USERNAME + PASSWORD) ================= */}
             {view === "signup" && signupStep === "details" && (
-              <form key={`signup-${otpChannel}`} onSubmit={handleSendSignupOtp} noValidate autoComplete="off" className="space-y-3.5">
+              <form onSubmit={handleSendSignupOtp} noValidate autoComplete="off" className="space-y-3.5">
                 <div className="flex items-center justify-between text-xs mb-1">
                   <button
                     type="button"
-                    onClick={() => {
-                      setSignupStep("choose");
-                      clearOtpState();
-                    }}
+                    onClick={() => switchView("login")}
                     className="inline-flex items-center gap-1.5 font-semibold text-amber-700 hover:text-amber-900"
                   >
                     <FontAwesomeIcon icon={faArrowLeft} className="text-[10px]" />
-                    Change option
+                    Back to Sign In
                   </button>
-                  <span className="font-medium text-gray-400">Step 2 of 3</span>
+                  <span className="font-medium text-gray-400">Step 1 of 2</span>
                 </div>
 
-                {otpChannel === "mobile" ? (
-                  <div>
-                    <div className="flex items-center justify-between mb-1 px-1">
-                      <label htmlFor="signup-mobile" className="text-xs font-semibold text-gray-700">
-                        Mobile Number
-                      </label>
-                      {mobile.trim().length > 0 && (
-                        <span className={`text-[11px] font-medium ${mobileValid ? "text-emerald-600" : "text-amber-700"}`}>
-                          {mobileValid ? "Valid number" : `${mobileDigits}/10 digits`}
-                        </span>
-                      )}
-                    </div>
-                    <div className="relative flex items-center">
-                      <span className="inline-flex items-center gap-1.5 rounded-l-full border border-r-0 border-gray-200 bg-emerald-50/70 pl-4 pr-3 py-3 text-sm font-semibold text-emerald-900">
-                        +91
+                {/* Gmail (OTP target) */}
+                <div>
+                  <div className="flex items-center justify-between mb-1 px-1">
+                    <label htmlFor="signup-gmail" className="text-xs font-semibold text-gray-700">
+                      Your Email (OTP will be sent here)
+                    </label>
+                    {gmail.trim().length > 0 && (
+                      <span className={`text-[11px] font-medium ${gmailValid ? "text-emerald-600" : "text-amber-700"}`}>
+                        {gmailValid ? "Valid email" : "Must end with @gmail.com"}
                       </span>
-                      <input
-                        id="signup-mobile"
-                        name="signup-phone-number"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="off"
-                        value={mobile}
-                        onChange={(e) => setMobile(e.target.value)}
-                        placeholder="98765 43210"
-                        disabled={isSigningIn}
-                        className="w-full rounded-r-full border border-gray-200 bg-gray-50/80 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                      />
-                    </div>
+                    )}
                   </div>
-                ) : (
-                  <div>
-                    <div className="flex items-center justify-between mb-1 px-1">
-                      <label htmlFor="signup-gmail" className="text-xs font-semibold text-gray-700">
-                        Your Email
-                      </label>
-                      {gmail.trim().length > 0 && (
-                        <span className={`text-[11px] font-medium ${gmailValid ? "text-emerald-600" : "text-amber-700"}`}>
-                          {gmailValid ? "Valid email" : "Must end with @gmail.com"}
-                        </span>
-                      )}
-                    </div>
-                    <div className="relative">
-                      <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-red-500/80">
-                        <FontAwesomeIcon icon={faEnvelope} className="text-sm" />
+                  <div className="relative">
+                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-red-500/80">
+                      <FontAwesomeIcon icon={faEnvelope} className="text-sm" />
+                    </span>
+                    <input
+                      id="signup-gmail"
+                      name="signup-email-address"
+                      type="email"
+                      autoComplete="off"
+                      value={gmail}
+                      onChange={(e) => setGmail(e.target.value)}
+                      placeholder="xyz@gmail.com"
+                      disabled={isSigningIn}
+                      className="w-full rounded-full border border-gray-200 bg-gray-50/80 pl-10 pr-5 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-400/20"
+                    />
+                  </div>
+                </div>
+
+                {/* Required Mobile Number */}
+                <div>
+                  <div className="flex items-center justify-between mb-1 px-1">
+                    <label htmlFor="signup-mobile" className="text-xs font-semibold text-gray-700">
+                      Mobile Number
+                    </label>
+                    {mobile.trim().length > 0 && (
+                      <span className={`text-[11px] font-medium ${mobileValid ? "text-emerald-600" : "text-amber-700"}`}>
+                        {mobileValid ? "Valid number" : `${mobileDigits}/10 digits`}
                       </span>
-                      <input
-                        id="signup-gmail"
-                        name="signup-email-address"
-                        type="email"
-                        autoComplete="off"
-                        value={gmail}
-                        onChange={(e) => setGmail(e.target.value)}
-                        placeholder="xyz@gmail.com"
-                        disabled={isSigningIn}
-                        className="w-full rounded-full border border-gray-200 bg-gray-50/80 pl-10 pr-5 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-400/20"
-                      />
-                    </div>
+                    )}
                   </div>
-                )}
+                  <div className="relative flex items-center">
+                    <span className="inline-flex items-center gap-1.5 rounded-l-full border border-r-0 border-gray-200 bg-emerald-50/70 pl-4 pr-3 py-3 text-sm font-semibold text-emerald-900">
+                      <FontAwesomeIcon icon={faMobileScreenButton} className="text-emerald-700 text-xs" />
+                      +91
+                    </span>
+                    <input
+                      id="signup-mobile"
+                      name="signup-phone-number"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="off"
+                      value={mobile}
+                      onChange={(e) => setMobile(e.target.value)}
+                      placeholder="98765 43210"
+                      disabled={isSigningIn}
+                      className="w-full rounded-r-full border border-gray-200 bg-gray-50/80 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    />
+                  </div>
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
@@ -1366,15 +1238,45 @@ export default function LoginPage() {
                   {isSigningIn ? (
                     <>
                       <FontAwesomeIcon icon={faSpinner} className="animate-spin" />
-                      <span>Sending OTP to {otpChannel === "mobile" ? "Mobile" : "Gmail"}...</span>
+                      <span>Sending OTP to Gmail...</span>
                     </>
                   ) : (
                     <>
-                      <span>Continue &amp; Send OTP</span>
+                      <span>Continue &amp; Send Gmail OTP</span>
                       <FontAwesomeIcon icon={faArrowRight} className="text-sm" />
                     </>
                   )}
                 </button>
+
+                <div className="relative my-2">
+                  <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div className="w-full border-t border-gray-200" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase tracking-wider">
+                    <span className="bg-white px-3 text-gray-400 font-medium">or</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleGoogleAuth}
+                  disabled={isSigningIn}
+                  className="w-full flex items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 py-3 px-4 text-sm font-medium text-gray-700 shadow-sm transition-colors disabled:opacity-60"
+                >
+                  <GoogleLogo />
+                  <span>Sign up with Google</span>
+                </button>
+
+                <p className="text-center text-sm text-gray-500 pt-1">
+                  Already have an account?{" "}
+                  <button
+                    type="button"
+                    onClick={() => switchView("login")}
+                    className="font-semibold text-amber-700 hover:text-amber-900 underline underline-offset-2"
+                  >
+                    Sign in
+                  </button>
+                </p>
               </form>
             )}
 
@@ -1439,7 +1341,7 @@ export default function LoginPage() {
 
                 <div className="flex items-center justify-between text-xs text-gray-500">
                   <span>
-                    Channel: <strong>{otpChannel === "mobile" ? "Mobile SMS" : "Gmail"}</strong>
+                    Channel: <strong>Gmail OTP</strong>
                   </span>
                   <button
                     type="button"
